@@ -64,7 +64,7 @@ const MarketingAnalytics = () => {
       <div className="flex items-center justify-between">
         <button 
           onClick={() => navigate('/marketing/campaigns')} 
-          className="inline-flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-[#102A43] rounded-lg shadow-xs border border-[#DDE6F0] dark:border-slate-700/60 hover:bg-[#F5F8FC] dark:hover:bg-slate-800 text-xs font-medium text-[#64748B] dark:text-slate-300 hover:text-[#162033] dark:hover:text-white transition-colors"
+          className="inline-flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-[#1E2226] rounded-lg shadow-xs border border-[#E2E8F0] dark:border-slate-700/60 hover:bg-[#F5F7FA] dark:hover:bg-slate-800 text-xs font-medium text-[#64748B] dark:text-slate-300 hover:text-[#1C2024] dark:hover:text-white transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Campaigns</span>
@@ -80,7 +80,7 @@ const MarketingAnalytics = () => {
           </p>
           <button
             onClick={() => navigate('/marketing/campaigns/new')}
-            className="inline-flex items-center px-4 py-2 bg-[#2482ED] text-white text-sm font-medium rounded-lg hover:bg-[#1A6BC7] transition-colors"
+            className="inline-flex items-center px-4 py-2 bg-[#991B1B] text-white text-sm font-medium rounded-lg hover:bg-[#7A1216] transition-colors"
           >
             Create First Campaign
           </button>
@@ -90,7 +90,7 @@ const MarketingAnalytics = () => {
           <div className="bg-white dark:bg-slate-800 p-4 rounded-lg shadow-sm border border-gray-200 dark:border-slate-700">
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Select Campaign to View Stats</label>
             <select 
-              className="block w-full max-w-md rounded-md border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm text-slate-900 dark:text-slate-100"
+              className="block w-full max-w-md rounded-md border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2 text-sm text-slate-900 dark:text-slate-100"
               value={selectedCampaignId || ''}
               onChange={(e) => setSelectedCampaignId(Number(e.target.value))}
             >
@@ -114,7 +114,7 @@ const MarketingAnalytics = () => {
             <div className="bg-white dark:bg-slate-800 p-4 rounded-lg border border-gray-200 dark:border-slate-700 shadow-sm text-center">
               <div className="text-blue-500 mb-2 flex justify-center"><RefreshCw className="w-5 h-5" /></div>
               <div className="text-sm font-medium text-gray-500 dark:text-slate-400 mb-1">Opened</div>
-              <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">{overview.opened}</div>
+              <div className="text-2xl font-bold text-[#991B1B] dark:text-[#FCA5A5]">{overview.opened}</div>
               <div className="text-xs text-gray-400 mt-1">{openRate}% Open Rate</div>
             </div>
             <div className="bg-white dark:bg-slate-800 p-4 rounded-lg border border-gray-200 dark:border-slate-700 shadow-sm text-center">
@@ -149,7 +149,7 @@ const MarketingAnalytics = () => {
 
             <div className="bg-white dark:bg-slate-800 p-6 rounded-lg border border-gray-200 dark:border-slate-700 shadow-sm flex flex-col justify-center items-center text-center">
               <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">Campaign Revenue Impact</h3>
-              <p className="text-3xl font-extrabold text-[#2482ED] my-4">
+              <p className="text-3xl font-extrabold text-[#991B1B] my-4">
                 ₹{((currentCampaign?.revenue) || 0).toLocaleString()}
               </p>
               <p className="text-sm text-gray-500 dark:text-slate-400 max-w-xs">

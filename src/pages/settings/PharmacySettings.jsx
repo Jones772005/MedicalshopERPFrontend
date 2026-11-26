@@ -322,16 +322,16 @@ const PharmacySettings = () => {
 
         {/* Right: Pharmacy Logo Panel — Compact, tidy, and space-efficient */}
         <div className="w-full lg:w-[200px] xl:w-[210px] flex-shrink-0">
-          <div className="bg-[#F8FAFC] dark:bg-slate-800/40 border border-[#DDE6F0] dark:border-slate-700/60 rounded-xl p-3.5 space-y-2.5">
-            <div className="flex items-center space-x-1.5 pb-1.5 border-b border-[#DDE6F0] dark:border-slate-700/60">
-              <ImageIcon className="w-3.5 h-3.5 text-[#2482ED]" />
-              <h3 className="text-xs font-bold uppercase tracking-wider text-[#162033] dark:text-slate-100">
+          <div className="bg-[#F8FAFC] dark:bg-slate-800/40 border border-[#E2E8F0] dark:border-slate-700/60 rounded-xl p-3.5 space-y-2.5">
+            <div className="flex items-center space-x-1.5 pb-1.5 border-b border-[#E2E8F0] dark:border-slate-700/60">
+              <ImageIcon className="w-3.5 h-3.5 text-[#991B1B]" />
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#1C2024] dark:text-slate-100">
                 Pharmacy Logo
               </h3>
             </div>
 
             <div className="flex flex-col items-center text-center pt-0.5">
-              <div className="w-20 h-20 bg-white dark:bg-[#102A43] border border-[#DDE6F0] dark:border-slate-700 rounded-lg flex items-center justify-center text-[#64748B] dark:text-slate-400 overflow-hidden shadow-2xs">
+              <div className="w-20 h-20 bg-white dark:bg-[#1E2226] border border-[#E2E8F0] dark:border-slate-700 rounded-lg flex items-center justify-center text-[#64748B] dark:text-slate-400 overflow-hidden shadow-2xs">
                 {formData.logo ? (
                   <img 
                     src={formData.logo} 
@@ -344,7 +344,7 @@ const PharmacySettings = () => {
               </div>
 
               <div className="text-[11px] text-[#64748B] dark:text-slate-400 mt-2 space-y-0.5">
-                <p className="font-semibold text-[#162033] dark:text-slate-200">256 × 256px</p>
+                <p className="font-semibold text-[#1C2024] dark:text-slate-200">256 × 256px</p>
                 <p className="text-[10px] text-[#94A3B8] dark:text-slate-400">PNG, JPG, WebP (Max 2MB)</p>
               </div>
 

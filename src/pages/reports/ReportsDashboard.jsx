@@ -22,12 +22,12 @@ const ReportsDashboard = () => {
           <div 
             key={module.id}
             onClick={() => navigate(`/reports/${module.id}`)}
-            className="bg-white dark:bg-[#132B42] p-6 rounded-xl border border-[#DDE6F0] dark:border-[#263B50] shadow-sm hover:shadow-md cursor-pointer transition-all hover:border-[#2482ED] dark:hover:border-[#2482ED] group"
+            className="bg-white dark:bg-[#141619] p-6 rounded-xl border border-[#E2E8F0] dark:border-[#343A40] shadow-sm hover:shadow-md cursor-pointer transition-all hover:border-[#991B1B] dark:hover:border-[#991B1B] group"
           >
-            <div className="w-12 h-12 bg-[#F5F8FC] dark:bg-[#0B1A2A] text-[#2482ED] rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+            <div className="w-12 h-12 bg-[#F5F7FA] dark:bg-[#141619] text-[#991B1B] rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
               {module.icon}
             </div>
-            <h3 className="text-lg font-bold text-[#162033] dark:text-white mb-2">{module.title}</h3>
+            <h3 className="text-lg font-bold text-[#1C2024] dark:text-white mb-2">{module.title}</h3>
             <p className="text-[13px] text-[#64748B] dark:text-slate-400">{module.desc}</p>
           </div>
         ))}

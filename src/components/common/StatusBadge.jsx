@@ -9,25 +9,31 @@ const StatusBadge = ({ status, className }) => {
       case 'verified':
       case 'completed':
       case 'fulfilled':
-        return 'bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-400';
+      case 'in stock':
+      case 'approved':
+      case 'received':
+        return 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60';
       case 'low stock':
       case 'near expiry':
       case 'pending':
       case 'warning':
-        return 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-800 dark:text-yellow-400';
+      case 'partial':
+      case 'ordered':
+        return 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60';
       case 'out of stock':
       case 'expired':
       case 'failed':
       case 'critical':
       case 'cancelled':
-        return 'bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-400';
+      case 'overdue':
+        return 'bg-red-50 dark:bg-red-950/50 text-[#991B1B] dark:text-red-300 border border-red-200 dark:border-red-800/60';
       default:
-        return 'bg-gray-100 dark:bg-slate-800 text-gray-800 dark:text-slate-300';
+        return 'bg-slate-100 dark:bg-[#252A30] text-[#475569] dark:text-[#A1AAB5] border border-[#E2E8F0] dark:border-[#343A40]';
     }
   };
 
   return (
-    <span className={cn("px-2.5 py-0.5 inline-flex text-[11px] leading-4 font-bold uppercase tracking-wider rounded-full shadow-sm", getStatusStyles(), className)}>
+    <span className={cn("px-2.5 py-0.5 inline-flex text-[11px] leading-4 font-bold uppercase tracking-wider rounded-full", getStatusStyles(), className)}>
       {status}
     </span>
   );

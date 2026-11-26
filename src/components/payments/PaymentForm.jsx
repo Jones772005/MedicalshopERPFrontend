@@ -99,7 +99,7 @@ const PaymentForm = ({ initialData, onSuccess, onCancel }) => {
           <div className="flex justify-between items-center w-full">
             <CardTitle>Record Payment</CardTitle>
             {onCancel && (
-              <button onClick={onCancel} className="text-[#64748B] hover:text-[#162033] dark:text-slate-400 dark:hover:text-white">
+              <button onClick={onCancel} className="text-[#64748B] hover:text-[#1C2024] dark:text-slate-400 dark:hover:text-white">
                 <X className="w-5 h-5" />
               </button>
             )}
@@ -109,12 +109,12 @@ const PaymentForm = ({ initialData, onSuccess, onCancel }) => {
           <form onSubmit={handleSubmit(onSubmit, (errs) => notifyValidationError(errs))} className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <div>
-            <label className="block text-[13px] font-bold text-[#162033] dark:text-white mb-1">
+            <label className="block text-[13px] font-bold text-[#1C2024] dark:text-white mb-1">
               Payment For <span className="text-red-500">*</span>
             </label>
             <select 
               {...register('type')}
-              className="block w-full h-10 rounded-lg border border-[#DDE6F0] dark:border-[#263B50] bg-white dark:bg-[#132B42] px-3 py-2 text-sm text-[#162033] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#2482ED]"
+              className="block w-full h-10 rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2 text-sm text-[#1C2024] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#991B1B]"
             >
               <option value="Purchase">Purchase Payment (Outgoing to Supplier)</option>
               <option value="Sale">Sales Payment (Incoming from Customer)</option>
@@ -123,12 +123,12 @@ const PaymentForm = ({ initialData, onSuccess, onCancel }) => {
 
           {paymentType === 'Purchase' ? (
             <div>
-              <label className="block text-[13px] font-bold text-[#162033] dark:text-white mb-1">
+              <label className="block text-[13px] font-bold text-[#1C2024] dark:text-white mb-1">
                 Supplier <span className="text-red-500">*</span>
               </label>
               <select 
                 {...register('supplierId')}
-                className={`block w-full h-10 rounded-lg border border-[#DDE6F0] dark:border-[#263B50] bg-white dark:bg-[#132B42] px-3 py-2 text-sm text-[#162033] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#2482ED] ${errors.supplierId ? 'border-red-500' : ''}`}
+                className={`block w-full h-10 rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2 text-sm text-[#1C2024] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#991B1B] ${errors.supplierId ? 'border-red-500' : ''}`}
               >
                 <option value="">Select a supplier...</option>
                 {suppliers.map(s => <option key={s.id} value={s.id}>{s.supplierName}</option>)}
@@ -137,12 +137,12 @@ const PaymentForm = ({ initialData, onSuccess, onCancel }) => {
             </div>
           ) : (
             <div>
-              <label className="block text-[13px] font-bold text-[#162033] dark:text-white mb-1">
+              <label className="block text-[13px] font-bold text-[#1C2024] dark:text-white mb-1">
                 Customer <span className="text-red-500">*</span>
               </label>
               <select 
                 {...register('customerId')}
-                className={`block w-full h-10 rounded-lg border border-[#DDE6F0] dark:border-[#263B50] bg-white dark:bg-[#132B42] px-3 py-2 text-sm text-[#162033] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#2482ED] ${errors.customerId ? 'border-red-500' : ''}`}
+                className={`block w-full h-10 rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2 text-sm text-[#1C2024] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#991B1B] ${errors.customerId ? 'border-red-500' : ''}`}
               >
                 <option value="">Select a customer...</option>
                 {customers.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
@@ -177,12 +177,12 @@ const PaymentForm = ({ initialData, onSuccess, onCancel }) => {
           />
 
           <div>
-            <label className="block text-[13px] font-bold text-[#162033] dark:text-white mb-1">
+            <label className="block text-[13px] font-bold text-[#1C2024] dark:text-white mb-1">
               Payment Method <span className="text-red-500">*</span>
             </label>
             <select 
               {...register('method')}
-              className="block w-full h-10 rounded-lg border border-[#DDE6F0] dark:border-[#263B50] bg-white dark:bg-[#132B42] px-3 py-2 text-sm text-[#162033] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#2482ED]"
+              className="block w-full h-10 rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2 text-sm text-[#1C2024] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#991B1B]"
             >
               <option value="Cash">Cash</option>
               <option value="UPI">UPI</option>

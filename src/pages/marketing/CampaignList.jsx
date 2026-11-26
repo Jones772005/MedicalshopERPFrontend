@@ -76,7 +76,7 @@ const CampaignList = () => {
         </div>
       </div>
 
-      <div className="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-gray-200 dark:border-slate-700 overflow-hidden">
+      <div className="bg-white dark:bg-[#1E2226] rounded-lg shadow-xs border border-[#E2E8F0] dark:border-[#343A40] overflow-hidden">
         {loading ? <LoadingSpinner /> : (
           <DataTable columns={columns} data={campaigns} searchPlaceholder="Search campaigns..." />
         )}

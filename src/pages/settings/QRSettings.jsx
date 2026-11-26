@@ -83,17 +83,17 @@ const QRSettings = () => {
         {/* Left: Invoice QR Codes */}
         <div className="space-y-6">
           <SettingsSection title="Invoice & Payment QR Codes">
-            <div className="bg-[#F8FAFC] dark:bg-slate-800/40 p-4 rounded-xl border border-[#DDE6F0] dark:border-slate-700/60 space-y-4">
-              <label className="flex items-start p-2.5 rounded-lg border border-[#DDE6F0] dark:border-slate-700/60 bg-white dark:bg-[#102A43] cursor-pointer">
+            <div className="bg-[#F8FAFC] dark:bg-slate-800/40 p-4 rounded-xl border border-[#E2E8F0] dark:border-slate-700/60 space-y-4">
+              <label className="flex items-start p-2.5 rounded-lg border border-[#E2E8F0] dark:border-slate-700/60 bg-white dark:bg-[#1E2226] cursor-pointer">
                 <input 
                   type="checkbox" 
                   name="enableInvoiceQr" 
                   checked={formData.enableInvoiceQr || false} 
                   onChange={handleChange} 
-                  className="h-4 w-4 mt-0.5 text-[#2482ED] rounded border-[#DDE6F0] dark:border-slate-600 focus:ring-[#2482ED] cursor-pointer" 
+                  className="h-4 w-4 mt-0.5 text-[#991B1B] rounded border-[#E2E8F0] dark:border-slate-600 focus:ring-[#991B1B] cursor-pointer" 
                 />
                 <div className="ml-3">
-                  <span className="block text-xs font-bold text-[#162033] dark:text-white">
+                  <span className="block text-xs font-bold text-[#1C2024] dark:text-white">
                     Enable Digital Invoice QR
                   </span>
                   <span className="block text-[11px] text-[#64748B] dark:text-slate-400 mt-0.5">
@@ -102,17 +102,17 @@ const QRSettings = () => {
                 </div>
               </label>
 
-              <div className="p-3 rounded-lg border border-[#DDE6F0] dark:border-slate-700/60 bg-white dark:bg-[#102A43] space-y-3">
+              <div className="p-3 rounded-lg border border-[#E2E8F0] dark:border-slate-700/60 bg-white dark:bg-[#1E2226] space-y-3">
                 <label className="flex items-start cursor-pointer">
                   <input 
                     type="checkbox" 
                     name="enableUpiQr" 
                     checked={formData.enableUpiQr || false} 
                     onChange={handleChange} 
-                    className="h-4 w-4 mt-0.5 text-[#2482ED] rounded border-[#DDE6F0] dark:border-slate-600 focus:ring-[#2482ED] cursor-pointer" 
+                    className="h-4 w-4 mt-0.5 text-[#991B1B] rounded border-[#E2E8F0] dark:border-slate-600 focus:ring-[#991B1B] cursor-pointer" 
                   />
                   <div className="ml-3">
-                    <span className="block text-xs font-bold text-[#162033] dark:text-white">
+                    <span className="block text-xs font-bold text-[#1C2024] dark:text-white">
                       Embed UPI Payment QR on Invoices
                     </span>
                     <span className="block text-[11px] text-[#64748B] dark:text-slate-400 mt-0.5">
@@ -136,17 +136,17 @@ const QRSettings = () => {
                 )}
               </div>
 
-              <div className="p-3 rounded-lg border border-[#DDE6F0] dark:border-slate-700/60 bg-white dark:bg-[#102A43] space-y-3">
+              <div className="p-3 rounded-lg border border-[#E2E8F0] dark:border-slate-700/60 bg-white dark:bg-[#1E2226] space-y-3">
                 <label className="flex items-start cursor-pointer">
                   <input 
                     type="checkbox" 
                     name="enableReviewQr" 
                     checked={formData.enableReviewQr || false} 
                     onChange={handleChange} 
-                    className="h-4 w-4 mt-0.5 text-[#2482ED] rounded border-[#DDE6F0] dark:border-slate-600 focus:ring-[#2482ED] cursor-pointer" 
+                    className="h-4 w-4 mt-0.5 text-[#991B1B] rounded border-[#E2E8F0] dark:border-slate-600 focus:ring-[#991B1B] cursor-pointer" 
                   />
                   <div className="ml-3">
-                    <span className="block text-xs font-bold text-[#162033] dark:text-white">
+                    <span className="block text-xs font-bold text-[#1C2024] dark:text-white">
                       Include Google Review Link QR
                     </span>
                     <span className="block text-[11px] text-[#64748B] dark:text-slate-400 mt-0.5">
@@ -174,22 +174,22 @@ const QRSettings = () => {
         {/* Right: Customer Display QR */}
         <div className="space-y-6">
           <SettingsSection title="Customer Display & Kiosk QR">
-            <div className="bg-[#F8FAFC] dark:bg-slate-800/40 p-4 rounded-xl border border-[#DDE6F0] dark:border-slate-700/60 space-y-4">
+            <div className="bg-[#F8FAFC] dark:bg-slate-800/40 p-4 rounded-xl border border-[#E2E8F0] dark:border-slate-700/60 space-y-4">
               <p className="text-xs text-[#64748B] dark:text-slate-400 leading-relaxed">
                 If your counter includes a customer-facing screen, you can show a prominent dynamic QR code for instant UPI payment or idle website branding.
               </p>
 
-              <div className="p-3 rounded-lg border border-[#DDE6F0] dark:border-slate-700/60 bg-white dark:bg-[#102A43] space-y-3">
+              <div className="p-3 rounded-lg border border-[#E2E8F0] dark:border-slate-700/60 bg-white dark:bg-[#1E2226] space-y-3">
                 <label className="flex items-start cursor-pointer">
                   <input 
                     type="checkbox" 
                     name="enableWebsiteQr" 
                     checked={formData.enableWebsiteQr || false} 
                     onChange={handleChange} 
-                    className="h-4 w-4 mt-0.5 text-[#2482ED] rounded border-[#DDE6F0] dark:border-slate-600 focus:ring-[#2482ED] cursor-pointer" 
+                    className="h-4 w-4 mt-0.5 text-[#991B1B] rounded border-[#E2E8F0] dark:border-slate-600 focus:ring-[#991B1B] cursor-pointer" 
                   />
                   <div className="ml-3">
-                    <span className="block text-xs font-bold text-[#162033] dark:text-white">
+                    <span className="block text-xs font-bold text-[#1C2024] dark:text-white">
                       Show Pharmacy Website / App QR when idle
                     </span>
                     <span className="block text-[11px] text-[#64748B] dark:text-slate-400 mt-0.5">
@@ -219,7 +219,7 @@ const QRSettings = () => {
                   name="displaySize" 
                   value={formData.displaySize || 'Medium'} 
                   onChange={handleChange} 
-                  className="block w-full rounded-lg border border-[#DDE6F0] dark:border-[#263B50] bg-white dark:bg-[#132B42] px-3 py-2 text-sm focus:border-[#2482ED] focus:outline-none focus:ring-2 focus:ring-[#2482ED] text-[#162033] dark:text-slate-100 transition-colors"
+                  className="block w-full rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2 text-sm focus:border-[#991B1B] focus:outline-none focus:ring-2 focus:ring-[#991B1B] text-[#1C2024] dark:text-slate-100 transition-colors"
                 >
                   <option value="Small">Small (150 × 150 px)</option>
                   <option value="Medium">Medium (300 × 300 px - Recommended)</option>

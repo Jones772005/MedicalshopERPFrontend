@@ -37,12 +37,12 @@ const Header = () => {
   };
 
   return (
-    <header className="bg-white dark:bg-[#102A43] border-b border-[#DDE6F0] dark:border-[#23415C] h-16 flex items-center gap-3 px-4 sticky top-0 z-10">
+    <header className="bg-white dark:bg-[#1E2226] border-b border-[#E2E8F0] dark:border-[#343A40] h-15 flex items-center gap-3 px-4 sticky top-0 z-10 transition-colors">
 
       {/* ── Mobile hamburger (< lg only) ──────────────────────── */}
       <button
         onClick={openMobile}
-        className="lg:hidden flex items-center justify-center w-9 h-9 rounded-lg text-[#64748B] dark:text-[#B8CCE0] hover:bg-[#EAF3FE] dark:hover:bg-[#163A59] transition-colors flex-shrink-0 cursor-pointer"
+        className="lg:hidden flex items-center justify-center w-9 h-9 rounded-lg text-[#64748B] dark:text-[#A1AAB5] hover:bg-[#FEF2F2] hover:text-[#991B1B] dark:hover:bg-[#252A30] dark:hover:text-[#F87171] transition-colors flex-shrink-0 cursor-pointer"
         aria-label="Open sidebar"
       >
         <Menu className="h-5 w-5" />
@@ -53,7 +53,7 @@ const Header = () => {
         onClick={toggle}
         aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-        className="hidden lg:flex items-center justify-center w-9 h-9 rounded-lg text-[#2482ED] dark:text-[#7DD3FC] hover:bg-[#EAF3FE] dark:hover:bg-[#163A59] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2482ED] focus-visible:ring-offset-1 transition-colors duration-150 flex-shrink-0 cursor-pointer"
+        className="hidden lg:flex items-center justify-center w-9 h-9 rounded-lg text-[#991B1B] dark:text-[#F87171] hover:bg-[#FEF2F2] dark:hover:bg-[#252A30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B] focus-visible:ring-offset-1 transition-colors duration-150 flex-shrink-0 cursor-pointer"
       >
         {isCollapsed
           ? <PanelLeftOpen  className="h-[18px] w-[18px]" />
@@ -62,9 +62,13 @@ const Header = () => {
       </button>
 
       {/* ── Current page title & icon ───────────────────────────────── */}
-      <div className="flex flex-1 items-center gap-2 min-w-0">
-        {Icon && <Icon className="w-[18px] h-[18px] text-[#2482ED] dark:text-[#38BDF8] flex-shrink-0" />}
-        <h1 className="text-[16px] sm:text-[17px] font-semibold text-[#162033] dark:text-[#F8FAFC] truncate leading-none">
+      <div className="flex flex-1 items-center gap-2.5 min-w-0">
+        {Icon && (
+          <span className="w-8 h-8 rounded-lg bg-[#FEF2F2] dark:bg-[#991B1B]/20 border border-[#FECACA] dark:border-[#991B1B]/30 flex items-center justify-center flex-shrink-0">
+            <Icon className="w-4 h-4 text-[#991B1B] dark:text-[#F87171]" />
+          </span>
+        )}
+        <h1 className="text-[16px] sm:text-[17px] font-semibold text-[#1C2024] dark:text-[#F5F5F5] truncate leading-none">
           {pageTitle}
         </h1>
       </div>
@@ -75,15 +79,15 @@ const Header = () => {
         {/* Theme toggle */}
         <button
           onClick={toggleTheme}
-          className="relative inline-flex items-center justify-center w-14 h-7 rounded-full bg-[#DCEBFA] dark:bg-[#163A59] border border-[#B8D2EE] dark:border-transparent shadow-[inset_0_0_0_1px_rgba(255,255,255,0.45),0_1px_4px_rgba(36,130,237,0.16)] dark:shadow-none transition-colors focus:outline-none focus:ring-2 focus:ring-[#2482ED] focus:ring-offset-2 dark:focus:ring-offset-[#102A43] cursor-pointer"
+          className="relative inline-flex items-center justify-center w-14 h-7 rounded-full bg-[#F1F5F9] dark:bg-[#141619] border border-[#E2E8F0] dark:border-[#343A40] transition-colors focus:outline-none focus:ring-2 focus:ring-[#991B1B] focus:ring-offset-2 dark:focus:ring-offset-[#1E2226] cursor-pointer"
           aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
         >
           <span className="sr-only">Toggle theme</span>
           <span
-            className={`absolute left-1 flex items-center justify-center w-5 h-5 rounded-full bg-white dark:bg-[#102A43] border border-[#B8D2EE] dark:border-transparent shadow-[0_1px_4px_rgba(15,23,42,0.18)] dark:shadow-none transform transition-transform duration-200 ease-in-out ${theme === 'dark' ? 'translate-x-7' : 'translate-x-0'}`}
+            className={`absolute left-1 flex items-center justify-center w-5 h-5 rounded-full bg-white dark:bg-[#1E2226] border border-[#E2E8F0] dark:border-[#343A40] shadow-sm transform transition-transform duration-200 ease-in-out ${theme === 'dark' ? 'translate-x-7' : 'translate-x-0'}`}
           >
             {theme === 'dark'
-              ? <Moon className="w-3 h-3 text-[#38BDF8]" />
+              ? <Moon className="w-3 h-3 text-[#F87171]" />
               : <Sun  className="w-3 h-3 text-[#F59E0B]" />
             }
           </span>
@@ -93,40 +97,40 @@ const Header = () => {
 
         {/* Profile menu */}
         <div
-          className="flex items-center gap-3 border-l border-[#DDE6F0] dark:border-[#23415C] pl-4 relative"
+          className="flex items-center gap-3 border-l border-[#E2E8F0] dark:border-[#343A40] pl-4 relative"
           ref={profileMenuRef}
         >
           <div className="text-right hidden sm:block">
-            <p className="text-sm font-medium text-[#162033] dark:text-[#F8FAFC] leading-none">{currentUser?.name}</p>
-            <p className="text-xs text-[#64748B] dark:text-[#B8CCE0] mt-1 font-semibold">{currentUser?.role}</p>
-            <p className="text-[10px] text-[#94A3B8] dark:text-[#8FA9BF] mt-0.5">{currentUser?.email}</p>
+            <p className="text-sm font-medium text-[#1C2024] dark:text-[#F5F5F5] leading-none">{currentUser?.name}</p>
+            <p className="text-xs text-[#64748B] dark:text-[#A1AAB5] mt-1 font-semibold">{currentUser?.role}</p>
+            <p className="text-[10px] text-[#94A3B8] dark:text-[#7C8591] mt-0.5">{currentUser?.email}</p>
           </div>
 
           <button
             onClick={() => setShowProfileMenu(!showProfileMenu)}
-            className="h-9 w-9 rounded-full bg-[#EAF3FE] dark:bg-[#163A59] flex items-center justify-center text-[#2482ED] dark:text-[#38BDF8] focus:outline-none focus:ring-2 focus:ring-[#2482ED] border border-[#DDE6F0] dark:border-[#23415C] transition-colors"
+            className="h-9 w-9 rounded-full bg-[#FEF2F2] dark:bg-[#252A30] flex items-center justify-center text-[#991B1B] dark:text-[#F87171] focus:outline-none focus:ring-2 focus:ring-[#991B1B] border border-[#FECACA] dark:border-[#343A40] transition-colors cursor-pointer"
           >
             <User className="h-5 w-5" />
           </button>
 
           {showProfileMenu && (
-            <div className="absolute right-0 top-12 mt-2 w-48 bg-white dark:bg-[#102A43] rounded-md shadow-lg py-1 border border-[#DDE6F0] dark:border-[#23415C] z-50">
-              <div className="px-4 py-2 border-b border-gray-100 dark:border-slate-700 sm:hidden">
-                <p className="text-sm font-medium text-[#162033] dark:text-white">{currentUser?.name}</p>
-                <p className="text-xs text-[#64748B] dark:text-[#B8CCE0] font-semibold">{currentUser?.role}</p>
-                <p className="text-[10px] text-[#94A3B8] dark:text-[#8FA9BF]">{currentUser?.email}</p>
+            <div className="absolute right-0 top-12 mt-2 w-48 bg-white dark:bg-[#1E2226] rounded-lg shadow-lg py-1 border border-[#E2E8F0] dark:border-[#343A40] z-50">
+              <div className="px-4 py-2 border-b border-[#E2E8F0] dark:border-[#343A40] sm:hidden">
+                <p className="text-sm font-medium text-[#1C2024] dark:text-[#F5F5F5]">{currentUser?.name}</p>
+                <p className="text-xs text-[#64748B] dark:text-[#A1AAB5] font-semibold">{currentUser?.role}</p>
+                <p className="text-[10px] text-[#94A3B8] dark:text-[#7C8591]">{currentUser?.email}</p>
               </div>
 
               <button
                 onClick={() => { setShowProfileMenu(false); navigate('/profile'); }}
-                className="w-full text-left px-4 py-2 text-sm text-[#162033] dark:text-[#DDE6F0] hover:bg-[#EAF3FE] dark:hover:bg-[#163A59] flex items-center transition-colors"
+                className="w-full text-left px-4 py-2 text-sm text-[#1C2024] dark:text-[#F5F5F5] hover:bg-[#FEF2F2] hover:text-[#991B1B] dark:hover:bg-[#252A30] dark:hover:text-[#F87171] flex items-center transition-colors cursor-pointer"
               >
                 <User className="w-4 h-4 mr-2" /> My Profile
               </button>
 
               <button
                 onClick={() => { setShowProfileMenu(false); navigate('/settings'); }}
-                className="w-full text-left px-4 py-2 text-sm text-[#162033] dark:text-[#DDE6F0] hover:bg-[#EAF3FE] dark:hover:bg-[#163A59] flex items-center transition-colors"
+                className="w-full text-left px-4 py-2 text-sm text-[#1C2024] dark:text-[#F5F5F5] hover:bg-[#FEF2F2] hover:text-[#991B1B] dark:hover:bg-[#252A30] dark:hover:text-[#F87171] flex items-center transition-colors cursor-pointer"
               >
                 <Settings className="w-4 h-4 mr-2" /> Settings
               </button>

@@ -130,11 +130,11 @@ const SalesReturnDetails = () => {
       {/* Back navigation & Actions */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-5 print:hidden">
         <div className="flex items-center gap-3">
-          <Button variant="ghost" onClick={() => navigate('/sales/returns')} className="p-1.5 h-auto text-[#64748B] hover:text-[#162033] dark:hover:text-white">
+          <Button variant="ghost" onClick={() => navigate('/sales/returns')} className="p-1.5 h-auto text-[#64748B] hover:text-[#1C2024] dark:hover:text-white">
             <ArrowLeft className="w-4 h-4 mr-1" />
             <span className="text-xs font-semibold">Back to Returns</span>
           </Button>
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#2482ED]/10 text-[#2482ED] dark:bg-[#2482ED]/20 dark:text-blue-400 border border-[#2482ED]/20">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#991B1B]/10 text-[#991B1B] dark:bg-[#991B1B]/20 dark:text-[#FCA5A5] border border-[#991B1B]/20">
             {ret.id}
           </span>
           <StatusBadge status={ret.status || 'Processed'} />
@@ -146,12 +146,12 @@ const SalesReturnDetails = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Return Information */}
-        <div className="bg-white dark:bg-[#132B42] p-6 rounded-xl border border-[#DDE6F0] dark:border-[#263B50] shadow-sm">
-          <h2 className="text-lg font-bold text-[#162033] dark:text-white mb-4">Return Information</h2>
+        <div className="bg-white dark:bg-[#141619] p-6 rounded-xl border border-[#E2E8F0] dark:border-[#343A40] shadow-sm">
+          <h2 className="text-lg font-bold text-[#1C2024] dark:text-white mb-4">Return Information</h2>
           <div className="space-y-3 text-sm">
             <div className="flex justify-between">
               <span className="text-[#64748B] dark:text-slate-400">Return ID:</span>
-              <span className="font-bold text-[#2482ED]">{ret.id}</span>
+              <span className="font-bold text-[#991B1B]">{ret.id}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-gray-500 dark:text-slate-400">Original Invoice:</span>
@@ -189,19 +189,19 @@ const SalesReturnDetails = () => {
             </div>
             <div className="flex justify-between">
               <span className="text-[#64748B] dark:text-slate-400">Reason:</span>
-              <span className="font-medium text-[#162033] dark:text-white">{ret.reason || ret.globalReason || '-'}</span>
+              <span className="font-medium text-[#1C2024] dark:text-white">{ret.reason || ret.globalReason || '-'}</span>
             </div>
           </div>
         </div>
 
         {/* Refund Payment */}
-        <div className="bg-white dark:bg-[#132B42] p-6 rounded-xl border border-[#DDE6F0] dark:border-[#263B50] shadow-sm">
-          <h2 className="text-lg font-bold text-[#162033] dark:text-white mb-4">Refund Payment</h2>
+        <div className="bg-white dark:bg-[#141619] p-6 rounded-xl border border-[#E2E8F0] dark:border-[#343A40] shadow-sm">
+          <h2 className="text-lg font-bold text-[#1C2024] dark:text-white mb-4">Refund Payment</h2>
           {refundPayment ? (
             <div className="space-y-3 text-sm">
               <div className="flex justify-between">
                 <span className="text-[#64748B] dark:text-slate-400">Payment ID:</span>
-                <span className="font-bold text-[#2482ED]">#{refundPayment.id}</span>
+                <span className="font-bold text-[#991B1B]">#{refundPayment.id}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-gray-500 dark:text-slate-400">Reference:</span>
@@ -255,7 +255,7 @@ const SalesReturnDetails = () => {
                   <select 
                     value={refundFormMethod} 
                     onChange={e => setRefundFormMethod(e.target.value)}
-                    className="block w-full rounded-md border border-[#DDE6F0] dark:border-[#263B50] bg-white dark:bg-[#0B1A2A] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2482ED] text-[#162033] dark:text-slate-100"
+                    className="block w-full rounded-md border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#991B1B] text-[#1C2024] dark:text-slate-100"
                   >
                     <option value="Cash">Cash</option>
                     <option value="UPI">UPI</option>
@@ -297,16 +297,16 @@ const SalesReturnDetails = () => {
       </div>
 
       {/* Returned Items */}
-      <div className="bg-white dark:bg-[#132B42] rounded-xl border border-[#DDE6F0] dark:border-[#263B50] shadow-sm overflow-hidden">
-        <div className="px-6 py-4 border-b border-[#DDE6F0] dark:border-[#263B50]">
-          <h2 className="text-lg font-bold text-[#162033] dark:text-white">Returned Items</h2>
+      <div className="bg-white dark:bg-[#141619] rounded-xl border border-[#E2E8F0] dark:border-[#343A40] shadow-sm overflow-hidden">
+        <div className="px-6 py-4 border-b border-[#E2E8F0] dark:border-[#343A40]">
+          <h2 className="text-lg font-bold text-[#1C2024] dark:text-white">Returned Items</h2>
         </div>
         {items.length === 0 ? (
           <p className="px-6 py-4 text-sm text-gray-400 dark:text-slate-500">No item details stored.</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-[#DDE6F0] dark:divide-[#263B50]">
-              <thead className="bg-[#24C9A0] dark:bg-[#1A9F7E]">
+            <table className="min-w-full divide-y divide-[#E2E8F0] dark:divide-[#343A40]">
+              <thead className="bg-[#1C2024] text-white border-b-2 border-[#991B1B]">
                 <tr>
                   <th className="px-6 py-3 text-left text-xs font-bold text-white uppercase">Medicine</th>
                   <th className="px-6 py-3 text-left text-xs font-bold text-white uppercase">Batch</th>
@@ -321,13 +321,13 @@ const SalesReturnDetails = () => {
                   <th className="px-6 py-3 text-left text-xs font-bold text-white uppercase">Reason</th>
                 </tr>
               </thead>
-              <tbody className="bg-white dark:bg-[#132B42] divide-y divide-[#DDE6F0] dark:divide-[#263B50]">
+              <tbody className="bg-white dark:bg-[#141619] divide-y divide-[#E2E8F0] dark:divide-[#343A40]">
                 {items.map((item, idx) => (
-                  <tr key={idx} className="hover:bg-[#F5F8FC] dark:hover:bg-[#0B1A2A]">
-                    <td className="px-6 py-3 text-sm font-medium text-[#162033] dark:text-white">{item.medicineName || item.name || '-'}</td>
+                  <tr key={idx} className="hover:bg-[#F5F7FA] dark:hover:bg-[#141619]">
+                    <td className="px-6 py-3 text-sm font-medium text-[#1C2024] dark:text-white">{item.medicineName || item.name || '-'}</td>
                     <td className="px-6 py-3 text-sm text-[#64748B] dark:text-slate-400">{item.batchNumber || item.batch || '-'}</td>
-                    <td className="px-6 py-3 text-sm text-right text-[#162033] dark:text-white font-medium">{item.quantity ?? item.returnQty ?? '-'}</td>
-                    <td className="px-6 py-3 text-sm text-right text-[#162033] dark:text-white">
+                    <td className="px-6 py-3 text-sm text-right text-[#1C2024] dark:text-white font-medium">{item.quantity ?? item.returnQty ?? '-'}</td>
+                    <td className="px-6 py-3 text-sm text-right text-[#1C2024] dark:text-white">
                       {item.sellingPrice != null ? `₹${Number(item.sellingPrice).toFixed(2)}` : (item.rate != null ? `₹${Number(item.rate).toFixed(2)}` : '-')}
                     </td>
                     {items.some(i => i.discount) && (
@@ -344,12 +344,12 @@ const SalesReturnDetails = () => {
                   </tr>
                 ))}
               </tbody>
-              <tfoot className="bg-[#F5F8FC] dark:bg-[#0B1A2A]">
+              <tfoot className="bg-[#F5F7FA] dark:bg-[#141619]">
                 <tr>
-                  <td colSpan={3 + (items.some(i => i.discount) ? 1 : 0) + (items.some(i => i.gst) ? 1 : 0)} className="px-6 py-4 text-sm font-bold text-[#162033] dark:text-white text-right">
+                  <td colSpan={3 + (items.some(i => i.discount) ? 1 : 0) + (items.some(i => i.gst) ? 1 : 0)} className="px-6 py-4 text-sm font-bold text-[#1C2024] dark:text-white text-right">
                     Total Refund:
                   </td>
-                  <td className="px-6 py-4 text-lg font-bold text-[#162033] dark:text-white text-right" colSpan="2">
+                  <td className="px-6 py-4 text-lg font-bold text-[#1C2024] dark:text-white text-right" colSpan="2">
                     ₹{refundAmount.toFixed(2)}
                   </td>
                 </tr>

@@ -28,7 +28,7 @@ const FefoView = () => {
   }, []);
 
   const columns = [
-    { header: 'Medicine', accessor: 'medicineName', cell: (row) => <span className="font-medium text-[#162033] dark:text-white">{row.medicineName}</span> },
+    { header: 'Medicine', accessor: 'medicineName', cell: (row) => <span className="font-medium text-[#1C2024] dark:text-white">{row.medicineName}</span> },
     { header: 'Batch', accessor: 'batch' },
     { header: 'Expiry Date', accessor: 'expiryDate' },
     { header: 'Stock', accessor: 'quantity' },
@@ -37,7 +37,7 @@ const FefoView = () => {
       accessor: 'fefo', 
       cell: (row, idx) => {
         if (idx === 0 || idx === 2) {
-          return <span className="px-2.5 py-0.5 inline-flex text-[11px] font-bold rounded-full bg-[#E5F9F4] text-[#24C9A0] dark:bg-[#24C9A0]/10 dark:text-[#24C9A0] border border-[#24C9A0]/30 uppercase tracking-wide">SELL FIRST</span>;
+          return <span className="px-2.5 py-0.5 inline-flex text-[11px] font-bold rounded-full bg-[#ECFDF5] text-[#10B981] dark:bg-[#10B981]/10 dark:text-[#10B981] border border-[#10B981]/30 uppercase tracking-wide">SELL FIRST</span>;
         }
         return <span className="text-[#94A3B8] dark:text-slate-500 text-[11px] uppercase tracking-wide font-medium">Standard</span>;
       }

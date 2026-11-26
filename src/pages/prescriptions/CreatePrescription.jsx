@@ -99,7 +99,7 @@ const CreatePrescription = () => {
   return (
     <div className="space-y-6 w-full pb-12">
       <div className="flex items-center justify-between mb-4">
-        <Button variant="ghost" onClick={() => navigate('/prescriptions')} className="inline-flex items-center text-xs text-[#64748B] hover:text-[#162033] dark:hover:text-white p-0 h-auto">
+        <Button variant="ghost" onClick={() => navigate('/prescriptions')} className="inline-flex items-center text-xs text-[#64748B] hover:text-[#1C2024] dark:hover:text-white p-0 h-auto">
           <ArrowLeft className="w-4 h-4 mr-1.5" /> Back to Prescriptions
         </Button>
       </div>
@@ -117,7 +117,7 @@ const CreatePrescription = () => {
                 </label>
                 <select 
                   {...register('customerId')}
-                  className={`block w-full rounded-md border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm text-gray-900 dark:text-slate-100 ${errors.customerId ? 'border-red-500' : ''}`}
+                  className={`block w-full rounded-md border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2 text-sm text-gray-900 dark:text-slate-100 ${errors.customerId ? 'border-red-500' : ''}`}
                 >
                   <option value="">Select Customer...</option>
                   {customers.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
@@ -147,7 +147,7 @@ const CreatePrescription = () => {
             <div className="pt-4 border-t border-gray-200 dark:border-slate-700">
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Prescription Document</label>
               <div className="flex items-center justify-center w-full">
-                <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-gray-300 dark:border-slate-600 rounded-lg cursor-pointer bg-gray-50 dark:bg-slate-800/50 hover:bg-gray-100 dark:hover:bg-slate-750 transition-colors">
+                <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-gray-300 dark:border-slate-600 rounded-lg cursor-pointer bg-gray-50 dark:bg-slate-800/50 hover:bg-gray-100 dark:hover:bg-[#252A30] transition-colors">
                   <div className="flex flex-col items-center justify-center pt-5 pb-6">
                     <FileUp className="w-8 h-8 text-gray-400 dark:text-slate-500 mb-2" />
                     <p className="mb-2 text-sm text-gray-500 dark:text-slate-400">
@@ -179,7 +179,7 @@ const CreatePrescription = () => {
                     </label>
                     <select 
                       {...register(`medicines.${index}.medicineId`)}
-                      className={`block w-full rounded-md border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm text-gray-900 dark:text-slate-100 ${errors.medicines?.[index]?.medicineId ? 'border-red-500' : ''}`}
+                      className={`block w-full rounded-md border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2 text-sm text-gray-900 dark:text-slate-100 ${errors.medicines?.[index]?.medicineId ? 'border-red-500' : ''}`}
                     >
                       <option value="">Select Medicine...</option>
                       {medicines.map(m => <option key={m.id} value={m.id}>{m.name}</option>)}
@@ -250,7 +250,7 @@ const CreatePrescription = () => {
                       type="text"
                       placeholder="e.g. Take after meals"
                       {...register(`medicines.${index}.instructions`)}
-                      className="block w-full rounded-md border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm text-gray-900 dark:text-slate-100"
+                      className="block w-full rounded-md border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2 text-sm text-gray-900 dark:text-slate-100"
                     />
                   </div>
                 </div>

@@ -124,10 +124,10 @@ const BackupSettings = () => {
         {/* Left Column: Automated Backups */}
         <div className="space-y-6">
           <SettingsSection title="Automated Backup Schedule">
-            <div className="bg-[#F8FAFC] dark:bg-slate-800/40 p-4 rounded-xl border border-[#DDE6F0] dark:border-slate-700/60 space-y-4">
-              <label className="flex items-center justify-between p-2.5 rounded-lg border border-[#DDE6F0] dark:border-slate-700/60 bg-white dark:bg-[#102A43] cursor-pointer">
+            <div className="bg-[#F8FAFC] dark:bg-slate-800/40 p-4 rounded-xl border border-[#E2E8F0] dark:border-slate-700/60 space-y-4">
+              <label className="flex items-center justify-between p-2.5 rounded-lg border border-[#E2E8F0] dark:border-slate-700/60 bg-white dark:bg-[#1E2226] cursor-pointer">
                 <div>
-                  <span className="block text-xs sm:text-sm font-bold text-[#162033] dark:text-white">
+                  <span className="block text-xs sm:text-sm font-bold text-[#1C2024] dark:text-white">
                     Enable Automated Periodic Backups
                   </span>
                   <span className="block text-[11px] text-[#64748B] dark:text-slate-400 mt-0.5">
@@ -139,7 +139,7 @@ const BackupSettings = () => {
                   name="autoBackup" 
                   checked={formData.autoBackup || false} 
                   onChange={handleChange} 
-                  className="h-4 w-4 text-[#2482ED] rounded border-[#DDE6F0] dark:border-slate-600 focus:ring-[#2482ED] cursor-pointer" 
+                  className="h-4 w-4 text-[#991B1B] rounded border-[#E2E8F0] dark:border-slate-600 focus:ring-[#991B1B] cursor-pointer" 
                 />
               </label>
 
@@ -154,7 +154,7 @@ const BackupSettings = () => {
                       name="frequency" 
                       value={formData.frequency || 'Daily'} 
                       onChange={handleChange} 
-                      className="block w-full rounded-lg border border-[#DDE6F0] dark:border-[#263B50] bg-white dark:bg-[#132B42] px-3 py-2 text-sm focus:border-[#2482ED] focus:outline-none focus:ring-2 focus:ring-[#2482ED] text-[#162033] dark:text-slate-100 transition-colors"
+                      className="block w-full rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2 text-sm focus:border-[#991B1B] focus:outline-none focus:ring-2 focus:ring-[#991B1B] text-[#1C2024] dark:text-slate-100 transition-colors"
                     >
                       <option value="Hourly">Hourly (High Frequency)</option>
                       <option value="Daily">Daily (Midnight Batch - Recommended)</option>
@@ -172,7 +172,7 @@ const BackupSettings = () => {
                       name="retentionDays" 
                       value={formData.retentionDays || 30} 
                       onChange={handleChange} 
-                      className="block w-full rounded-lg border border-[#DDE6F0] dark:border-[#263B50] bg-white dark:bg-[#132B42] px-3 py-2 text-sm focus:border-[#2482ED] focus:outline-none focus:ring-2 focus:ring-[#2482ED] text-[#162033] dark:text-slate-100 transition-colors"
+                      className="block w-full rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2 text-sm focus:border-[#991B1B] focus:outline-none focus:ring-2 focus:ring-[#991B1B] text-[#1C2024] dark:text-slate-100 transition-colors"
                     >
                       <option value="7">Keep archives for 7 days</option>
                       <option value="30">Keep archives for 30 days</option>
@@ -189,7 +189,7 @@ const BackupSettings = () => {
         {/* Right Column: Manual Snapshot & Restore */}
         <div className="space-y-6">
           <SettingsSection title="Manual Snapshot Download">
-            <div className="bg-[#F8FAFC] dark:bg-slate-800/40 p-4 rounded-xl border border-[#DDE6F0] dark:border-slate-700/60 space-y-3">
+            <div className="bg-[#F8FAFC] dark:bg-slate-800/40 p-4 rounded-xl border border-[#E2E8F0] dark:border-slate-700/60 space-y-3">
               <p className="text-xs text-[#64748B] dark:text-slate-400">
                 Generate an immediate full export containing all medicines, batches, customers, sales invoices, and security configurations.
               </p>
@@ -205,27 +205,27 @@ const BackupSettings = () => {
               </Button>
 
               {lastBackupDetails.date && (
-                <div className="pt-2 text-[11px] text-[#64748B] dark:text-slate-400 border-t border-[#DDE6F0]/70 dark:border-slate-700/50 flex justify-between">
-                  <span>Last backup: <strong className="text-[#162033] dark:text-slate-200">{new Date(lastBackupDetails.date).toLocaleDateString()}</strong></span>
-                  <span>Size: <strong className="text-[#162033] dark:text-slate-200">{lastBackupDetails.size}</strong></span>
+                <div className="pt-2 text-[11px] text-[#64748B] dark:text-slate-400 border-t border-[#E2E8F0]/70 dark:border-slate-700/50 flex justify-between">
+                  <span>Last backup: <strong className="text-[#1C2024] dark:text-slate-200">{new Date(lastBackupDetails.date).toLocaleDateString()}</strong></span>
+                  <span>Size: <strong className="text-[#1C2024] dark:text-slate-200">{lastBackupDetails.size}</strong></span>
                 </div>
               )}
             </div>
           </SettingsSection>
 
           <SettingsSection title="Restore System State">
-            <div className="bg-[#F8FAFC] dark:bg-slate-800/40 p-4 rounded-xl border border-[#DDE6F0] dark:border-slate-700/60 space-y-3">
+            <div className="bg-[#F8FAFC] dark:bg-slate-800/40 p-4 rounded-xl border border-[#E2E8F0] dark:border-slate-700/60 space-y-3">
               <p className="text-xs text-[#64748B] dark:text-slate-400">
-                Upload a verified ERP <code className="font-mono bg-white dark:bg-slate-800 px-1 py-0.5 rounded border border-[#DDE6F0] dark:border-slate-700">.json</code> snapshot to rollback or restore data.
+                Upload a verified ERP <code className="font-mono bg-white dark:bg-slate-800 px-1 py-0.5 rounded border border-[#E2E8F0] dark:border-slate-700">.json</code> snapshot to rollback or restore data.
               </p>
 
-              <label className="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-[#DDE6F0] dark:border-slate-700 rounded-xl cursor-pointer bg-white dark:bg-[#102A43] hover:bg-[#F5F8FC] dark:hover:bg-slate-800/50 transition-colors p-3 text-center">
+              <label className="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-[#E2E8F0] dark:border-slate-700 rounded-xl cursor-pointer bg-white dark:bg-[#1E2226] hover:bg-[#F5F7FA] dark:hover:bg-slate-800/50 transition-colors p-3 text-center">
                 {restoring ? (
-                  <RefreshCw className="w-6 h-6 text-[#2482ED] animate-spin mb-1" />
+                  <RefreshCw className="w-6 h-6 text-[#991B1B] animate-spin mb-1" />
                 ) : (
-                  <UploadCloud className="w-6 h-6 text-[#2482ED] mb-1" />
+                  <UploadCloud className="w-6 h-6 text-[#991B1B] mb-1" />
                 )}
-                <span className="text-xs font-semibold text-[#162033] dark:text-white">
+                <span className="text-xs font-semibold text-[#1C2024] dark:text-white">
                   {restoring ? 'Restoring Database...' : 'Click to select or drop backup file'}
                 </span>
                 <span className="text-[10px] text-[#94A3B8] dark:text-slate-500 mt-0.5">

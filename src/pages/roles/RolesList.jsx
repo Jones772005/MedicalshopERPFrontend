@@ -71,8 +71,8 @@ const RolesList = () => {
       accessor: 'name',
       cell: (row) => (
         <div className="flex items-center">
-          <div className="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center mr-3">
-            <Shield className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+          <div className="w-8 h-8 rounded-full bg-[#FEF2F2] dark:bg-[#991B1B]/25 border border-[#FECACA]/60 dark:border-[#991B1B]/40 flex items-center justify-center mr-3">
+            <Shield className="w-4 h-4 text-[#991B1B] dark:text-[#FCA5A5]" />
           </div>
           <div>
             <div className="font-medium text-gray-900 dark:text-white">{row.name}</div>
@@ -89,7 +89,7 @@ const RolesList = () => {
         <div className="flex space-x-1">
           <button
             title="View Permission Matrix"
-            className="p-1.5 rounded text-amber-500 hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-900/20 transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#1E2226] text-amber-600 dark:text-amber-400 hover:bg-amber-50 hover:border-amber-300 dark:hover:bg-amber-950/30 dark:hover:border-amber-700/60 transition-colors cursor-pointer"
             onClick={() => navigate(`/roles/${row.id}`)}
           >
             <Eye className="w-4 h-4" />
@@ -98,14 +98,14 @@ const RolesList = () => {
             {/* Configure now opens the side sheet instead of navigating */}
             <button
               title="Configure Role"
-              className="p-1.5 rounded text-[#2482ED] hover:text-blue-700 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#1E2226] text-[#991B1B] dark:text-[#FCA5A5] hover:bg-[#FEF2F2] hover:border-[#991B1B] dark:hover:bg-[#991B1B]/20 dark:hover:border-[#F87171] transition-colors cursor-pointer"
               onClick={() => setEditRoleId(row.id)}
             >
               <Settings className="w-4 h-4" />
             </button>
             <button
               title="Delete Role"
-              className="p-1.5 rounded text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#1E2226] text-red-600 dark:text-red-400 hover:bg-red-50 hover:border-red-300 dark:hover:bg-red-950/30 dark:hover:border-red-700/60 transition-colors cursor-pointer"
               onClick={() => openDeleteDialog(row)}
             >
               <Trash2 className="w-4 h-4" />
@@ -130,7 +130,7 @@ const RolesList = () => {
         }
       />
 
-      <div className="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-gray-200 dark:border-slate-700 overflow-hidden">
+      <div className="bg-white dark:bg-[#1E2226] rounded-lg shadow-xs border border-[#E2E8F0] dark:border-[#343A40] overflow-hidden">
         {loading ? <LoadingSpinner /> : (
           <DataTable columns={columns} data={roles} searchPlaceholder="Search roles..." />
         )}

@@ -117,7 +117,7 @@ const Notifications = () => {
         }
       />
 
-      <div className="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-gray-200 dark:border-slate-700 overflow-hidden">
+      <div className="bg-white dark:bg-[#1E2226] rounded-lg shadow-xs border border-[#E2E8F0] dark:border-[#343A40] overflow-hidden">
         {/* Tabs */}
         <div className="border-b border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-900/50 px-4">
           <nav className="-mb-px flex space-x-6 overflow-x-auto">
@@ -160,7 +160,7 @@ const Notifications = () => {
               <div 
                 key={notification.id}
                 onClick={() => handleNotificationClick(notification)}
-                className={`p-4 sm:p-6 hover:bg-gray-50 dark:hover:bg-slate-750 cursor-pointer transition-colors flex items-start space-x-4 ${!notification.read ? 'bg-blue-50/30 dark:bg-blue-900/10' : ''}`}
+                className={`p-4 sm:p-6 hover:bg-[#F8FAFC] dark:hover:bg-[#252A30] cursor-pointer transition-colors flex items-start space-x-4 ${!notification.read ? 'bg-[#FEF2F2]/50 dark:bg-[#991B1B]/10' : ''}`}
               >
                 <div className="flex-shrink-0 mt-1">
                   {getPriorityIcon(notification.priority)}

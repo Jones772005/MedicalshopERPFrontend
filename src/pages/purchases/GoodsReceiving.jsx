@@ -159,11 +159,11 @@ const GoodsReceiving = () => {
     <div className="space-y-6 w-full pb-12">
       <div className="flex items-center justify-between gap-3 mb-5">
         <div className="flex items-center gap-3">
-          <Button variant="ghost" onClick={() => navigate(`/purchases/${id}`)} className="p-1.5 h-auto text-[#64748B] hover:text-[#162033] dark:hover:text-white">
+          <Button variant="ghost" onClick={() => navigate(`/purchases/${id}`)} className="p-1.5 h-auto text-[#64748B] hover:text-[#1C2024] dark:hover:text-white">
             <ArrowLeft className="w-4 h-4 mr-1" />
             <span className="text-xs font-semibold">Back to Purchase Order</span>
           </Button>
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#2482ED]/10 text-[#2482ED] dark:bg-[#2482ED]/20 dark:text-blue-400 border border-[#2482ED]/20">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#991B1B]/10 text-[#991B1B] dark:bg-[#991B1B]/20 dark:text-[#FCA5A5] border border-[#991B1B]/20">
             PO #{purchase.purchaseOrderNumber}
           </span>
         </div>
@@ -176,7 +176,7 @@ const GoodsReceiving = () => {
           </CardHeader>
           <CardContent className="p-0 overflow-x-auto">
             <table className="min-w-full divide-y divide-gray-200 dark:divide-slate-700">
-              <thead className="bg-[#24C9A0] text-white">
+              <thead className="bg-[#1C2024] text-white border-b-2 border-[#991B1B]">
                 <tr>
                   <th scope="col" className="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider">Medicine</th>
                   <th scope="col" className="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider w-24">Ordered</th>
@@ -187,10 +187,10 @@ const GoodsReceiving = () => {
                   <th scope="col" className="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider w-40">Expiry Date *</th>
                 </tr>
               </thead>
-              <tbody className="bg-white dark:bg-[#102A43] divide-y divide-[#DDE6F0] dark:divide-slate-700/50">
+              <tbody className="bg-white dark:bg-[#1E2226] divide-y divide-[#E2E8F0] dark:divide-slate-700/50">
                 {fields.map((field, index) => (
-                  <tr key={field.id} className="hover:bg-[#F5F8FC] dark:hover:bg-slate-800/50">
-                    <td className="px-4 py-4 whitespace-nowrap text-sm font-medium text-[#162033] dark:text-white">
+                  <tr key={field.id} className="hover:bg-[#F5F7FA] dark:hover:bg-slate-800/50">
+                    <td className="px-4 py-4 whitespace-nowrap text-sm font-medium text-[#1C2024] dark:text-white">
                       <input type="hidden" {...register(`items.${index}.id`, { valueAsNumber: true })} />
                       <input type="hidden" {...register(`items.${index}.medicineId`, { valueAsNumber: true })} />
                       <input type="hidden" {...register(`items.${index}.orderedQuantity`, { valueAsNumber: true })} />
@@ -204,7 +204,7 @@ const GoodsReceiving = () => {
                         type="number" 
                         min="0"
                         {...register(`items.${index}.receivedQuantity`, { valueAsNumber: true })} 
-                        className={`block w-full rounded-md border-[#DDE6F0] dark:border-slate-700 bg-white dark:bg-[#102A43] px-2 py-1.5 text-[13px] text-[#162033] dark:text-white ${errors.items?.[index]?.receivedQuantity ? 'border-red-500' : ''}`}
+                        className={`block w-full rounded-md border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-[#1E2226] px-2 py-1.5 text-[13px] text-[#1C2024] dark:text-white ${errors.items?.[index]?.receivedQuantity ? 'border-red-500' : ''}`}
                       />
                       {errors.items?.[index]?.receivedQuantity && <span className="text-[12px] text-red-500">{errors.items[index].receivedQuantity.message}</span>}
                     </td>
@@ -213,7 +213,7 @@ const GoodsReceiving = () => {
                         type="text" 
                         placeholder="Batch Number"
                         {...register(`items.${index}.batchNumber`)} 
-                        className={`block w-full rounded-md border-[#DDE6F0] dark:border-slate-700 bg-white dark:bg-[#102A43] px-2 py-1.5 text-[13px] text-[#162033] dark:text-white ${errors.items?.[index]?.batchNumber ? 'border-red-500' : ''}`}
+                        className={`block w-full rounded-md border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-[#1E2226] px-2 py-1.5 text-[13px] text-[#1C2024] dark:text-white ${errors.items?.[index]?.batchNumber ? 'border-red-500' : ''}`}
                       />
                       {errors.items?.[index]?.batchNumber && <span className="text-[12px] text-red-500">{errors.items[index].batchNumber.message}</span>}
                     </td>
@@ -222,21 +222,21 @@ const GoodsReceiving = () => {
                         type="text" 
                         placeholder="Rack (e.g. R-03)"
                         {...register(`items.${index}.rackNumber`)} 
-                        className={`block w-full rounded-md border-[#DDE6F0] dark:border-slate-700 bg-white dark:bg-[#102A43] px-2 py-1.5 text-[13px] text-[#162033] dark:text-white`}
+                        className={`block w-full rounded-md border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-[#1E2226] px-2 py-1.5 text-[13px] text-[#1C2024] dark:text-white`}
                       />
                     </td>
                     <td className="px-4 py-2">
                       <input 
                         type="date" 
                         {...register(`items.${index}.manufacturingDate`)} 
-                        className="block w-full rounded-md border-[#DDE6F0] dark:border-slate-700 bg-white dark:bg-[#102A43] px-2 py-1.5 text-[13px] text-[#162033] dark:text-white"
+                        className="block w-full rounded-md border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-[#1E2226] px-2 py-1.5 text-[13px] text-[#1C2024] dark:text-white"
                       />
                     </td>
                     <td className="px-4 py-2">
                       <input 
                         type="date" 
                         {...register(`items.${index}.expiryDate`)} 
-                        className={`block w-full rounded-md border-[#DDE6F0] dark:border-slate-700 bg-white dark:bg-[#102A43] px-2 py-1.5 text-[13px] text-[#162033] dark:text-white ${errors.items?.[index]?.expiryDate ? 'border-red-500' : ''}`}
+                        className={`block w-full rounded-md border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-[#1E2226] px-2 py-1.5 text-[13px] text-[#1C2024] dark:text-white ${errors.items?.[index]?.expiryDate ? 'border-red-500' : ''}`}
                       />
                       {errors.items?.[index]?.expiryDate && <span className="text-[12px] text-red-500">{errors.items[index].expiryDate.message}</span>}
                     </td>

@@ -21,20 +21,20 @@ const StatCard = ({ title, value, icon, trend, trendValue, color }) => {
 
   return (
     <Card>
-      <CardContent className="p-6">
-        <div className="flex items-center justify-between space-x-4">
-          <div>
-            <p className="text-sm font-medium text-[#64748B] dark:text-slate-400 mb-1">{title}</p>
-            <h4 className="text-2xl font-bold text-[#162033] dark:text-white">{value}</h4>
+      <CardContent className="p-4 sm:p-5">
+        <div className="flex items-center justify-between space-x-3">
+          <div className="min-w-0">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[#64748B] dark:text-[#A1AAB5] mb-1 truncate">{title}</p>
+            <h4 className="text-xl sm:text-2xl font-bold text-[#1C2024] dark:text-[#F5F5F5] tracking-tight tabular-nums truncate">{value}</h4>
           </div>
           {IconComponent && (
             <div className={cn(
-              "p-2 rounded-lg flex items-center justify-center shrink-0",
-              resolvedColor === 'primary' && "bg-primary-50 dark:bg-primary-900/40 text-primary-600 dark:text-primary-400",
-              resolvedColor === 'info' && "bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400",
-              resolvedColor === 'success' && "bg-green-50 dark:bg-green-900/40 text-green-600 dark:text-green-400",
-              resolvedColor === 'warning' && "bg-yellow-50 dark:bg-yellow-900/40 text-yellow-600 dark:text-yellow-400",
-              resolvedColor === 'danger' && "bg-red-50 dark:bg-red-900/40 text-red-600 dark:text-red-400",
+              "p-2.5 rounded-lg flex items-center justify-center shrink-0 border",
+              (resolvedColor === 'primary' || resolvedColor === 'rose') && "bg-[#FEF2F2] dark:bg-[#991B1B]/25 text-[#991B1B] dark:text-[#FCA5A5] border-[#FECACA]/70 dark:border-[#991B1B]/40",
+              (resolvedColor === 'info' || resolvedColor === 'blue') && "bg-slate-100 dark:bg-[#252A30] text-[#1C2024] dark:text-[#F5F5F5] border-[#E2E8F0] dark:border-[#343A40]",
+              (resolvedColor === 'success' || resolvedColor === 'emerald') && "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border-emerald-200/70 dark:border-emerald-800/50",
+              (resolvedColor === 'warning' || resolvedColor === 'amber') && "bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border-amber-200/70 dark:border-amber-800/50",
+              resolvedColor === 'danger' && "bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-400 border-red-200/70 dark:border-red-800/50",
             )}>
               {isJsxElement
                 ? IconComponent
@@ -43,15 +43,15 @@ const StatCard = ({ title, value, icon, trend, trendValue, color }) => {
             </div>
           )}
         </div>
-        {trend && (
-          <div className="mt-4 flex items-center text-sm">
+        {trend && trend !== 'neutral' && trendValue && (
+          <div className="mt-3 flex items-center text-xs sm:text-sm">
             <span className={cn(
               "font-medium mr-2",
-              trend === 'up' ? "text-green-600 dark:text-green-400" : "text-red-600 dark:text-red-400"
+              trend === 'up' ? "text-emerald-600 dark:text-emerald-400" : "text-red-600 dark:text-red-400"
             )}>
               {trend === 'up' ? '↑' : '↓'} {trendValue}
             </span>
-            <span className="text-[#64748B] dark:text-slate-400">vs last month</span>
+            <span className="text-[#64748B] dark:text-[#A1AAB5]">vs last month</span>
           </div>
         )}
       </CardContent>

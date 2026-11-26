@@ -48,7 +48,7 @@ const PermissionMatrix = ({ permissions = {}, onChange, disabled = false, compac
             placeholder="Search screens..."
             value={search}
             onChange={e => setSearch(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 text-sm rounded-md border border-[#DDE6F0] dark:border-slate-600 bg-white dark:bg-slate-900 text-[#162033] dark:text-white placeholder-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#2482ED]/30"
+            className="w-full pl-9 pr-3 py-2 text-sm rounded-md border border-[#E2E8F0] dark:border-slate-600 bg-white dark:bg-slate-900 text-[#1C2024] dark:text-white placeholder-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#991B1B]/30"
           />
         </div>
       </div>
@@ -63,7 +63,7 @@ const PermissionMatrix = ({ permissions = {}, onChange, disabled = false, compac
           <div key={section.id}>
             {/* Section header */}
             <div className={`${px} pt-4 pb-1.5`}>
-              <p className="text-[10.5px] font-bold uppercase tracking-[0.13em] text-[#2482ED] dark:text-blue-400">
+              <p className="text-[10.5px] font-bold uppercase tracking-[0.13em] text-[#991B1B] dark:text-[#FCA5A5]">
                 {section.label}
               </p>
             </div>
@@ -81,14 +81,14 @@ const PermissionMatrix = ({ permissions = {}, onChange, disabled = false, compac
               return (
                 <div
                   key={screen.id}
-                  className={`${px} ${py} border-b border-[#DDE6F0] dark:border-slate-700/60 hover:bg-[#F5F8FC] dark:hover:bg-[#1A3A5C]/30 transition-colors`}
+                  className={`${px} ${py} border-b border-[#E2E8F0] dark:border-slate-700/60 hover:bg-[#F5F7FA] dark:hover:bg-[#1A3A5C]/30 transition-colors`}
                 >
                   <div className="flex items-start gap-3">
                     {/* Screen-level "select all" checkbox */}
                     <input
                       type="checkbox"
                       title={`Toggle all ${screen.label} permissions`}
-                      className="mt-[3px] h-3.5 w-3.5 rounded border-gray-300 dark:border-slate-600 dark:bg-slate-700 text-[#2482ED] focus:ring-[#2482ED] cursor-pointer flex-shrink-0 disabled:opacity-40"
+                      className="mt-[3px] h-3.5 w-3.5 rounded border-gray-300 dark:border-slate-600 dark:bg-slate-700 text-[#991B1B] focus:ring-[#991B1B] cursor-pointer flex-shrink-0 disabled:opacity-40"
                       checked={allChecked}
                       ref={el => { if (el) el.indeterminate = indeterminate; }}
                       onChange={e => {
@@ -98,7 +98,7 @@ const PermissionMatrix = ({ permissions = {}, onChange, disabled = false, compac
                     />
                     <div className="flex-1 min-w-0">
                       {/* Screen name */}
-                      <p className="text-[13px] font-semibold text-[#162033] dark:text-white mb-1.5 leading-tight">
+                      <p className="text-[13px] font-semibold text-[#1C2024] dark:text-white mb-1.5 leading-tight">
                         {screen.label}
                       </p>
                       {/* Actions row */}
@@ -112,7 +112,7 @@ const PermissionMatrix = ({ permissions = {}, onChange, disabled = false, compac
                             >
                               <input
                                 type="checkbox"
-                                className="h-3.5 w-3.5 rounded border-gray-300 dark:border-slate-600 dark:bg-slate-700 text-[#2482ED] focus:ring-[#2482ED] cursor-pointer disabled:opacity-40"
+                                className="h-3.5 w-3.5 rounded border-gray-300 dark:border-slate-600 dark:bg-slate-700 text-[#991B1B] focus:ring-[#991B1B] cursor-pointer disabled:opacity-40"
                                 checked={!!permissions[key]}
                                 onChange={e => onChange(screen.id, action.id, e.target.checked)}
                                 disabled={disabled}

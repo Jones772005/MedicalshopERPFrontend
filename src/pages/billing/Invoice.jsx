@@ -41,11 +41,11 @@ const Invoice = () => {
       {/* ── ERP PAGE TOOLBAR (FULL AVAILABLE WIDTH) ─────────────── */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-5 print:hidden">
         <div className="flex items-center gap-3">
-          <Button variant="ghost" onClick={() => navigate('/sales')} className="p-1.5 h-auto text-[#64748B] hover:text-[#162033] dark:hover:text-white">
+          <Button variant="ghost" onClick={() => navigate('/sales')} className="p-1.5 h-auto text-[#64748B] hover:text-[#1C2024] dark:hover:text-[#F5F5F5]">
             <ArrowLeft className="w-4 h-4 mr-1" />
             <span className="text-xs font-semibold">Back to Sales</span>
           </Button>
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#2482ED]/10 text-[#2482ED] dark:bg-[#2482ED]/20 dark:text-blue-400 border border-[#2482ED]/20">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FEF2F2] text-[#991B1B] dark:bg-[#991B1B]/25 dark:text-[#FCA5A5] border border-[#FECACA] dark:border-[#991B1B]/40">
             {sale.invoiceNumber || `INV-${sale.id}`}
           </span>
           <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
@@ -63,7 +63,7 @@ const Invoice = () => {
       </div>
 
       {/* ── INVOICE PREVIEW WORKSPACE (DESK CANVAS) ─────────────── */}
-      <div className="w-full bg-[#EBF0F7] dark:bg-slate-900/80 rounded-xl p-4 sm:p-8 lg:p-12 border border-[#DDE6F0] dark:border-slate-800 flex justify-center items-center overflow-x-auto print:p-0 print:border-none print:bg-transparent print:m-0">
+      <div className="w-full bg-[#EEF2F6] dark:bg-[#141619] rounded-xl p-4 sm:p-8 lg:p-12 border border-[#E2E8F0] dark:border-[#343A40] flex justify-center items-center overflow-x-auto print:p-0 print:border-none print:bg-transparent print:m-0">
         <InvoicePreview sale={sale} medicines={medicines} />
       </div>
     </div>

@@ -33,14 +33,14 @@ const RoleDetails = () => {
   const renderPermissionMatrix = () => {
     return (
       <div className="overflow-x-auto">
-        <table className="min-w-full divide-y divide-gray-200 dark:divide-slate-700">
-          <thead className="bg-gray-50 dark:bg-slate-900/50">
+        <table className="min-w-full divide-y divide-[#E2E8F0] dark:divide-[#343A40]">
+          <thead className="bg-[#1C2024] text-white border-b-2 border-[#991B1B]">
             <tr>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-slate-400 uppercase tracking-wider">Module</th>
-              <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 dark:text-slate-400 uppercase tracking-wider">Permissions</th>
+              <th className="px-6 py-3 text-left text-[11px] font-bold text-white uppercase tracking-wider">Module</th>
+              <th className="px-6 py-3 text-center text-[11px] font-bold text-white uppercase tracking-wider">Permissions</th>
             </tr>
           </thead>
-          <tbody className="bg-white dark:bg-slate-800 divide-y divide-gray-200 dark:divide-slate-700">
+          <tbody className="bg-white dark:bg-[#1E2226] divide-y divide-[#E2E8F0] dark:divide-[#343A40]">
             {Object.entries(role.permissions).map(([module, actions]) => (
               <tr key={module}>
                 <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white capitalize">
@@ -75,11 +75,11 @@ const RoleDetails = () => {
     <div className="space-y-6 w-full pb-12">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-5">
         <div className="flex items-center gap-3">
-          <Button variant="ghost" onClick={() => navigate('/roles')} className="p-1.5 h-auto text-[#64748B] hover:text-[#162033] dark:hover:text-white">
+          <Button variant="ghost" onClick={() => navigate('/roles')} className="p-1.5 h-auto text-[#64748B] hover:text-[#1C2024] dark:hover:text-white">
             <ArrowLeft className="w-4 h-4 mr-1" />
             <span className="text-xs font-semibold">Back to Roles</span>
           </Button>
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#2482ED]/10 text-[#2482ED] dark:bg-[#2482ED]/20 dark:text-blue-400 border border-[#2482ED]/20">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#991B1B]/10 text-[#991B1B] dark:bg-[#991B1B]/20 dark:text-[#FCA5A5] border border-[#991B1B]/20">
             {role.name}
           </span>
         </div>
@@ -90,7 +90,7 @@ const RoleDetails = () => {
         </PermissionGuard>
       </div>
 
-      <div className="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-gray-200 dark:border-slate-700 overflow-hidden">
+      <div className="bg-white dark:bg-[#1E2226] rounded-lg shadow-xs border border-[#E2E8F0] dark:border-[#343A40] overflow-hidden">
         <div className="px-6 py-4 border-b border-gray-200 dark:border-slate-700">
           <h3 className="text-lg font-medium text-gray-900 dark:text-white">Permission Matrix</h3>
         </div>

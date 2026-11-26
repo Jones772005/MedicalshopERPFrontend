@@ -48,7 +48,7 @@ const CustomersReport = () => {
   }, []);
 
   const columns = [
-    { header: 'Customer', accessor: 'name', cell: (row) => <span className="font-bold text-[#162033] dark:text-white">{row.name}</span> },
+    { header: 'Customer', accessor: 'name', cell: (row) => <span className="font-bold text-[#1C2024] dark:text-white">{row.name}</span> },
     { header: 'Phone', accessor: 'phone' },
     { header: 'Bills', accessor: 'bills' },
     { header: 'Total Purchases', accessor: 'totalPurchases', cell: (row) => `₹${row.totalPurchases.toFixed(2)}` },
@@ -88,7 +88,7 @@ const CustomersReport = () => {
         />
       </div>
 
-      <div className="bg-white dark:bg-[#132B42] rounded-xl shadow-sm border border-[#DDE6F0] dark:border-[#263B50] overflow-hidden">
+      <div className="bg-white dark:bg-[#141619] rounded-xl shadow-sm border border-[#E2E8F0] dark:border-[#343A40] overflow-hidden">
         {loading ? <LoadingSpinner /> : (
           <DataTable columns={columns} data={data} searchPlaceholder="Search customers..." />
         )}

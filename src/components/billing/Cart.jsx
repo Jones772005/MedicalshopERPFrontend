@@ -57,7 +57,7 @@ const CartQuantityInput = forwardRef(({ quantity, maxQuantity, onChange, onCommi
       onFocus={(e) => e.target.select()}
       onBlur={handleCommit}
       onKeyDown={handleKeyDown}
-      className="w-12 h-8 text-center text-sm font-medium border border-[#D9E6F2] dark:border-[#263B50] bg-white dark:bg-[#132B42] text-[#102A43] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#2482ED] focus:border-[#2482ED] rounded-[4px] [&::-webkit-inner-spin-button]:appearance-none transition-colors"
+      className="w-12 h-8 text-center text-sm font-medium border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] text-[#1C2024] dark:text-[#F5F5F5] focus:outline-none focus:ring-2 focus:ring-[#991B1B] focus:border-[#991B1B] rounded-[4px] [&::-webkit-inner-spin-button]:appearance-none transition-colors"
       style={{ MozAppearance: 'textfield' }}
     />
   );
@@ -135,8 +135,8 @@ const Cart = ({
 
   return (
     <div className="overflow-x-auto">
-      <table className="min-w-full divide-y divide-[#DDE6F0] dark:divide-slate-700/50" role="table">
-        <thead className="bg-[#24C9A0] text-white">
+      <table className="min-w-full divide-y divide-[#E2E8F0] dark:divide-[#343A40]" role="table">
+        <thead className="bg-[#1C2024] text-white border-b-2 border-[#991B1B]">
           <tr>
             <th scope="col" className="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider">Item</th>
             <th scope="col" className="px-4 py-3 text-center text-[11px] font-bold uppercase tracking-wider">Qty</th>
@@ -146,7 +146,7 @@ const Cart = ({
             <th scope="col" className="px-4 py-3 w-10"></th>
           </tr>
         </thead>
-        <tbody className="bg-white dark:bg-[#102A43] divide-y divide-[#DDE6F0] dark:divide-slate-700/50">
+        <tbody className="bg-white dark:bg-[#1E2226] divide-y divide-[#E2E8F0] dark:divide-[#343A40]">
           {items.map((item, index) => {
             const isRowSelected = selectedItemIndex === index;
 
@@ -158,13 +158,13 @@ const Cart = ({
                 onFocus={() => { if (onSelectItemIndex) onSelectItemIndex(index); }}
                 onKeyDown={(e) => handleRowKeyDown(e, index)}
                 aria-label={`${item.medicine.name}, Batch ${item.batch.batch || item.batch.batchNumber || '-'}, Quantity ${item.quantity}`}
-                className={`transition-colors focus:outline-none focus:ring-2 focus:ring-[#2482ED] focus:bg-[#EAF3FE] dark:focus:bg-slate-800/80 cursor-pointer ${
-                  isRowSelected ? 'bg-blue-50/50 dark:bg-slate-800/30' : 'hover:bg-[#F5F8FC] dark:hover:bg-slate-800/50'
+                className={`transition-colors focus:outline-none focus:ring-2 focus:ring-[#991B1B] focus:bg-[#FEF2F2]/60 dark:focus:bg-[#252A30] cursor-pointer ${
+                  isRowSelected ? 'bg-[#FEF2F2]/50 dark:bg-[#991B1B]/10' : 'hover:bg-[#F8FAFC] dark:hover:bg-[#252A30]'
                 }`}
               >
                 <td className="px-4 py-3">
-                  <div className="text-[13px] font-semibold text-[#162033] dark:text-white">{item.medicine.name}</div>
-                  <div className="text-[11px] text-[#64748B] dark:text-slate-400">Batch: {item.batch.batch || item.batch.batchNumber || '-'}</div>
+                  <div className="text-[13px] font-semibold text-[#1C2024] dark:text-[#F5F5F5]">{item.medicine.name}</div>
+                  <div className="text-[11px] text-[#64748B] dark:text-[#A1AAB5]">Batch: {item.batch.batch || item.batch.batchNumber || '-'}</div>
                 </td>
                 <td className="px-4 py-3 text-center">
                   <div className="flex items-center justify-center space-x-2">
@@ -173,7 +173,7 @@ const Cart = ({
                       aria-label="Decrease quantity"
                       onClick={() => onUpdateQuantity(index, item.quantity - 1)}
                       disabled={item.quantity <= 1}
-                      className="flex items-center justify-center w-8 h-8 rounded-lg bg-[#F5F8FC] dark:bg-slate-700 text-[#162033] dark:text-slate-300 disabled:opacity-50 hover:bg-[#DDE6F0] dark:hover:bg-slate-600 focus:outline-none focus:ring-2 focus:ring-[#2482ED] transition-colors"
+                      className="flex items-center justify-center w-8 h-8 rounded-lg bg-[#F5F7FA] dark:bg-[#252A30] text-[#1C2024] dark:text-[#F5F5F5] disabled:opacity-50 hover:bg-[#FEF2F2] hover:text-[#991B1B] dark:hover:bg-[#2D333B] focus:outline-none focus:ring-2 focus:ring-[#991B1B] transition-colors cursor-pointer"
                     >
                       <Minus className="w-3.5 h-3.5" />
                     </button>
@@ -191,20 +191,20 @@ const Cart = ({
                       aria-label="Increase quantity"
                       onClick={() => onUpdateQuantity(index, item.quantity + 1)}
                       disabled={item.quantity >= item.batch.quantity}
-                      className="flex items-center justify-center w-8 h-8 rounded-lg bg-[#F5F8FC] dark:bg-slate-700 text-[#162033] dark:text-slate-300 disabled:opacity-50 hover:bg-[#DDE6F0] dark:hover:bg-slate-600 focus:outline-none focus:ring-2 focus:ring-[#2482ED] transition-colors"
+                      className="flex items-center justify-center w-8 h-8 rounded-lg bg-[#F5F7FA] dark:bg-[#252A30] text-[#1C2024] dark:text-[#F5F5F5] disabled:opacity-50 hover:bg-[#FEF2F2] hover:text-[#991B1B] dark:hover:bg-[#2D333B] focus:outline-none focus:ring-2 focus:ring-[#991B1B] transition-colors cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </td>
-                <td className="px-4 py-3 text-right text-[13px] text-[#162033] dark:text-white">
+                <td className="px-4 py-3 text-right text-[13px] text-[#1C2024] dark:text-[#F5F5F5]">
                   ₹{item.rate.toFixed(2)}
                 </td>
                 <td className="px-4 py-3 text-right">
                   {item.discountType ? (
-                    <div className="text-[13px] font-semibold text-[#24C9A0] dark:text-emerald-400">
+                    <div className="text-[13px] font-semibold text-emerald-600 dark:text-emerald-400">
                       {item.discountType === 'percentage' ? `${item.discountValue}%` : `₹${item.discountValue}`}
-                      <div className="text-[11px] text-[#64748B] dark:text-slate-400">(-₹{calculateItemDiscount(calculateItemSubtotal(item.quantity, item.rate), item).toFixed(2)})</div>
+                      <div className="text-[11px] text-[#64748B] dark:text-[#A1AAB5]">(-₹{calculateItemDiscount(calculateItemSubtotal(item.quantity, item.rate), item).toFixed(2)})</div>
                     </div>
                   ) : (
                     <input
@@ -214,11 +214,11 @@ const Cart = ({
                       value={item.discount}
                       aria-label={`Discount percentage for ${item.medicine.name}`}
                       onChange={(e) => onUpdateDiscount(index, Number(e.target.value) || 0)}
-                      className="w-16 p-1 text-right text-[13px] border border-[#DDE6F0] dark:border-slate-600 rounded bg-white dark:bg-slate-800 text-[#162033] dark:text-slate-100 focus:ring-2 focus:ring-[#2482ED] focus:outline-none"
+                      className="w-16 p-1 text-right text-[13px] border border-[#E2E8F0] dark:border-[#343A40] rounded bg-white dark:bg-[#141619] text-[#1C2024] dark:text-[#F5F5F5] focus:ring-2 focus:ring-[#991B1B] focus:outline-none"
                     />
                   )}
                 </td>
-                <td className="px-4 py-3 text-right text-[13px] font-bold text-[#162033] dark:text-white">
+                <td className="px-4 py-3 text-right text-[13px] font-bold text-[#1C2024] dark:text-[#F5F5F5]">
                   ₹{item.amount.toFixed(2)}
                 </td>
                 <td className="px-4 py-3 text-center">

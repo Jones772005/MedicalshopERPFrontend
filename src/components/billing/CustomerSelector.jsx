@@ -197,7 +197,7 @@ const CustomerSelector = forwardRef(({ onSelect, onSelectComplete }, ref) => {
 
   return (
     <div className="relative mb-4" ref={wrapperRef}>
-      <label htmlFor="customerSearchInput" className="block text-[13px] font-bold text-[#162033] dark:text-white mb-1">
+      <label htmlFor="customerSearchInput" className="block text-[13px] font-bold text-[#1C2024] dark:text-[#F5F5F5] mb-1">
         Customer
       </label>
       <div className="flex space-x-2">
@@ -218,20 +218,20 @@ const CustomerSelector = forwardRef(({ onSelect, onSelectComplete }, ref) => {
           />
           {isDropdownOpen && (
             <div 
-              className="absolute z-50 w-full mt-1 bg-white dark:bg-slate-800 border border-[#DDE6F0] dark:border-slate-700 rounded-lg shadow-xl max-h-60 overflow-y-auto"
+              className="absolute z-50 w-full mt-1 bg-white dark:bg-[#1E2226] border border-[#E2E8F0] dark:border-[#343A40] rounded-lg shadow-xl max-h-60 overflow-y-auto"
               role="listbox"
               aria-label="Customer options"
             >
-              <ul className="divide-y divide-[#DDE6F0] dark:divide-slate-700 p-1">
+              <ul className="divide-y divide-[#E2E8F0] dark:divide-[#343A40] p-1">
                 {/* Option 0: Walk-in Customer */}
                 <li 
                   ref={(el) => { itemRefs.current[0] = el; }}
                   role="option"
                   aria-selected={highlightedIndex === 0}
-                  className={`p-3 rounded-lg cursor-pointer font-medium text-gray-900 dark:text-white transition-colors ${
+                  className={`p-3 rounded-lg cursor-pointer font-medium text-[#1C2024] dark:text-[#F5F5F5] transition-colors ${
                     highlightedIndex === 0 
-                      ? 'bg-[#EAF3FE] dark:bg-[#163A59] ring-2 ring-[#2482ED]' 
-                      : 'hover:bg-gray-50 dark:hover:bg-slate-750'
+                      ? 'bg-[#FEF2F2] dark:bg-[#991B1B]/25 ring-2 ring-[#991B1B]' 
+                      : 'hover:bg-[#F8FAFC] dark:hover:bg-[#252A30]'
                   }`}
                   onMouseEnter={() => setHighlightedIndex(0)}
                   onClick={() => handleSelect(null)}
@@ -252,14 +252,14 @@ const CustomerSelector = forwardRef(({ onSelect, onSelectComplete }, ref) => {
                       aria-selected={isHighlighted}
                       className={`p-3 rounded-lg cursor-pointer transition-colors ${
                         isHighlighted 
-                          ? 'bg-[#EAF3FE] dark:bg-[#163A59] ring-2 ring-[#2482ED]' 
-                          : 'hover:bg-gray-50 dark:hover:bg-slate-750'
+                          ? 'bg-[#FEF2F2] dark:bg-[#991B1B]/25 ring-2 ring-[#991B1B]' 
+                          : 'hover:bg-[#F8FAFC] dark:hover:bg-[#252A30]'
                       }`}
                       onMouseEnter={() => setHighlightedIndex(itemIndex)}
                       onClick={() => handleSelect(c)}
                     >
-                      <div className="font-medium text-gray-900 dark:text-white">{c.name}</div>
-                      <div className="text-sm text-gray-500 dark:text-slate-400">{c.phoneNumber}</div>
+                      <div className="font-medium text-[#1C2024] dark:text-[#F5F5F5]">{c.name}</div>
+                      <div className="text-sm text-[#64748B] dark:text-[#A1AAB5]">{c.phoneNumber}</div>
                     </li>
                   );
                 })}
@@ -276,7 +276,7 @@ const CustomerSelector = forwardRef(({ onSelect, onSelectComplete }, ref) => {
           type="button" 
           variant="outline" 
           onClick={() => setShowModal(true)} 
-          className="px-3 focus:outline-none focus:ring-2 focus:ring-[#2482ED]" 
+          className="px-3 focus:outline-none focus:ring-2 focus:ring-[#991B1B]" 
           title="New Customer"
           aria-label="Add new customer"
         >
@@ -301,16 +301,16 @@ const CustomerSelector = forwardRef(({ onSelect, onSelectComplete }, ref) => {
             className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity" 
             onClick={handleCloseModal}
           ></div>
-          <div className="relative bg-white dark:bg-[#102A43] rounded-xl max-w-sm w-full p-6 shadow-2xl border border-[#DDE6F0] dark:border-slate-700/50">
+          <div className="relative bg-white dark:bg-[#1E2226] rounded-xl max-w-sm w-full p-6 shadow-2xl border border-[#E2E8F0] dark:border-[#343A40]">
             <div className="flex justify-between items-center mb-4">
-              <h3 id="new-customer-title" className="text-[15px] font-bold text-[#162033] dark:text-white">
+              <h3 id="new-customer-title" className="text-[15px] font-bold text-[#1C2024] dark:text-[#F5F5F5]">
                 Add New Customer
               </h3>
               <button 
                 type="button"
                 onClick={handleCloseModal} 
                 aria-label="Close add customer dialog"
-                className="text-[#64748B] hover:text-[#162033] dark:hover:text-white transition-colors rounded p-1 focus:outline-none focus:ring-2 focus:ring-[#2482ED]"
+                className="text-[#64748B] hover:text-[#1C2024] dark:text-[#A1AAB5] dark:hover:text-[#F5F5F5] transition-colors rounded p-1 focus:outline-none focus:ring-2 focus:ring-[#991B1B]"
               >
                 <X className="w-5 h-5" />
               </button>

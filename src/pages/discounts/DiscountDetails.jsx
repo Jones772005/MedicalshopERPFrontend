@@ -85,11 +85,11 @@ const DiscountDetails = () => {
     <div className="space-y-6 w-full pb-12">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-5">
         <div className="flex items-center gap-3">
-          <Button variant="ghost" onClick={() => navigate('/discounts')} className="p-1.5 h-auto text-[#64748B] hover:text-[#162033] dark:hover:text-white">
+          <Button variant="ghost" onClick={() => navigate('/discounts')} className="p-1.5 h-auto text-[#64748B] hover:text-[#1C2024] dark:hover:text-white">
             <ArrowLeft className="w-4 h-4 mr-1" />
             <span className="text-xs font-semibold">Back to Discounts</span>
           </Button>
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#2482ED]/10 text-[#2482ED] dark:bg-[#2482ED]/20 dark:text-blue-400 border border-[#2482ED]/20">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#991B1B]/10 text-[#991B1B] dark:bg-[#991B1B]/20 dark:text-[#FCA5A5] border border-[#991B1B]/20">
             {discount.name}
           </span>
           <StatusBadge status={getDisplayStatus(discount)} />
@@ -120,9 +120,9 @@ const DiscountDetails = () => {
         </div>
       </div>
 
-      <div className="w-full bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-[#DDE6F0] dark:border-slate-700 overflow-hidden">
-        <div className="px-6 py-4 border-b border-[#DDE6F0] dark:border-slate-700 bg-gray-50 dark:bg-slate-900/50">
-          <h2 className="text-[15px] font-bold text-[#162033] dark:text-white">Discount Overview</h2>
+      <div className="w-full bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-[#E2E8F0] dark:border-slate-700 overflow-hidden">
+        <div className="px-6 py-4 border-b border-[#E2E8F0] dark:border-slate-700 bg-gray-50 dark:bg-slate-900/50">
+          <h2 className="text-[15px] font-bold text-[#1C2024] dark:text-white">Discount Overview</h2>
         </div>
 
         <div className="p-6">

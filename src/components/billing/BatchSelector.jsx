@@ -113,15 +113,15 @@ const BatchSelector = ({ medicine, onSelect, onCancel }) => {
       ref={containerRef}
       tabIndex={0}
       onKeyDown={handleKeyDown}
-      className="bg-white dark:bg-[#102A43] border border-[#DDE6F0] dark:border-slate-700/50 rounded-xl shadow-lg overflow-hidden focus:outline-none focus:ring-2 focus:ring-[#2482ED]"
+      className="bg-white dark:bg-[#1E2226] border border-[#E2E8F0] dark:border-[#343A40] rounded-xl shadow-lg overflow-hidden focus:outline-none focus:ring-2 focus:ring-[#991B1B]"
       aria-label={`Select batch for ${medicine.name}`}
     >
-      <div className="px-4 py-3 border-b border-[#DDE6F0] dark:border-slate-700/50 bg-[#F5F8FC] dark:bg-slate-800/50 flex justify-between items-center">
-        <h3 className="text-[13px] font-bold text-[#162033] dark:text-white">Select Batch for {medicine.name}</h3>
+      <div className="px-4 py-3 border-b border-[#E2E8F0] dark:border-[#343A40] bg-[#F5F7FA] dark:bg-[#1C2024] flex justify-between items-center">
+        <h3 className="text-[13px] font-bold text-[#1C2024] dark:text-[#F5F5F5]">Select Batch for {medicine.name}</h3>
         <button 
           onClick={onCancel} 
           aria-label="Close batch selector"
-          className="text-[#64748B] hover:text-[#162033] dark:hover:text-white transition-colors cursor-pointer rounded p-1 focus:outline-none focus:ring-2 focus:ring-[#2482ED]"
+          className="text-[#64748B] hover:text-[#1C2024] dark:text-[#A1AAB5] dark:hover:text-[#F5F5F5] transition-colors cursor-pointer rounded p-1 focus:outline-none focus:ring-2 focus:ring-[#991B1B]"
         >
           <X className="w-5 h-5" />
         </button>
@@ -144,32 +144,32 @@ const BatchSelector = ({ medicine, onSelect, onCancel }) => {
                 onMouseEnter={() => setHighlightedIndex(index)}
                 className={`p-3 rounded-lg border cursor-pointer transition-all ${
                   isHighlighted 
-                    ? 'ring-2 ring-[#2482ED] shadow-md ' 
+                    ? 'ring-2 ring-[#991B1B] shadow-md ' 
                     : ''
                 }${
                   isRecommended 
-                    ? 'border-[#24C9A0] dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-900/20 hover:bg-emerald-100 dark:hover:bg-emerald-900/40' 
-                    : 'border-[#DDE6F0] dark:border-slate-700/50 bg-white dark:bg-[#102A43] hover:bg-[#F5F8FC] dark:hover:bg-slate-800/50'
+                    ? 'border-emerald-500 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/30 hover:bg-emerald-100/70 dark:hover:bg-emerald-950/50' 
+                    : 'border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#1E2226] hover:bg-[#F8FAFC] dark:hover:bg-[#252A30]'
                 }`}
               >
                 <div className="flex justify-between items-start">
                   <div>
-                    <div className="text-[13px] font-bold text-[#162033] dark:text-white flex items-center">
+                    <div className="text-[13px] font-bold text-[#1C2024] dark:text-[#F5F5F5] flex items-center">
                       {batch.batch || batch.batchNumber}
                       {isRecommended && (
-                        <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-bold bg-[#24C9A0]/20 text-[#1BA885] dark:bg-emerald-900/40 dark:text-emerald-400">
+                        <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">
                           <Check className="w-3 h-3 mr-1" /> FEFO Recommended
                         </span>
                       )}
                     </div>
-                    <div className="text-[11px] font-medium text-[#64748B] dark:text-slate-400 mt-1 flex flex-wrap gap-x-3">
+                    <div className="text-[11px] font-medium text-[#64748B] dark:text-[#A1AAB5] mt-1 flex flex-wrap gap-x-3">
                       <span>Expiry: {batch.expiryDate ? new Date(batch.expiryDate).toLocaleDateString() : 'N/A'}</span>
                       <span>Rack No: <span className="font-semibold">{batch.rack || '—'}</span></span>
                     </div>
                   </div>
                   <div className="text-right">
-                    <div className="text-[13px] font-bold text-[#162033] dark:text-white">₹{(batch.sellingPrice || batch.mrp || 0).toFixed(2)}</div>
-                    <div className="text-[11px] font-medium text-[#64748B] dark:text-slate-400 mt-1">Stock: {batch.quantity}</div>
+                    <div className="text-[13px] font-bold text-[#1C2024] dark:text-[#F5F5F5]">₹{(batch.sellingPrice || batch.mrp || 0).toFixed(2)}</div>
+                    <div className="text-[11px] font-medium text-[#64748B] dark:text-[#A1AAB5] mt-1">Stock: {batch.quantity}</div>
                   </div>
                 </div>
               </div>

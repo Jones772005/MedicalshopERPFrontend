@@ -145,11 +145,11 @@ const SalesReturns = () => {
 
   const columns = [
     // localDb generates id as "SR-000001" (prefix already included) — do not add another "SR-" prefix
-    { header: 'Return ID', accessor: 'id', cell: (row) => <span className="font-bold text-[#2482ED]">{row.id}</span> },
-    { header: 'Date', accessor: 'date', cell: (row) => <span className="text-[#162033] dark:text-white">{new Date(row.date).toLocaleDateString()}</span> },
+    { header: 'Return ID', accessor: 'id', cell: (row) => <span className="font-bold text-[#991B1B]">{row.id}</span> },
+    { header: 'Date', accessor: 'date', cell: (row) => <span className="text-[#1C2024] dark:text-white">{new Date(row.date).toLocaleDateString()}</span> },
     { header: 'Invoice No', accessor: 'invoiceNumber', cell: (row) => row.invoiceNumber || '-' },
     { header: 'Customer', accessor: 'customerName', cell: (row) => row.customerName || 'Walk-in' },
-    { header: 'Amount', accessor: 'amount', cell: (row) => <span className="font-bold text-[#162033] dark:text-white">₹{(row.amount || row.refundAmount || 0).toFixed(2)}</span> },
+    { header: 'Amount', accessor: 'amount', cell: (row) => <span className="font-bold text-[#1C2024] dark:text-white">₹{(row.amount || row.refundAmount || 0).toFixed(2)}</span> },
     { header: 'Status', accessor: 'status', cell: (row) => <StatusBadge status={row.status} /> },
     {
       header: 'Actions',
@@ -160,7 +160,7 @@ const SalesReturns = () => {
           size="sm"
           onClick={() => navigate(`/sales/returns/${row.id}`)}
           title="View Return"
-          className="p-1.5 text-amber-500 hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-900/20"
+          className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#1E2226] text-amber-600 dark:text-amber-400 hover:bg-amber-50 hover:border-amber-300 dark:hover:bg-amber-950/30 dark:hover:border-amber-700/60 transition-colors cursor-pointer"
         >
           <Eye className="w-4 h-4" />
         </Button>
@@ -252,7 +252,7 @@ const SalesReturns = () => {
                     Return Reason <span className="text-red-500">*</span>
                   </label>
                   <select value={globalReason} onChange={e => setGlobalReason(e.target.value)}
-                    className="block w-full rounded-md border border-[#DDE6F0] dark:border-[#263B50] bg-white dark:bg-[#0B1A2A] px-3 py-2 text-sm text-[#162033] dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#2482ED]">
+                    className="block w-full rounded-md border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2 text-sm text-[#1C2024] dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#991B1B]">
                     {RETURN_REASONS.map(r => <option key={r} value={r}>{r}</option>)}
                   </select>
                 </div>
@@ -261,7 +261,7 @@ const SalesReturns = () => {
                     Refund Method <span className="text-red-500">*</span>
                   </label>
                   <select value={refundMethod} onChange={e => setRefundMethod(e.target.value)}
-                    className="block w-full rounded-md border border-[#DDE6F0] dark:border-[#263B50] bg-white dark:bg-[#0B1A2A] px-3 py-2 text-sm text-[#162033] dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#2482ED]">
+                    className="block w-full rounded-md border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2 text-sm text-[#1C2024] dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#991B1B]">
                     <option value="Cash">Cash</option>
                     <option value="UPI">UPI</option>
                     <option value="Bank Transfer">Bank Transfer</option>
@@ -270,9 +270,9 @@ const SalesReturns = () => {
                 </div>
               </div>
 
-              <div className="overflow-x-auto border border-[#DDE6F0] dark:border-[#263B50] rounded-lg">
-                <table className="min-w-full divide-y divide-[#DDE6F0] dark:divide-[#263B50]">
-                  <thead className="bg-[#24C9A0] dark:bg-[#1A9F7E]">
+              <div className="overflow-x-auto border border-[#E2E8F0] dark:border-[#343A40] rounded-lg">
+                <table className="min-w-full divide-y divide-[#E2E8F0] dark:divide-[#343A40]">
+                  <thead className="bg-[#1C2024] text-white border-b-2 border-[#991B1B]">
                     <tr>
                       <th className="px-4 py-3 text-left text-xs font-bold text-white uppercase tracking-wider">Medicine</th>
                       <th className="px-4 py-3 text-left text-xs font-bold text-white uppercase tracking-wider">Batch</th>
@@ -284,27 +284,27 @@ const SalesReturns = () => {
                       <th className="px-4 py-3 text-left text-xs font-bold text-white uppercase tracking-wider">Restock?</th>
                     </tr>
                   </thead>
-                  <tbody className="bg-white dark:bg-[#132B42] divide-y divide-[#DDE6F0] dark:divide-[#263B50]">
+                  <tbody className="bg-white dark:bg-[#141619] divide-y divide-[#E2E8F0] dark:divide-[#343A40]">
                     {returnItems.map((item, idx) => (
-                      <tr key={idx} className="hover:bg-[#F5F8FC] dark:hover:bg-[#0B1A2A]">
-                        <td className="px-4 py-3 text-sm font-medium text-[#162033] dark:text-white">{item.medicineName || item.name}</td>
+                      <tr key={idx} className="hover:bg-[#F5F7FA] dark:hover:bg-[#141619]">
+                        <td className="px-4 py-3 text-sm font-medium text-[#1C2024] dark:text-white">{item.medicineName || item.name}</td>
                         <td className="px-4 py-3 text-sm text-[#64748B] dark:text-slate-400">{item.batchNumber || item.batch || '-'}</td>
-                        <td className="px-4 py-3 text-sm text-[#162033] dark:text-white">{item.quantity}</td>
+                        <td className="px-4 py-3 text-sm text-[#1C2024] dark:text-white">{item.quantity}</td>
                         <td className="px-4 py-3">
                           <input type="number" min="0" max={item.quantity} value={item.returnQty}
                             onChange={e => {
                               const val = Math.min(Math.max(0, Number(e.target.value)), item.quantity);
                               setReturnItems(prev => prev.map((it, i) => i === idx ? { ...it, returnQty: val } : it));
                             }}
-                            className="block w-full rounded-md border border-[#DDE6F0] dark:border-[#263B50] bg-white dark:bg-[#0B1A2A] px-2 py-1 text-sm text-[#162033] dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#2482ED]" />
+                            className="block w-full rounded-md border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-2 py-1 text-sm text-[#1C2024] dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#991B1B]" />
                         </td>
-                        <td className="px-4 py-3 text-sm text-[#162033] dark:text-white">₹{(Number(item.rate) || Number(item.sellingPrice) || Number(item.mrp) || 0).toFixed(2)}</td>
-                        <td className="px-4 py-3 text-sm text-[#162033] dark:text-white">{getDiscountDisplay(item)}</td>
-                        <td className="px-4 py-3 text-sm font-bold text-[#162033] dark:text-white">₹{getRefundableAmount(item).toFixed(2)}</td>
+                        <td className="px-4 py-3 text-sm text-[#1C2024] dark:text-white">₹{(Number(item.rate) || Number(item.sellingPrice) || Number(item.mrp) || 0).toFixed(2)}</td>
+                        <td className="px-4 py-3 text-sm text-[#1C2024] dark:text-white">{getDiscountDisplay(item)}</td>
+                        <td className="px-4 py-3 text-sm font-bold text-[#1C2024] dark:text-white">₹{getRefundableAmount(item).toFixed(2)}</td>
                         <td className="px-4 py-3">
                           <input type="checkbox" checked={item.restockable}
                             onChange={e => setReturnItems(prev => prev.map((it, i) => i === idx ? { ...it, restockable: e.target.checked } : it))}
-                            className="h-4 w-4 text-[#2482ED] rounded border-[#DDE6F0]" />
+                            className="h-4 w-4 text-[#991B1B] rounded border-[#E2E8F0]" />
                         </td>
                       </tr>
                     ))}
@@ -312,8 +312,8 @@ const SalesReturns = () => {
                 </table>
               </div>
 
-              <div className="flex justify-between items-center bg-[#F5F8FC] dark:bg-[#0B1A2A] rounded-md p-4 border border-[#DDE6F0] dark:border-[#263B50]">
-                <span className="text-lg font-bold text-[#162033] dark:text-white">
+              <div className="flex justify-between items-center bg-[#F5F7FA] dark:bg-[#141619] rounded-md p-4 border border-[#E2E8F0] dark:border-[#343A40]">
+                <span className="text-lg font-bold text-[#1C2024] dark:text-white">
                   Estimated Refund: ₹{returnItems.reduce((s, i) => s + getRefundableAmount(i), 0).toFixed(2)}
                 </span>
                 <Button onClick={handleSubmitReturn} disabled={submitting}>
@@ -325,7 +325,7 @@ const SalesReturns = () => {
         </Card>
       )}
 
-      <div className="bg-white dark:bg-[#132B42] rounded-xl shadow-sm border border-[#DDE6F0] dark:border-[#263B50] overflow-hidden">
+      <div className="bg-white dark:bg-[#141619] rounded-xl shadow-sm border border-[#E2E8F0] dark:border-[#343A40] overflow-hidden">
         <DataTable columns={columns} data={returns} searchPlaceholder="Search returns..." />
       </div>
     </div>

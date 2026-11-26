@@ -84,7 +84,7 @@ const SecuritySettings = () => {
         {/* Left Column: Password & Operational Security */}
         <div className="space-y-6">
           <SettingsSection title="Password Policy">
-            <div className="bg-[#F8FAFC] dark:bg-slate-800/40 p-4 rounded-xl border border-[#DDE6F0] dark:border-slate-700/60 space-y-4">
+            <div className="bg-[#F8FAFC] dark:bg-slate-800/40 p-4 rounded-xl border border-[#E2E8F0] dark:border-slate-700/60 space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <Input 
                   label="Minimum Password Length" 
@@ -107,15 +107,15 @@ const SecuritySettings = () => {
                 />
               </div>
               
-              <label className="flex items-center p-2.5 rounded-lg border border-[#DDE6F0] dark:border-slate-700/60 bg-white dark:bg-[#102A43] cursor-pointer">
+              <label className="flex items-center p-2.5 rounded-lg border border-[#E2E8F0] dark:border-slate-700/60 bg-white dark:bg-[#1E2226] cursor-pointer">
                 <input 
                   type="checkbox" 
                   name="requireStrongPassword" 
                   checked={formData.requireStrongPassword || false} 
                   onChange={handleChange} 
-                  className="h-4 w-4 text-[#2482ED] rounded border-[#DDE6F0] dark:border-slate-600 focus:ring-[#2482ED] cursor-pointer" 
+                  className="h-4 w-4 text-[#991B1B] rounded border-[#E2E8F0] dark:border-slate-600 focus:ring-[#991B1B] cursor-pointer" 
                 />
-                <span className="ml-3 text-xs sm:text-sm font-medium text-[#162033] dark:text-slate-200">
+                <span className="ml-3 text-xs sm:text-sm font-medium text-[#1C2024] dark:text-slate-200">
                   Require alphanumeric, uppercase & special symbols
                 </span>
               </label>
@@ -123,17 +123,17 @@ const SecuritySettings = () => {
           </SettingsSection>
 
           <SettingsSection title="Operational Authorizations">
-            <div className="bg-[#F8FAFC] dark:bg-slate-800/40 p-4 rounded-xl border border-[#DDE6F0] dark:border-slate-700/60 space-y-2.5">
+            <div className="bg-[#F8FAFC] dark:bg-slate-800/40 p-4 rounded-xl border border-[#E2E8F0] dark:border-slate-700/60 space-y-2.5">
               <label className="flex items-start p-2.5 rounded-lg hover:bg-white dark:hover:bg-slate-800 transition-colors cursor-pointer">
                 <input 
                   type="checkbox" 
                   name="requireRxVerification" 
                   checked={formData.requireRxVerification || false} 
                   onChange={handleChange} 
-                  className="h-4 w-4 mt-0.5 text-[#2482ED] rounded border-[#DDE6F0] dark:border-slate-600 focus:ring-[#2482ED] cursor-pointer" 
+                  className="h-4 w-4 mt-0.5 text-[#991B1B] rounded border-[#E2E8F0] dark:border-slate-600 focus:ring-[#991B1B] cursor-pointer" 
                 />
                 <div className="ml-3">
-                  <span className="block text-xs sm:text-sm font-medium text-[#162033] dark:text-slate-200">
+                  <span className="block text-xs sm:text-sm font-medium text-[#1C2024] dark:text-slate-200">
                     Mandatory Prescription Check
                   </span>
                   <span className="block text-[11px] text-[#64748B] dark:text-slate-400 mt-0.5">
@@ -148,10 +148,10 @@ const SecuritySettings = () => {
                   name="requireManagerForDiscount" 
                   checked={formData.requireManagerForDiscount || false} 
                   onChange={handleChange} 
-                  className="h-4 w-4 mt-0.5 text-[#2482ED] rounded border-[#DDE6F0] dark:border-slate-600 focus:ring-[#2482ED] cursor-pointer" 
+                  className="h-4 w-4 mt-0.5 text-[#991B1B] rounded border-[#E2E8F0] dark:border-slate-600 focus:ring-[#991B1B] cursor-pointer" 
                 />
                 <div className="ml-3">
-                  <span className="block text-xs sm:text-sm font-medium text-[#162033] dark:text-slate-200">
+                  <span className="block text-xs sm:text-sm font-medium text-[#1C2024] dark:text-slate-200">
                     Manager Override for High Discounts
                   </span>
                   <span className="block text-[11px] text-[#64748B] dark:text-slate-400 mt-0.5">
@@ -166,10 +166,10 @@ const SecuritySettings = () => {
                   name="requireManagerForStockAdjust" 
                   checked={formData.requireManagerForStockAdjust || false} 
                   onChange={handleChange} 
-                  className="h-4 w-4 mt-0.5 text-[#2482ED] rounded border-[#DDE6F0] dark:border-slate-600 focus:ring-[#2482ED] cursor-pointer" 
+                  className="h-4 w-4 mt-0.5 text-[#991B1B] rounded border-[#E2E8F0] dark:border-slate-600 focus:ring-[#991B1B] cursor-pointer" 
                 />
                 <div className="ml-3">
-                  <span className="block text-xs sm:text-sm font-medium text-[#162033] dark:text-slate-200">
+                  <span className="block text-xs sm:text-sm font-medium text-[#1C2024] dark:text-slate-200">
                     Manager Authorization for Stock Adjustments
                   </span>
                   <span className="block text-[11px] text-[#64748B] dark:text-slate-400 mt-0.5">
@@ -184,7 +184,7 @@ const SecuritySettings = () => {
         {/* Right Column: Session & Brute Force */}
         <div className="space-y-6">
           <SettingsSection title="Session Management">
-            <div className="bg-[#F8FAFC] dark:bg-slate-800/40 p-4 rounded-xl border border-[#DDE6F0] dark:border-slate-700/60 space-y-4">
+            <div className="bg-[#F8FAFC] dark:bg-slate-800/40 p-4 rounded-xl border border-[#E2E8F0] dark:border-slate-700/60 space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <Input 
                   label="Session Inactivity Timeout (Min)" 
@@ -209,9 +209,9 @@ const SecuritySettings = () => {
                     name="autoLogout" 
                     checked={formData.autoLogout || false} 
                     onChange={handleChange} 
-                    className="h-4 w-4 text-[#2482ED] rounded border-[#DDE6F0] dark:border-slate-600 focus:ring-[#2482ED] cursor-pointer" 
+                    className="h-4 w-4 text-[#991B1B] rounded border-[#E2E8F0] dark:border-slate-600 focus:ring-[#991B1B] cursor-pointer" 
                   />
-                  <span className="ml-3 text-xs sm:text-sm font-medium text-[#162033] dark:text-slate-200">
+                  <span className="ml-3 text-xs sm:text-sm font-medium text-[#1C2024] dark:text-slate-200">
                     Auto-logout cashier upon prolonged inactivity
                   </span>
                 </label>
@@ -222,9 +222,9 @@ const SecuritySettings = () => {
                     name="rememberMe" 
                     checked={formData.rememberMe || false} 
                     onChange={handleChange} 
-                    className="h-4 w-4 text-[#2482ED] rounded border-[#DDE6F0] dark:border-slate-600 focus:ring-[#2482ED] cursor-pointer" 
+                    className="h-4 w-4 text-[#991B1B] rounded border-[#E2E8F0] dark:border-slate-600 focus:ring-[#991B1B] cursor-pointer" 
                   />
-                  <span className="ml-3 text-xs sm:text-sm font-medium text-[#162033] dark:text-slate-200">
+                  <span className="ml-3 text-xs sm:text-sm font-medium text-[#1C2024] dark:text-slate-200">
                     Allow "Remember Me" credential preservation on sign-in
                   </span>
                 </label>
@@ -233,7 +233,7 @@ const SecuritySettings = () => {
           </SettingsSection>
 
           <SettingsSection title="Brute Force Protection">
-            <div className="bg-[#F8FAFC] dark:bg-slate-800/40 p-4 rounded-xl border-l-4 border-l-red-500 border border-[#DDE6F0] dark:border-slate-700/60 space-y-4">
+            <div className="bg-[#F8FAFC] dark:bg-slate-800/40 p-4 rounded-xl border-l-4 border-l-red-500 border border-[#E2E8F0] dark:border-slate-700/60 space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <Input 
                   label="Max Failed Login Attempts" 

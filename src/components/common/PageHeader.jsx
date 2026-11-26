@@ -26,12 +26,12 @@ const PageHeader = ({
     <div className={`flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4 sm:mb-5 min-h-[36px] w-full ${className}`}>
       <div className="flex items-center gap-2.5 min-w-0 flex-wrap">
         {count !== undefined && count !== null && (
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#2482ED]/10 text-[#2482ED] dark:bg-[#2482ED]/20 dark:text-blue-400 border border-[#2482ED]/20">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FEF2F2] text-[#991B1B] dark:bg-[#991B1B]/25 dark:text-[#FCA5A5] border border-[#FECACA] dark:border-[#991B1B]/40">
             {typeof count === 'number' ? count.toLocaleString('en-IN') : count} {countLabel}
           </span>
         )}
         {info && (
-          <span className="text-xs text-[#64748B] dark:text-slate-400 font-medium">
+          <span className="text-xs text-[#64748B] dark:text-[#A1AAB5] font-medium">
             {info}
           </span>
         )}

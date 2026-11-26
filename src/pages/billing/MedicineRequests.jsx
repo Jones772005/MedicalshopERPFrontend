@@ -175,7 +175,7 @@ const MedicineRequests = () => {
   const cancelledRequests = requests.filter(r => r.status === 'Cancelled').length;
 
   const columns = [
-    { header: 'Request ID', accessor: 'id', cell: (row) => <span className="font-medium text-[#2482ED]">{row.id}</span> },
+    { header: 'Request ID', accessor: 'id', cell: (row) => <span className="font-medium text-[#991B1B]">{row.id}</span> },
     { header: 'Medicine', accessor: 'medicineName', cell: (row) => <span className="font-semibold">{row.medicineName}</span> },
     { header: 'Customer', accessor: 'customerName', cell: (row) => (
       <div>
@@ -188,9 +188,9 @@ const MedicineRequests = () => {
     { header: 'Status', accessor: 'status', cell: (row) => <StatusBadge status={row.status} /> },
     { header: 'Actions', accessor: 'id', cell: (row) => (
         <div className="flex space-x-1">
-          <button title="View Request" onClick={() => openView(row)} className="p-1.5 rounded text-amber-500 hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-900/20 transition-colors cursor-pointer"><Eye className="w-4 h-4" /></button>
-          <button title="Edit Request" onClick={() => handleOpenForm(row)} className="p-1.5 rounded text-[#2482ED] hover:text-blue-700 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors cursor-pointer"><Edit className="w-4 h-4" /></button>
-          <button title="Delete Request" onClick={() => openDeleteConfirm(row)} className="p-1.5 rounded text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors cursor-pointer"><Trash2 className="w-4 h-4" /></button>
+          <button title="View Request" onClick={() => openView(row)} className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#1E2226] text-amber-600 dark:text-amber-400 hover:bg-amber-50 hover:border-amber-300 dark:hover:bg-amber-950/30 dark:hover:border-amber-700/60 transition-colors cursor-pointer"><Eye className="w-4 h-4" /></button>
+          <button title="Edit Request" onClick={() => handleOpenForm(row)} className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#1E2226] text-[#991B1B] dark:text-[#FCA5A5] hover:bg-[#FEF2F2] hover:border-[#991B1B] dark:hover:bg-[#991B1B]/20 dark:hover:border-[#F87171] transition-colors cursor-pointer"><Edit className="w-4 h-4" /></button>
+          <button title="Delete Request" onClick={() => openDeleteConfirm(row)} className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#1E2226] text-red-600 dark:text-red-400 hover:bg-red-50 hover:border-red-300 dark:hover:bg-red-950/30 dark:hover:border-red-700/60 transition-colors cursor-pointer"><Trash2 className="w-4 h-4" /></button>
         </div>
       )
     }
@@ -222,7 +222,7 @@ const MedicineRequests = () => {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="h-9 rounded-lg border border-[#DDE6F0] dark:border-[#263B50] bg-white dark:bg-[#132B42] px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2482ED]"
+              className="h-9 rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#991B1B]"
             >
               <option value="All">All Statuses</option>
               <option value="Pending">Pending</option>
@@ -263,13 +263,13 @@ const MedicineRequests = () => {
                   <h3 className="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-4 border-b border-gray-100 dark:border-slate-800 pb-2">Customer Information</h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
-                      <label className="block text-sm font-medium text-[#162033] dark:text-[#D9E6F2] mb-1">
+                      <label className="block text-sm font-medium text-[#1C2024] dark:text-[#E2E8F0] mb-1">
                         Customer Name <span className="text-red-500">*</span>
                       </label>
                       <input 
                         type="text"
                         list="customer-list"
-                        className={`flex h-10 w-full rounded-lg border ${errors.customerName ? 'border-red-500' : 'border-[#DDE6F0] dark:border-[#263B50]'} bg-white dark:bg-[#132B42] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2482ED]`}
+                        className={`flex h-10 w-full rounded-lg border ${errors.customerName ? 'border-red-500' : 'border-[#E2E8F0] dark:border-[#343A40]'} bg-white dark:bg-[#141619] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#991B1B]`}
                         placeholder="Search or enter name..."
                         {...register('customerName')}
                         onChange={(e) => {
@@ -300,12 +300,12 @@ const MedicineRequests = () => {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                     <Input label="Requested Date" required type="date" error={errors.requestedDate?.message} {...register('requestedDate')} />
                     <div className="lg:col-span-1">
-                      <label className="block text-sm font-medium text-[#162033] dark:text-[#D9E6F2] mb-1">
+                      <label className="block text-sm font-medium text-[#1C2024] dark:text-[#E2E8F0] mb-1">
                         Status <span className="text-red-500">*</span>
                       </label>
                       <select
                         {...register('status')}
-                        className="flex h-10 w-full rounded-lg border border-[#DDE6F0] dark:border-[#263B50] bg-white dark:bg-[#132B42] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2482ED]"
+                        className="flex h-10 w-full rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#991B1B]"
                       >
                         <option value="Pending">Pending</option>
                         <option value="Fulfilled">Fulfilled</option>
@@ -315,9 +315,9 @@ const MedicineRequests = () => {
                   </div>
 
                   <div className="col-span-full">
-                    <label className="block text-sm font-medium text-[#162033] dark:text-[#D9E6F2] mb-1">Notes</label>
+                    <label className="block text-sm font-medium text-[#1C2024] dark:text-[#E2E8F0] mb-1">Notes</label>
                     <textarea 
-                      className="w-full rounded-lg border border-[#DDE6F0] dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2482ED]"
+                      className="w-full rounded-lg border border-[#E2E8F0] dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#991B1B]"
                       rows="3"
                       placeholder="Additional details..."
                       {...register('notes')}

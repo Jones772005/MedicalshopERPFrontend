@@ -115,7 +115,7 @@ const InvoiceSettings = () => {
               />
             </div>
             <div>
-              <label htmlFor="formatSelect" className="block text-sm font-medium text-[#162033] dark:text-[#D9E6F2] mb-1">
+              <label htmlFor="formatSelect" className="block text-sm font-medium text-[#1C2024] dark:text-[#E2E8F0] mb-1">
                 Number Format
               </label>
               <select 
@@ -123,7 +123,7 @@ const InvoiceSettings = () => {
                 name="format" 
                 value={formData.format || 'PREFIX-NUMBER'} 
                 onChange={handleChange} 
-                className="block w-full rounded-lg border border-[#DDE6F0] dark:border-[#263B50] bg-white dark:bg-[#132B42] px-3 py-2 text-sm focus:border-[#2482ED] focus:outline-none focus:ring-2 focus:ring-[#2482ED] text-[#162033] dark:text-slate-100 transition-colors"
+                className="block w-full rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2 text-sm focus:border-[#991B1B] focus:outline-none focus:ring-2 focus:ring-[#991B1B] text-[#1C2024] dark:text-slate-100 transition-colors"
               >
                 <option value="PREFIX-NUMBER">PREFIX-NUMBER (e.g. INV-1001)</option>
                 <option value="PREFIX-YEAR-NUMBER">PREFIX-YEAR-NUMBER (e.g. INV-2026-1001)</option>
@@ -140,7 +140,7 @@ const InvoiceSettings = () => {
                 value={formData.footerText || ''} 
                 onChange={handleChange}
                 placeholder="Enter standard disclaimer or thank you note..."
-                className="block w-full rounded-lg border border-[#DDE6F0] dark:border-[#263B50] bg-white dark:bg-[#132B42] px-3 py-2.5 text-sm focus:border-[#2482ED] focus:outline-none focus:ring-2 focus:ring-[#2482ED] text-[#162033] dark:text-slate-100 transition-colors"
+                className="block w-full rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2.5 text-sm focus:border-[#991B1B] focus:outline-none focus:ring-2 focus:ring-[#991B1B] text-[#1C2024] dark:text-slate-100 transition-colors"
               ></textarea>
             </div>
           </SettingsSection>
@@ -149,13 +149,13 @@ const InvoiceSettings = () => {
         {/* Right Column: Display Preferences & Preview Notice */}
         <div className="space-y-6">
           <SettingsSection title="Display Preferences">
-            <div className="space-y-2.5 bg-[#F8FAFC] dark:bg-slate-800/40 p-4 rounded-xl border border-[#DDE6F0] dark:border-slate-700/60">
+            <div className="space-y-2.5 bg-[#F8FAFC] dark:bg-slate-800/40 p-4 rounded-xl border border-[#E2E8F0] dark:border-slate-700/60">
               {displayToggles.map((toggle) => (
                 <label 
                   key={toggle.id} 
                   className="flex items-center justify-between p-2 rounded-lg hover:bg-white dark:hover:bg-slate-800 transition-colors cursor-pointer"
                 >
-                  <span className="text-xs sm:text-sm font-medium text-[#162033] dark:text-slate-200">
+                  <span className="text-xs sm:text-sm font-medium text-[#1C2024] dark:text-slate-200">
                     {toggle.label}
                   </span>
                   <input
@@ -163,7 +163,7 @@ const InvoiceSettings = () => {
                     name={toggle.id}
                     checked={formData[toggle.id] || false}
                     onChange={handleChange}
-                    className="h-4 w-4 rounded text-[#2482ED] border-[#DDE6F0] dark:border-slate-600 focus:ring-[#2482ED] cursor-pointer"
+                    className="h-4 w-4 rounded text-[#991B1B] border-[#E2E8F0] dark:border-slate-600 focus:ring-[#991B1B] cursor-pointer"
                   />
                 </label>
               ))}
@@ -171,7 +171,7 @@ const InvoiceSettings = () => {
           </SettingsSection>
 
           <div className="p-4 rounded-xl bg-blue-50/70 dark:bg-blue-950/20 border border-blue-100 dark:border-blue-900/40 flex items-start space-x-3">
-            <Info className="w-5 h-5 text-[#2482ED] flex-shrink-0 mt-0.5" />
+            <Info className="w-5 h-5 text-[#991B1B] flex-shrink-0 mt-0.5" />
             <div className="text-xs text-blue-900 dark:text-blue-300 space-y-1">
               <span className="font-bold block">POS Integration Note</span>
               <p className="text-blue-800/80 dark:text-blue-400">

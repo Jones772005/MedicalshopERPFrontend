@@ -106,11 +106,11 @@ const ProductSearch = forwardRef(({ onProductSelect }, ref) => {
 
       {isOpen && results.length > 0 && (
         <div 
-          className="absolute z-30 w-full mt-1 bg-white dark:bg-[#102A43] border border-[#DDE6F0] dark:border-slate-700/50 rounded-lg shadow-xl max-h-60 overflow-y-auto"
+          className="absolute z-30 w-full mt-1 bg-white dark:bg-[#1E2226] border border-[#E2E8F0] dark:border-[#343A40] rounded-lg shadow-xl max-h-60 overflow-y-auto"
           role="listbox"
           aria-label="Medicine search results"
         >
-          <ul className="divide-y divide-[#DDE6F0] dark:divide-slate-700/50 p-1">
+          <ul className="divide-y divide-[#E2E8F0] dark:divide-[#343A40] p-1">
             {results.map((medicine, index) => {
               const isSelected = index === highlightedIndex;
               const availableQty = stockMap[medicine.id] ?? 0;
@@ -126,12 +126,12 @@ const ProductSearch = forwardRef(({ onProductSelect }, ref) => {
                   onClick={() => handleSelectMedicine(medicine)}
                   className={`p-3 rounded-lg flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 transition-all cursor-pointer ${
                     isSelected 
-                      ? 'bg-[#EAF3FE] dark:bg-[#163A59] ring-2 ring-[#2482ED] shadow-sm' 
-                      : 'hover:bg-[#F5F8FC] dark:hover:bg-slate-800/50'
+                      ? 'bg-[#FEF2F2] dark:bg-[#991B1B]/25 ring-2 ring-[#991B1B] shadow-sm' 
+                      : 'hover:bg-[#F8FAFC] dark:hover:bg-[#252A30]'
                   } ${isOutOfStock ? 'opacity-70' : ''}`}
                 >
                   <div className="flex-1">
-                    <div className="text-[13px] font-bold text-[#162033] dark:text-white flex items-center">
+                    <div className="text-[13px] font-bold text-[#1C2024] dark:text-[#F5F5F5] flex items-center">
                       {medicine.name}
                       {medicine.prescriptionRequired && (
                         <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-bold bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400">
@@ -139,12 +139,12 @@ const ProductSearch = forwardRef(({ onProductSelect }, ref) => {
                         </span>
                       )}
                     </div>
-                    <div className="text-[11px] font-medium text-[#64748B] dark:text-slate-400">
+                    <div className="text-[11px] font-medium text-[#64748B] dark:text-[#A1AAB5]">
                       {medicine.genericName}{medicine.brandName ? ` | ${medicine.brandName}` : ''}
                     </div>
                   </div>
                   <div className="flex items-center justify-between sm:flex-col sm:items-end w-full sm:w-auto">
-                    <div className="text-[13px] font-bold text-[#162033] dark:text-white">
+                    <div className="text-[13px] font-bold text-[#1C2024] dark:text-[#F5F5F5]">
                       ₹{(medicine.sellingPrice || medicine.mrp || 0).toFixed(2)}
                     </div>
                     {isOutOfStock ? (
@@ -152,7 +152,7 @@ const ProductSearch = forwardRef(({ onProductSelect }, ref) => {
                         <span className="text-[11px] font-bold text-red-500 dark:text-red-400">Out of Stock</span>
                       </div>
                     ) : (
-                      <div className="text-[11px] text-[#24C9A0] dark:text-emerald-400 font-bold">
+                      <div className="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold">
                         Stock: {availableQty}
                       </div>
                     )}

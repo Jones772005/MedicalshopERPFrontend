@@ -176,7 +176,7 @@ const PaymentList = () => {
     { 
       header: 'Amount', 
       accessor: 'amount',
-      cell: (row) => <span className="font-bold text-[#162033] dark:text-white">₹{row.amount.toFixed(2)}</span>
+      cell: (row) => <span className="font-bold text-[#1C2024] dark:text-white">₹{row.amount.toFixed(2)}</span>
     },
     { 
       header: 'Status', 
@@ -187,7 +187,7 @@ const PaymentList = () => {
       header: 'Actions',
       accessor: 'actions',
       cell: (row) => (
-        <Button variant="ghost" onClick={() => setSelectedPayment(row)} className="p-1.5 text-amber-500 hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-900/20" title="View Details">
+        <Button variant="ghost" onClick={() => setSelectedPayment(row)} className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#1E2226] text-amber-600 dark:text-amber-400 hover:bg-amber-50 hover:border-amber-300 dark:hover:bg-amber-950/30 dark:hover:border-amber-700/60 transition-colors cursor-pointer" title="View Details">
           <Eye className="w-4 h-4" />
         </Button>
       )
@@ -247,8 +247,8 @@ const PaymentList = () => {
 
       {selectedPayment && selectedPaymentBranding && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-          <div className="bg-white dark:bg-[#132B42] rounded-xl shadow-xl w-full max-w-md border border-[#DDE6F0] dark:border-[#263B50] overflow-hidden">
-            <div className="flex items-center justify-between p-4 border-b border-[#DDE6F0] dark:border-[#263B50] bg-gray-50/50 dark:bg-slate-800/50">
+          <div className="bg-white dark:bg-[#141619] rounded-xl shadow-xl w-full max-w-md border border-[#E2E8F0] dark:border-[#343A40] overflow-hidden">
+            <div className="flex items-center justify-between p-4 border-b border-[#E2E8F0] dark:border-[#343A40] bg-gray-50/50 dark:bg-slate-800/50">
               <div className="flex items-center gap-2.5">
                 {selectedPaymentBranding.displayLogo && (
                   <div className="w-8 h-8 rounded bg-white p-0.5 border border-gray-200 dark:border-slate-700 flex items-center justify-center overflow-hidden flex-shrink-0">
@@ -256,11 +256,11 @@ const PaymentList = () => {
                   </div>
                 )}
                 <div>
-                  <h3 className="text-sm font-bold text-[#162033] dark:text-white leading-tight">{selectedPaymentBranding.name}</h3>
+                  <h3 className="text-sm font-bold text-[#1C2024] dark:text-white leading-tight">{selectedPaymentBranding.name}</h3>
                   <p className="text-[11px] text-[#64748B] dark:text-slate-400">Payment Receipt</p>
                 </div>
               </div>
-              <button onClick={() => setSelectedPayment(null)} className="text-[#64748B] hover:text-[#162033] transition-colors dark:text-slate-400 dark:hover:text-white">
+              <button onClick={() => setSelectedPayment(null)} className="text-[#64748B] hover:text-[#1C2024] transition-colors dark:text-slate-400 dark:hover:text-white">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -268,24 +268,24 @@ const PaymentList = () => {
             <div className="p-6 space-y-4 text-[13px]">
               <div className="flex justify-between border-b border-gray-100 dark:border-slate-700/50 pb-3">
                 <span className="text-[#64748B] font-medium">Payment ID:</span>
-                <span className="font-bold text-[#162033] dark:text-white">
+                <span className="font-bold text-[#1C2024] dark:text-white">
                   {String(selectedPayment.id).startsWith('PAY-') ? String(selectedPayment.id) : `PAY-${String(selectedPayment.id).padStart(6, '0')}`}
                 </span>
               </div>
               
               <div className="flex justify-between border-b border-gray-100 dark:border-slate-700/50 pb-3">
                 <span className="text-[#64748B] font-medium">Reference:</span>
-                <span className="font-bold text-[#2482ED]">{getTransactionInfo(selectedPayment).refId}</span>
+                <span className="font-bold text-[#991B1B]">{getTransactionInfo(selectedPayment).refId}</span>
               </div>
               
               <div className="flex justify-between border-b border-gray-100 dark:border-slate-700/50 pb-3">
                 <span className="text-[#64748B] font-medium">Transaction No.:</span>
-                <span className="font-bold text-[#162033] dark:text-white">{getTransactionInfo(selectedPayment).txnNo}</span>
+                <span className="font-bold text-[#1C2024] dark:text-white">{getTransactionInfo(selectedPayment).txnNo}</span>
               </div>
               
               <div className="flex justify-between border-b border-gray-100 dark:border-slate-700/50 pb-3">
                 <span className="text-[#64748B] font-medium">Party:</span>
-                <span className="font-bold text-[#162033] dark:text-white">{getEntityName(selectedPayment)}</span>
+                <span className="font-bold text-[#1C2024] dark:text-white">{getEntityName(selectedPayment)}</span>
               </div>
               
               <div className="flex justify-between border-b border-gray-100 dark:border-slate-700/50 pb-3">
@@ -304,12 +304,12 @@ const PaymentList = () => {
               
               <div className="flex justify-between border-b border-gray-100 dark:border-slate-700/50 pb-3">
                 <span className="text-[#64748B] font-medium">Method:</span>
-                <span className="font-bold text-[#162033] dark:text-white">{selectedPayment.method || selectedPayment.paymentMethod || '-'}</span>
+                <span className="font-bold text-[#1C2024] dark:text-white">{selectedPayment.method || selectedPayment.paymentMethod || '-'}</span>
               </div>
               
               <div className="flex justify-between border-b border-gray-100 dark:border-slate-700/50 pb-3">
                 <span className="text-[#64748B] font-medium">Amount:</span>
-                <span className="font-bold text-[#162033] dark:text-white">₹{selectedPayment.amount.toFixed(2)}</span>
+                <span className="font-bold text-[#1C2024] dark:text-white">₹{selectedPayment.amount.toFixed(2)}</span>
               </div>
               
               <div className="flex justify-between pt-1">
@@ -318,7 +318,7 @@ const PaymentList = () => {
               </div>
             </div>
             
-            <div className="p-4 border-t border-[#DDE6F0] dark:border-[#263B50] bg-gray-50/50 dark:bg-slate-800/50 flex justify-end gap-2">
+            <div className="p-4 border-t border-[#E2E8F0] dark:border-[#343A40] bg-gray-50/50 dark:bg-slate-800/50 flex justify-end gap-2">
               <Button variant="outline" size="sm" onClick={() => window.print()}>
                 <Printer className="w-4 h-4 mr-1.5" /> Print Receipt
               </Button>

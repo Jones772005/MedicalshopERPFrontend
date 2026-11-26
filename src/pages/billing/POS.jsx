@@ -310,8 +310,8 @@ const POS = () => {
         
         {/* LEFT COLUMN: Search & Batch Selection (30%) */}
         <div className="w-full xl:w-[30%] flex flex-col space-y-4">
-          <div className="bg-white dark:bg-[#102A43] p-4 rounded-xl shadow-sm border border-[#DDE6F0] dark:border-slate-700/50 flex flex-col h-full">
-            <h2 className="text-[15px] font-bold text-[#162033] dark:text-white mb-4">Product Search</h2>
+          <div className="bg-white dark:bg-[#1E2226] p-4 rounded-xl shadow-xs border border-[#E2E8F0] dark:border-[#343A40] flex flex-col h-full">
+            <h2 className="text-[15px] font-bold text-[#1C2024] dark:text-[#F5F5F5] mb-4">Product Search</h2>
             
             <div className="space-y-4">
               <BarcodeInput onBarcodeDetected={(code) => console.log('Barcode scanned:', code)} />
@@ -323,7 +323,7 @@ const POS = () => {
               </div>
             </div>
 
-            <div className="mt-6 flex-grow border-t border-[#DDE6F0] dark:border-slate-700/50 pt-4 relative z-10">
+            <div className="mt-6 flex-grow border-t border-[#E2E8F0] dark:border-[#343A40] pt-4 relative z-10">
               {activeMedicine ? (
                 <BatchSelector 
                   medicine={activeMedicine} 
@@ -345,11 +345,11 @@ const POS = () => {
 
         {/* CENTER COLUMN: Cart (40%) */}
         <div className="w-full xl:w-[40%] flex flex-col">
-          <div className="bg-white dark:bg-[#102A43] rounded-xl shadow-sm border border-[#DDE6F0] dark:border-slate-700/50 flex flex-col h-full overflow-hidden">
+          <div className="bg-white dark:bg-[#1E2226] rounded-xl shadow-xs border border-[#E2E8F0] dark:border-[#343A40] flex flex-col h-full overflow-hidden">
             
             {/* Header */}
-            <div className="px-5 py-3 border-b border-[#DDE6F0] dark:border-slate-700/50 bg-[#F5F8FC] dark:bg-slate-800/50 flex justify-between items-center">
-              <h2 className="text-[15px] font-bold text-[#162033] dark:text-white">Current Bill</h2>
+            <div className="px-5 py-3 border-b border-[#E2E8F0] dark:border-[#343A40] bg-[#F5F7FA] dark:bg-[#1C2024] flex justify-between items-center">
+              <h2 className="text-[15px] font-bold text-[#1C2024] dark:text-[#F5F5F5]">Current Bill</h2>
               <Button 
                 variant="ghost" 
                 size="sm" 
@@ -361,7 +361,7 @@ const POS = () => {
             </div>
 
             {/* Cart Area */}
-            <div className="flex-grow overflow-y-auto bg-white dark:bg-[#102A43]">
+            <div className="flex-grow overflow-y-auto bg-white dark:bg-[#1E2226]">
               <Cart 
                 items={cartItems} 
                 onUpdateQuantity={handleUpdateQuantity}
@@ -377,7 +377,7 @@ const POS = () => {
 
         {/* RIGHT COLUMN: Customer, Payment & Checkout (30%) */}
         <div className="w-full xl:w-[30%] flex flex-col">
-          <div className="bg-white dark:bg-[#102A43] rounded-xl shadow-sm border border-[#DDE6F0] dark:border-slate-700/50 flex flex-col h-full overflow-hidden">
+          <div className="bg-white dark:bg-[#1E2226] rounded-xl shadow-xs border border-[#E2E8F0] dark:border-[#343A40] flex flex-col h-full overflow-hidden">
             
             <div className="flex-grow overflow-y-auto p-5 space-y-6">
               <CustomerSelector 
@@ -408,8 +408,8 @@ const POS = () => {
             </div>
 
             {/* Totals & Submit */}
-            <div className="border-t border-[#DDE6F0] dark:border-slate-700/50 p-5 bg-[#F5F8FC] dark:bg-slate-800/50 flex flex-col justify-end space-y-3">
-              <div className="flex justify-between text-[13px] font-semibold text-[#64748B] dark:text-slate-400">
+            <div className="border-t border-[#E2E8F0] dark:border-[#343A40] p-5 bg-[#F5F7FA] dark:bg-[#1C2024] flex flex-col justify-end space-y-3">
+              <div className="flex justify-between text-[13px] font-semibold text-[#64748B] dark:text-[#A1AAB5]">
                 <span>Subtotal</span>
                 <span>₹{subtotal.toFixed(2)}</span>
               </div>
@@ -491,7 +491,7 @@ const POS = () => {
                 <span>GST</span>
                 <span>+₹{totalTax.toFixed(2)}</span>
               </div>
-              <div className="pt-3 border-t border-[#DDE6F0] dark:border-slate-700/50 flex justify-between font-bold text-xl text-[#162033] dark:text-white">
+              <div className="pt-3 border-t border-[#E2E8F0] dark:border-[#343A40] flex justify-between font-bold text-xl text-[#1C2024] dark:text-[#F5F5F5]">
                 <span>Grand Total</span>
                 <span>₹{grandTotal.toFixed(2)}</span>
               </div>
@@ -516,7 +516,7 @@ const POS = () => {
                         });
                       }
                     }}
-                    className="h-4 w-4 text-[#2482ED] focus:ring-2 focus:ring-[#2482ED] border-[#DDE6F0] rounded cursor-pointer"
+                    className="h-4 w-4 text-[#991B1B] focus:ring-2 focus:ring-[#991B1B] border-[#E2E8F0] rounded cursor-pointer"
                   />
                   <label htmlFor="prescriptionVerified" className="text-[13px] font-bold text-orange-600 dark:text-orange-400 cursor-pointer">
                     Prescription Verified (Required)
@@ -527,7 +527,7 @@ const POS = () => {
               <div className="pt-2">
                 <Button 
                   ref={generateBillBtnRef}
-                  className="w-full text-[15px] font-bold h-12 bg-[#24C9A0] hover:bg-[#1BA885] text-white focus:outline-none focus:ring-2 focus:ring-[#24C9A0] focus:ring-offset-2" 
+                  className="w-full text-[15px] font-bold h-12 bg-[#991B1B] hover:bg-[#7A1216] text-white focus:outline-none focus:ring-2 focus:ring-[#991B1B] focus:ring-offset-2" 
                   onClick={handleGenerateBill}
                   disabled={isGenerateDisabled}
                   aria-label="Generate Bill (F9)"
@@ -543,48 +543,48 @@ const POS = () => {
 
       {/* KEYBOARD SHORTCUTS AFFORDANCE (Section 14) */}
       <div 
-        className="py-2 px-3 bg-white dark:bg-[#102A43] rounded-xl shadow-xs border border-[#DDE6F0] dark:border-slate-700/50 flex flex-wrap items-center justify-between text-[11px] text-[#64748B] dark:text-slate-400 gap-y-1 gap-x-2 shrink-0 select-none"
+        className="py-2 px-3 bg-white dark:bg-[#1E2226] rounded-xl shadow-xs border border-[#E2E8F0] dark:border-[#343A40] flex flex-wrap items-center justify-between text-[11px] text-[#64748B] dark:text-[#A1AAB5] gap-y-1 gap-x-2 shrink-0 select-none"
         aria-label="Keyboard Shortcuts Bar"
       >
-        <div className="flex items-center space-x-1.5 font-bold text-[#162033] dark:text-white">
-          <Keyboard className="w-4 h-4 text-[#2482ED]" />
+        <div className="flex items-center space-x-1.5 font-bold text-[#1C2024] dark:text-[#F5F5F5]">
+          <Keyboard className="w-4 h-4 text-[#991B1B] dark:text-[#F87171]" />
           <span>Shortcuts:</span>
         </div>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span className="inline-flex items-center gap-1">
-            <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#F5F8FC] dark:bg-slate-800 border border-[#DDE6F0] dark:border-slate-700 rounded text-[#162033] dark:text-slate-200 shadow-xs">F2</kbd>
+            <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#F5F7FA] dark:bg-[#141619] border border-[#E2E8F0] dark:border-[#343A40] rounded text-[#1C2024] dark:text-[#F5F5F5] shadow-xs">F2</kbd>
             <span>Search Medicine</span>
           </span>
           <span className="inline-flex items-center gap-1">
-            <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#F5F8FC] dark:bg-slate-800 border border-[#DDE6F0] dark:border-slate-700 rounded text-[#162033] dark:text-slate-200 shadow-xs">F3</kbd>
+            <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#F5F7FA] dark:bg-[#141619] border border-[#E2E8F0] dark:border-[#343A40] rounded text-[#1C2024] dark:text-[#F5F5F5] shadow-xs">F3</kbd>
             <span>Customer</span>
           </span>
           <span className="inline-flex items-center gap-1">
-            <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#F5F8FC] dark:bg-slate-800 border border-[#DDE6F0] dark:border-slate-700 rounded text-[#162033] dark:text-slate-200 shadow-xs">F4</kbd>
+            <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#F5F7FA] dark:bg-[#141619] border border-[#E2E8F0] dark:border-[#343A40] rounded text-[#1C2024] dark:text-[#F5F5F5] shadow-xs">F4</kbd>
             <span>Payment</span>
           </span>
           <span className="inline-flex items-center gap-1">
-            <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#F5F8FC] dark:bg-slate-800 border border-[#DDE6F0] dark:border-slate-700 rounded text-[#162033] dark:text-slate-200 shadow-xs">F6</kbd>
+            <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#F5F7FA] dark:bg-[#141619] border border-[#E2E8F0] dark:border-[#343A40] rounded text-[#1C2024] dark:text-[#F5F5F5] shadow-xs">F6</kbd>
             <span>Quantity</span>
           </span>
           <span className="inline-flex items-center gap-1">
-            <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#F5F8FC] dark:bg-slate-800 border border-[#DDE6F0] dark:border-slate-700 rounded text-[#162033] dark:text-slate-200 shadow-xs">F8</kbd>
+            <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#F5F7FA] dark:bg-[#141619] border border-[#E2E8F0] dark:border-[#343A40] rounded text-[#1C2024] dark:text-[#F5F5F5] shadow-xs">F8</kbd>
             <span>Discount</span>
           </span>
           <span className="inline-flex items-center gap-1">
-            <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#F5F8FC] dark:bg-slate-800 border border-[#DDE6F0] dark:border-slate-700 rounded text-[#162033] dark:text-slate-200 shadow-xs">F9</kbd>
+            <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#F5F7FA] dark:bg-[#141619] border border-[#E2E8F0] dark:border-[#343A40] rounded text-[#1C2024] dark:text-[#F5F5F5] shadow-xs">F9</kbd>
             <span>Generate Bill</span>
           </span>
           <span className="inline-flex items-center gap-1">
-            <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#F5F8FC] dark:bg-slate-800 border border-[#DDE6F0] dark:border-slate-700 rounded text-[#162033] dark:text-slate-200 shadow-xs">Enter</kbd>
+            <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#F5F7FA] dark:bg-[#141619] border border-[#E2E8F0] dark:border-[#343A40] rounded text-[#1C2024] dark:text-[#F5F5F5] shadow-xs">Enter</kbd>
             <span>Select / Confirm</span>
           </span>
           <span className="inline-flex items-center gap-1">
-            <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#F5F8FC] dark:bg-slate-800 border border-[#DDE6F0] dark:border-slate-700 rounded text-[#162033] dark:text-slate-200 shadow-xs">Esc</kbd>
+            <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#F5F7FA] dark:bg-[#141619] border border-[#E2E8F0] dark:border-[#343A40] rounded text-[#1C2024] dark:text-[#F5F5F5] shadow-xs">Esc</kbd>
             <span>Close</span>
           </span>
           <span className="inline-flex items-center gap-1">
-            <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#F5F8FC] dark:bg-slate-800 border border-[#DDE6F0] dark:border-slate-700 rounded text-[#162033] dark:text-slate-200 shadow-xs">↑ ↓</kbd>
+            <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#F5F7FA] dark:bg-[#141619] border border-[#E2E8F0] dark:border-[#343A40] rounded text-[#1C2024] dark:text-[#F5F5F5] shadow-xs">↑ ↓</kbd>
             <span>Navigate</span>
           </span>
         </div>

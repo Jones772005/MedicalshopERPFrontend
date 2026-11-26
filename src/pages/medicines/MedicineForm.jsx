@@ -113,21 +113,21 @@ const MedicineForm = () => {
   };
 
   if (loading) {
-    return <div className="p-12 flex justify-center"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#2482ED]"></div></div>;
+    return <div className="p-12 flex justify-center"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#991B1B]"></div></div>;
   }
 
   return (
     <div>
       <div className="flex items-center justify-between mb-4">
-        <Button variant="ghost" onClick={() => navigate('/medicines')} className="inline-flex items-center text-xs text-[#64748B] hover:text-[#162033] dark:hover:text-white p-0 h-auto">
+        <Button variant="ghost" onClick={() => navigate('/medicines')} className="inline-flex items-center text-xs text-[#64748B] hover:text-[#1C2024] dark:hover:text-white p-0 h-auto">
           <ArrowLeft className="w-4 h-4 mr-1.5" /> Back to Medicines
         </Button>
       </div>
 
       <form onSubmit={handleSubmit(onSubmit, (errs) => notifyValidationError(errs))} className="space-y-6 w-full">
-        <Card className="shadow-sm border border-[#DDE6F0] dark:border-slate-700/50">
-          <CardHeader className="border-b border-[#DDE6F0] dark:border-slate-700/50 bg-[#F5F8FC] dark:bg-slate-900/50 pb-3">
-            <CardTitle className="text-[15px] text-[#162033] dark:text-white">Basic Information</CardTitle>
+        <Card className="shadow-sm border border-[#E2E8F0] dark:border-slate-700/50">
+          <CardHeader className="border-b border-[#E2E8F0] dark:border-slate-700/50 bg-[#F5F7FA] dark:bg-slate-900/50 pb-3">
+            <CardTitle className="text-[15px] text-[#1C2024] dark:text-white">Basic Information</CardTitle>
           </CardHeader>
           <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-5">
             <Input label="Medicine Name" required error={errors.name?.message} {...register('name')} />
@@ -138,9 +138,9 @@ const MedicineForm = () => {
           </CardContent>
         </Card>
 
-        <Card className="shadow-sm border border-[#DDE6F0] dark:border-slate-700/50">
-          <CardHeader className="border-b border-[#DDE6F0] dark:border-slate-700/50 bg-[#F5F8FC] dark:bg-slate-900/50 pb-3">
-            <CardTitle className="text-[15px] text-[#162033] dark:text-white">Batch & Dates</CardTitle>
+        <Card className="shadow-sm border border-[#E2E8F0] dark:border-slate-700/50">
+          <CardHeader className="border-b border-[#E2E8F0] dark:border-slate-700/50 bg-[#F5F7FA] dark:bg-slate-900/50 pb-3">
+            <CardTitle className="text-[15px] text-[#1C2024] dark:text-white">Batch & Dates</CardTitle>
           </CardHeader>
           <CardContent className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-5">
             <Input label="Batch Number" required error={errors.batchNumber?.message} {...register('batchNumber')} />
@@ -149,9 +149,9 @@ const MedicineForm = () => {
           </CardContent>
         </Card>
 
-        <Card className="shadow-sm border border-[#DDE6F0] dark:border-slate-700/50">
-          <CardHeader className="border-b border-[#DDE6F0] dark:border-slate-700/50 bg-[#F5F8FC] dark:bg-slate-900/50 pb-3">
-            <CardTitle className="text-[15px] text-[#162033] dark:text-white">Pricing Information</CardTitle>
+        <Card className="shadow-sm border border-[#E2E8F0] dark:border-slate-700/50">
+          <CardHeader className="border-b border-[#E2E8F0] dark:border-slate-700/50 bg-[#F5F7FA] dark:bg-slate-900/50 pb-3">
+            <CardTitle className="text-[15px] text-[#1C2024] dark:text-white">Pricing Information</CardTitle>
           </CardHeader>
           <CardContent className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pt-5">
             <Input label="Purchase Price" type="number" step="0.01" required error={errors.purchasePrice?.message} {...register('purchasePrice')} />
@@ -161,9 +161,9 @@ const MedicineForm = () => {
           </CardContent>
         </Card>
 
-        <Card className="shadow-sm border border-[#DDE6F0] dark:border-slate-700/50">
-          <CardHeader className="border-b border-[#DDE6F0] dark:border-slate-700/50 bg-[#F5F8FC] dark:bg-slate-900/50 pb-3">
-            <CardTitle className="text-[15px] text-[#162033] dark:text-white">Inventory & Supplier</CardTitle>
+        <Card className="shadow-sm border border-[#E2E8F0] dark:border-slate-700/50">
+          <CardHeader className="border-b border-[#E2E8F0] dark:border-slate-700/50 bg-[#F5F7FA] dark:bg-slate-900/50 pb-3">
+            <CardTitle className="text-[15px] text-[#1C2024] dark:text-white">Inventory & Supplier</CardTitle>
           </CardHeader>
           <CardContent className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-5">
             <Input label="Opening Quantity" type="number" required error={errors.quantity?.message} {...register('quantity')} />
@@ -177,22 +177,22 @@ const MedicineForm = () => {
           </CardContent>
         </Card>
 
-        <Card className="shadow-sm border border-[#DDE6F0] dark:border-slate-700/50">
-          <CardHeader className="border-b border-[#DDE6F0] dark:border-slate-700/50 bg-[#F5F8FC] dark:bg-slate-900/50 pb-3">
-            <CardTitle className="text-[15px] text-[#162033] dark:text-white">Additional Details</CardTitle>
+        <Card className="shadow-sm border border-[#E2E8F0] dark:border-slate-700/50">
+          <CardHeader className="border-b border-[#E2E8F0] dark:border-slate-700/50 bg-[#F5F7FA] dark:bg-slate-900/50 pb-3">
+            <CardTitle className="text-[15px] text-[#1C2024] dark:text-white">Additional Details</CardTitle>
           </CardHeader>
           <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-5">
             <div className="flex flex-col justify-end">
-              <div className="flex items-center bg-[#F5F8FC] dark:bg-slate-800/50 px-4 h-[42px] rounded-lg border border-[#DDE6F0] dark:border-slate-700/50">
-                <input type="checkbox" id="prescription" className="h-4 w-4 text-[#2482ED] focus:ring-[#2482ED] border-[#DDE6F0] dark:border-slate-600 rounded cursor-pointer dark:bg-slate-800" {...register('prescriptionRequired')} />
-                <label htmlFor="prescription" className="ml-3 block text-[13px] font-semibold text-[#162033] dark:text-[#EAF3FE] cursor-pointer">Prescription Required</label>
+              <div className="flex items-center bg-[#F5F7FA] dark:bg-slate-800/50 px-4 h-[42px] rounded-lg border border-[#E2E8F0] dark:border-slate-700/50">
+                <input type="checkbox" id="prescription" className="h-4 w-4 text-[#991B1B] focus:ring-[#991B1B] border-[#E2E8F0] dark:border-slate-600 rounded cursor-pointer dark:bg-slate-800" {...register('prescriptionRequired')} />
+                <label htmlFor="prescription" className="ml-3 block text-[13px] font-semibold text-[#1C2024] dark:text-[#FEF2F2] cursor-pointer">Prescription Required</label>
               </div>
             </div>
             <Input label="Barcode" error={errors.barcode?.message} {...register('barcode')} />
             <div className="col-span-full">
-              <label className="block text-[13px] font-semibold text-[#162033] dark:text-[#EAF3FE] mb-1.5">Description</label>
+              <label className="block text-[13px] font-semibold text-[#1C2024] dark:text-[#FEF2F2] mb-1.5">Description</label>
               <textarea 
-                className="flex w-full rounded-lg border border-[#DDE6F0] dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-[13px] text-[#162033] dark:text-white placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2482ED] focus:border-transparent transition-shadow" 
+                className="flex w-full rounded-lg border border-[#E2E8F0] dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-[13px] text-[#1C2024] dark:text-white placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#991B1B] focus:border-transparent transition-shadow" 
                 rows="3"
                 {...register('description')}
               />

@@ -111,9 +111,9 @@ const FinancialReport = () => {
                 <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                 <XAxis dataKey="month" stroke="#64748b" />
                 <YAxis stroke="#64748b" />
-                <Tooltip cursor={{fill: 'transparent'}} contentStyle={{backgroundColor: '#132B42', color: '#fff', border: '1px solid #263B50', borderRadius: '8px'}} />
+                <Tooltip cursor={{fill: 'transparent'}} contentStyle={{backgroundColor: '#141619', color: '#fff', border: '1px solid #343A40', borderRadius: '8px'}} />
                 <Legend />
-                <Bar dataKey="revenue" fill="#24C9A0" name="Revenue" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="revenue" fill="#10B981" name="Revenue" radius={[4, 4, 0, 0]} />
                 <Bar dataKey="expenses" fill="#EF4444" name="Expenses (COGS)" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>

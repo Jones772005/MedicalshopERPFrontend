@@ -57,9 +57,9 @@ const TaxSettings = () => {
 
       <div className="w-full space-y-6">
         <SettingsSection title="GST System Configuration">
-          <div className="bg-[#F8FAFC] dark:bg-slate-800/40 p-4 rounded-xl border border-[#DDE6F0] dark:border-slate-700/60 flex items-center justify-between">
+          <div className="bg-[#F8FAFC] dark:bg-slate-800/40 p-4 rounded-xl border border-[#E2E8F0] dark:border-slate-700/60 flex items-center justify-between">
             <div>
-              <span className="block text-sm font-bold text-[#162033] dark:text-white">
+              <span className="block text-sm font-bold text-[#1C2024] dark:text-white">
                 Enable GST Tax System
               </span>
               <span className="block text-xs text-[#64748B] dark:text-slate-400 mt-0.5">
@@ -71,16 +71,16 @@ const TaxSettings = () => {
               name="gstEnabled"
               checked={formData.gstEnabled || false}
               onChange={handleChange}
-              className="h-5 w-5 text-[#2482ED] rounded border-[#DDE6F0] dark:border-slate-600 focus:ring-[#2482ED] cursor-pointer"
+              className="h-5 w-5 text-[#991B1B] rounded border-[#E2E8F0] dark:border-slate-600 focus:ring-[#991B1B] cursor-pointer"
             />
           </div>
         </SettingsSection>
 
         {formData.gstEnabled && (
           <SettingsSection title="Tax Rules & Rates">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-white dark:bg-[#102A43] p-5 rounded-xl border border-[#DDE6F0] dark:border-slate-700/60">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-white dark:bg-[#1E2226] p-5 rounded-xl border border-[#E2E8F0] dark:border-slate-700/60">
               <div>
-                <label htmlFor="defaultGstRate" className="block text-sm font-medium text-[#162033] dark:text-[#D9E6F2] mb-1">
+                <label htmlFor="defaultGstRate" className="block text-sm font-medium text-[#1C2024] dark:text-[#E2E8F0] mb-1">
                   Default GST Rate (%)
                 </label>
                 <select 
@@ -88,7 +88,7 @@ const TaxSettings = () => {
                   name="defaultGstRate" 
                   value={formData.defaultGstRate ?? 12} 
                   onChange={handleChange} 
-                  className="block w-full rounded-lg border border-[#DDE6F0] dark:border-[#263B50] bg-white dark:bg-[#132B42] px-3 py-2 text-sm focus:border-[#2482ED] focus:outline-none focus:ring-2 focus:ring-[#2482ED] text-[#162033] dark:text-slate-100 transition-colors"
+                  className="block w-full rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2 text-sm focus:border-[#991B1B] focus:outline-none focus:ring-2 focus:ring-[#991B1B] text-[#1C2024] dark:text-slate-100 transition-colors"
                 >
                   <option value="0">0% (Nil / Exempted)</option>
                   <option value="5">5% (Essential Drugs)</option>
@@ -102,16 +102,16 @@ const TaxSettings = () => {
               </div>
 
               <div className="space-y-4 pt-1">
-                <label className="flex items-start p-2.5 rounded-lg border border-[#DDE6F0] dark:border-slate-700/60 bg-[#F8FAFC] dark:bg-slate-800/40 cursor-pointer">
+                <label className="flex items-start p-2.5 rounded-lg border border-[#E2E8F0] dark:border-slate-700/60 bg-[#F8FAFC] dark:bg-slate-800/40 cursor-pointer">
                   <input
                     type="checkbox"
                     name="taxInclusivePricing"
                     checked={formData.taxInclusivePricing || false}
                     onChange={handleChange}
-                    className="h-4 w-4 mt-0.5 text-[#2482ED] rounded border-[#DDE6F0] dark:border-slate-600 focus:ring-[#2482ED] cursor-pointer"
+                    className="h-4 w-4 mt-0.5 text-[#991B1B] rounded border-[#E2E8F0] dark:border-slate-600 focus:ring-[#991B1B] cursor-pointer"
                   />
                   <div className="ml-3">
-                    <span className="block text-xs font-bold text-[#162033] dark:text-white">
+                    <span className="block text-xs font-bold text-[#1C2024] dark:text-white">
                       Tax Inclusive Pricing (MRP)
                     </span>
                     <span className="block text-[11px] text-[#64748B] dark:text-slate-400 mt-0.5">
@@ -120,16 +120,16 @@ const TaxSettings = () => {
                   </div>
                 </label>
 
-                <label className="flex items-start p-2.5 rounded-lg border border-[#DDE6F0] dark:border-slate-700/60 bg-[#F8FAFC] dark:bg-slate-800/40 cursor-pointer">
+                <label className="flex items-start p-2.5 rounded-lg border border-[#E2E8F0] dark:border-slate-700/60 bg-[#F8FAFC] dark:bg-slate-800/40 cursor-pointer">
                   <input
                     type="checkbox"
                     name="roundOff"
                     checked={formData.roundOff || false}
                     onChange={handleChange}
-                    className="h-4 w-4 mt-0.5 text-[#2482ED] rounded border-[#DDE6F0] dark:border-slate-600 focus:ring-[#2482ED] cursor-pointer"
+                    className="h-4 w-4 mt-0.5 text-[#991B1B] rounded border-[#E2E8F0] dark:border-slate-600 focus:ring-[#991B1B] cursor-pointer"
                   />
                   <div className="ml-3">
-                    <span className="block text-xs font-bold text-[#162033] dark:text-white">
+                    <span className="block text-xs font-bold text-[#1C2024] dark:text-white">
                       Auto Round-Off Grand Total
                     </span>
                     <span className="block text-[11px] text-[#64748B] dark:text-slate-400 mt-0.5">

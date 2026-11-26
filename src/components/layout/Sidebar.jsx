@@ -29,7 +29,7 @@ const PortalTooltip = ({ label, anchorRef, visible }) => {
   return createPortal(
     <div
       style={{ top: pos.top, left: pos.left }}
-      className="fixed z-[500] -translate-y-1/2 pointer-events-none px-2.5 py-1 text-xs font-medium text-white bg-[#0D1F2D] rounded-md shadow-md whitespace-nowrap select-none"
+      className="fixed z-[500] -translate-y-1/2 pointer-events-none px-2.5 py-1 text-xs font-medium text-white bg-[#1C2024] border border-white/10 rounded-md shadow-lg whitespace-nowrap select-none"
     >
       {label}
     </div>,
@@ -56,29 +56,31 @@ const NavItem = ({ to, icon: Icon, label, exact = false }) => {
         onMouseLeave={() => setHovered(false)}
         className={({ isActive }) =>
           cn(
-            'flex items-center transition-all duration-150 rounded-[12px]',
+            'flex items-center transition-all duration-150 rounded-[10px]',
             isCollapsed
               ? 'justify-center h-11 mx-[7px] my-[3px]'
               : 'px-[14px] py-[10px] gap-[12px] mx-[10px] my-[2px]',
             isActive
-              ? 'text-white shadow-sm font-semibold'
-              : 'text-white hover:bg-white/[0.09] hover:text-white font-medium'
+              ? 'bg-white text-[#991B1B] shadow-sm font-semibold'
+              : 'text-white/90 hover:bg-white/[0.12] hover:text-white font-medium'
           )
         }
-        style={({ isActive }) =>
-          isActive ? { background: 'rgba(72, 142, 245, 0.75)' } : undefined
-        }
       >
-        {Icon && (
-          <Icon
-            className={cn(
-              'flex-shrink-0 transition-colors duration-150 text-white',
-              isCollapsed ? 'h-5 w-5' : 'h-[18px] w-[18px]'
+        {({ isActive }) => (
+          <>
+            {Icon && (
+              <Icon
+                className={cn(
+                  'flex-shrink-0 transition-colors duration-150',
+                  isActive ? 'text-[#991B1B]' : 'text-white',
+                  isCollapsed ? 'h-5 w-5' : 'h-[18px] w-[18px]'
+                )}
+              />
             )}
-          />
-        )}
         {!isCollapsed && (
           <span className="text-[15px] font-semibold truncate flex-1 leading-none">{label}</span>
+        )}
+          </>
         )}
       </NavLink>
 
@@ -122,15 +124,14 @@ const NavGroup = ({ icon: Icon, label, paths = [], children }) => {
           aria-label={`Open ${label}`}
           title={label}
           className={cn(
-            'flex items-center justify-center h-11 my-[3px] rounded-[12px] transition-all duration-150 cursor-pointer',
+            'flex items-center justify-center h-11 my-[3px] rounded-[10px] transition-all duration-150 cursor-pointer',
             'w-[calc(100%-14px)]',
             isAnyChildActive
-              ? 'text-white shadow-sm'
-              : 'text-white hover:bg-white/[0.09]'
+              ? 'bg-white text-[#991B1B] shadow-sm'
+              : 'text-white/90 hover:bg-white/[0.12] hover:text-white'
           )}
-          style={isAnyChildActive ? { background: 'rgba(72, 142, 245, 0.75)' } : undefined}
         >
-          <Icon className="h-5 w-5 text-white" />
+          <Icon className={cn('h-5 w-5', isAnyChildActive ? 'text-[#991B1B]' : 'text-white')} />
         </button>
       </div>
     );
@@ -142,12 +143,11 @@ const NavGroup = ({ icon: Icon, label, paths = [], children }) => {
       <button
         onClick={() => setIsOpen(o => !o)}
         className={cn(
-          'w-full flex items-center justify-between px-[14px] py-[10px] text-[15px] font-semibold rounded-[12px] transition-all duration-150 cursor-pointer leading-none',
+          'w-full flex items-center justify-between px-[14px] py-[10px] text-[15px] font-semibold rounded-[10px] transition-all duration-150 cursor-pointer leading-none',
           isAnyChildActive
-            ? 'text-white'
-            : 'text-white hover:bg-white/[0.09] hover:text-white'
+            ? 'bg-white/15 text-white ring-1 ring-white/25'
+            : 'text-white/90 hover:bg-white/[0.12] hover:text-white'
         )}
-        style={isAnyChildActive ? { background: 'rgba(72, 142, 245, 0.75)' } : undefined}
       >
         <div className="flex items-center gap-[12px]">
           <Icon
@@ -182,10 +182,10 @@ const SubItem = ({ to, label, exact = false }) => {
       onClick={closeMobile}
       className={({ isActive }) =>
         cn(
-          'flex items-center h-[38px] pl-[50px] pr-3 text-[14px] rounded-[8px] transition-all duration-150',
+          'flex items-center h-[36px] pl-[46px] pr-3 text-[13.5px] rounded-[8px] transition-all duration-150',
           isActive
-            ? 'bg-white/15 text-white font-semibold shadow-xs'
-            : 'text-white/85 hover:bg-white/[0.09] hover:text-white font-medium'
+            ? 'bg-white text-[#991B1B] font-semibold shadow-sm'
+            : 'text-white/85 hover:bg-white/[0.12] hover:text-white font-medium'
         )
       }
     >
@@ -250,8 +250,7 @@ const SidebarFooter = ({ isCollapsed }) => (
 
       {!isCollapsed && (
         <p
-          className="text-[11px] font-bold uppercase tracking-[0.12em] leading-[1.65] select-none"
-          style={{ color: 'rgba(170, 210, 255, 0.80)' }}
+          className="text-[11px] font-bold uppercase tracking-[0.12em] leading-[1.65] select-none text-white/75"
         >
           DEVELOPED BY CODE BLAZA
           <br />
@@ -314,7 +313,7 @@ const Sidebar = () => {
                 className="w-full h-full object-contain p-0.5"
               />
             ) : (
-              <Activity className="h-5 w-5 text-[#153FA8]" />
+              <Activity className="h-5 w-5 text-[#991B1B]" />
             )}
           </div>
 
@@ -328,10 +327,9 @@ const Sidebar = () => {
                 {pharmacyName}
               </span>
               <span
-                className="text-[10px] font-semibold tracking-widest whitespace-nowrap uppercase"
-                style={{ color: '#A8CAFF' }}
+                className="text-[10px] font-semibold tracking-widest whitespace-nowrap uppercase text-white/75"
               >
-                ERP Platform
+                EVERYKADAI ERP
               </span>
             </div>
           )}
@@ -340,8 +338,7 @@ const Sidebar = () => {
           {!isCollapsed && (
             <button
               onClick={closeMobile}
-              className="lg:hidden ml-auto flex items-center justify-center w-7 h-7 rounded-md hover:bg-white/10 transition-colors cursor-pointer"
-              style={{ color: '#D4E6FF' }}
+              className="lg:hidden ml-auto flex items-center justify-center w-7 h-7 rounded-md text-white/80 hover:bg-white/15 hover:text-white transition-colors cursor-pointer"
               aria-label="Close sidebar"
             >
               <X className="h-4 w-4" />

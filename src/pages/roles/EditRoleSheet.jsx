@@ -151,18 +151,18 @@ const EditRoleSheet = ({ roleId, onClose, onSaved }) => {
           'fixed top-0 right-0 h-full z-[210]',
           'w-full sm:w-[82vw] md:w-[560px]',
           'flex flex-col',
-          'bg-white dark:bg-[#132B42]',
+          'bg-white dark:bg-[#141619]',
           'shadow-[-4px_0_40px_rgba(0,0,0,0.14)]',
         ].join(' ')}
       >
         {/* ── Header ──────────────────────────────────────────────────────── */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#DDE6F0] dark:border-[#263B50] flex-shrink-0 bg-white dark:bg-[#132B42]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E2E8F0] dark:border-[#343A40] flex-shrink-0 bg-white dark:bg-[#141619]">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-lg bg-[#EAF2FF] dark:bg-[#1A3A5C] flex items-center justify-center flex-shrink-0">
-              <Settings className="w-5 h-5 text-[#2482ED]" />
+              <Settings className="w-5 h-5 text-[#991B1B]" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-[#162033] dark:text-white leading-tight">
+              <h2 className="text-base font-bold text-[#1C2024] dark:text-white leading-tight">
                 Edit Role
               </h2>
               <p className="text-xs text-[#64748B] dark:text-slate-400 mt-0.5">
@@ -173,7 +173,7 @@ const EditRoleSheet = ({ roleId, onClose, onSaved }) => {
           <button
             onClick={triggerClose}
             aria-label="Close edit role sheet"
-            className="p-2 rounded-lg text-[#64748B] hover:text-[#162033] hover:bg-[#F5F8FC] dark:text-slate-400 dark:hover:text-white dark:hover:bg-[#1A3A5C] transition-colors cursor-pointer flex-shrink-0"
+            className="p-2 rounded-lg text-[#64748B] hover:text-[#1C2024] hover:bg-[#F5F7FA] dark:text-slate-400 dark:hover:text-white dark:hover:bg-[#1A3A5C] transition-colors cursor-pointer flex-shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -217,7 +217,7 @@ const EditRoleSheet = ({ roleId, onClose, onSaved }) => {
         </div>
 
         {/* ── Footer ────────────────────────────────────────────────────────── */}
-        <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-[#DDE6F0] dark:border-[#263B50] bg-[#F5F8FC] dark:bg-slate-900/50 flex-shrink-0">
+        <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-[#E2E8F0] dark:border-[#343A40] bg-[#F5F7FA] dark:bg-slate-900/50 flex-shrink-0">
           <Button variant="outline" onClick={triggerClose} disabled={saving}>
             Cancel
           </Button>

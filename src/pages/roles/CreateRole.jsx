@@ -62,7 +62,7 @@ const CreateRole = () => {
       <div className="flex items-center justify-between">
         <button 
           onClick={() => navigate('/roles')} 
-          className="inline-flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-[#102A43] rounded-lg shadow-xs border border-[#DDE6F0] dark:border-slate-700/60 hover:bg-[#F5F8FC] dark:hover:bg-slate-800 text-xs font-medium text-[#64748B] dark:text-slate-300 hover:text-[#162033] dark:hover:text-white transition-colors"
+          className="inline-flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-[#1E2226] rounded-lg shadow-xs border border-[#E2E8F0] dark:border-slate-700/60 hover:bg-[#F5F7FA] dark:hover:bg-slate-800 text-xs font-medium text-[#64748B] dark:text-slate-300 hover:text-[#1C2024] dark:hover:text-white transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Roles</span>
@@ -70,7 +70,7 @@ const CreateRole = () => {
       </div>
 
       {/* Role Info */}
-      <div className="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-gray-200 dark:border-slate-700 p-6 space-y-4">
+      <div className="bg-white dark:bg-[#1E2226] rounded-lg shadow-xs border border-[#E2E8F0] dark:border-[#343A40] p-6 space-y-4">
         <div>
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
             Role Name <span className="text-red-500">*</span>
@@ -100,7 +100,7 @@ const CreateRole = () => {
       </div>
 
       {/* Permission Matrix */}
-      <div className="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-gray-200 dark:border-slate-700 overflow-hidden">
+      <div className="bg-white dark:bg-[#1E2226] rounded-lg shadow-xs border border-[#E2E8F0] dark:border-[#343A40] overflow-hidden">
         <div className="px-6 py-4 border-b border-gray-200 dark:border-slate-700 flex justify-between items-center">
           <div>
             <h3 className="text-base font-semibold text-gray-900 dark:text-white">Permission Matrix</h3>

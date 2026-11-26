@@ -21,7 +21,7 @@ const loginSchema = z.object({
 
 /* ── Role-colour helpers for demo cards ─────────────────────────── */
 const roleColors = {
-  Administrator: { bg: '#EAF3FE', text: '#1A6BC7', border: '#A1CAFA' },
+  Administrator: { bg: '#FEF2F2', text: '#991B1B', border: '#FECACA' },
   Pharmacist:    { bg: '#ECFDF5', text: '#065F46', border: '#6EE7B7' },
   Cashier:       { bg: '#FFF7ED', text: '#9A3412', border: '#FED7AA' },
   'Store Manager': { bg: '#F5F3FF', text: '#5B21B6', border: '#C4B5FD' },
@@ -31,7 +31,7 @@ const roleColors = {
 };
 
 const getRoleColors = (role) =>
-  roleColors[role] || { bg: '#EAF3FE', text: '#1A6BC7', border: '#A1CAFA' };
+  roleColors[role] || { bg: '#FEF2F2', text: '#991B1B', border: '#FECACA' };
 
 /* ── Feature list ────────────────────────────────────────────────── */
 const features = [
@@ -149,16 +149,16 @@ const Login = () => {
           <button
             id="theme-toggle-btn"
             onClick={toggleTheme}
-            className="relative inline-flex items-center justify-center w-14 h-7 rounded-full bg-[#EAF3FE] dark:bg-[#163A59] transition-colors focus:outline-none focus:ring-2 focus:ring-[#2482ED] focus:ring-offset-2 cursor-pointer"
+            className="relative inline-flex items-center justify-center w-14 h-7 rounded-full bg-[#F1F5F9] dark:bg-[#252A30] border border-[#E2E8F0] dark:border-[#343A40] transition-colors focus:outline-none focus:ring-2 focus:ring-[#991B1B] focus:ring-offset-2 cursor-pointer"
             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
             type="button"
           >
             <span className="sr-only">Toggle theme</span>
             <span
-              className={`absolute left-1 flex items-center justify-center w-5 h-5 rounded-full bg-white dark:bg-[#102A43] shadow transform transition-transform duration-200 ease-in-out ${theme === 'dark' ? 'translate-x-7' : 'translate-x-0'}`}
+              className={`absolute left-1 flex items-center justify-center w-5 h-5 rounded-full bg-white dark:bg-[#1E2226] shadow transform transition-transform duration-200 ease-in-out ${theme === 'dark' ? 'translate-x-7' : 'translate-x-0'}`}
             >
               {theme === 'dark'
-                ? <Moon className="w-3 h-3 text-[#38BDF8]" />
+                ? <Moon className="w-3 h-3 text-[#F87171]" />
                 : <Sun  className="w-3 h-3 text-yellow-500" />
               }
             </span>
@@ -192,7 +192,7 @@ const Login = () => {
                 <label htmlFor="login-email" style={s.label}>Username</label>
                 <div style={s.inputWrap}>
                   <span style={s.inputIconLeft}>
-                    <Mail size={16} color={theme === 'light' ? '#94A3B8' : '#8FA9BF'} />
+                    <Mail size={16} color={theme === 'light' ? '#94A3B8' : '#A1AAB5'} />
                   </span>
                   <input
                     id="login-email"
@@ -216,7 +216,7 @@ const Login = () => {
                 <label htmlFor="login-password" style={s.label}>Password</label>
                 <div style={s.inputWrap}>
                   <span style={s.inputIconLeft}>
-                    <Lock size={16} color={theme === 'light' ? '#94A3B8' : '#8FA9BF'} />
+                    <Lock size={16} color={theme === 'light' ? '#94A3B8' : '#A1AAB5'} />
                   </span>
                   <input
                     id="login-password"
@@ -364,13 +364,13 @@ const Login = () => {
 ═══════════════════════════════════════════════════════════════════ */
 function getStyles(theme) {
   const dark        = theme === 'dark';
-  const cardBg      = dark ? '#102A43' : '#FFFFFF';
-  const pageBg      = dark ? '#081A2B' : '#F5F8FC';
-  const border      = dark ? '#263B50' : '#E5E7EB';
-  const labelCol    = dark ? '#D9E6F2' : '#162033';
-  const inputBg     = dark ? '#132B42' : '#FFFFFF';
-  const inputText   = dark ? '#F8FAFC' : '#162033';
-  const subtitleCol = dark ? '#B8CCE0' : '#64748B';
+  const cardBg      = dark ? '#1E2226' : '#FFFFFF';
+  const pageBg      = dark ? '#141619' : '#F5F7FA';
+  const border      = dark ? '#343A40' : '#E2E8F0';
+  const labelCol    = dark ? '#E2E8F0' : '#1C2024';
+  const inputBg     = dark ? '#141619' : '#FFFFFF';
+  const inputText   = dark ? '#F5F5F5' : '#1C2024';
+  const subtitleCol = dark ? '#A1AAB5' : '#64748B';
 
   return {
     root: {
@@ -394,7 +394,7 @@ function getStyles(theme) {
     overlay: {
       position: 'absolute',
       inset: 0,
-      background: 'linear-gradient(180deg, rgba(30,125,235,0.70) 0%, rgba(35,91,210,0.80) 100%)',
+      background: 'linear-gradient(180deg, rgba(153,27,27,0.78) 0%, rgba(104,14,18,0.88) 100%)',
       zIndex: 1,
     },
     leftContent: {
@@ -531,12 +531,12 @@ function getStyles(theme) {
       padding: '36px 40px',
       boxShadow: dark
         ? '0 8px 40px rgba(0,0,0,0.35)'
-        : '0 4px 32px rgba(36,130,237,0.09)',
+        : '0 4px 32px rgba(153,27,27,0.08)',
       marginBottom: 16,
     },
 
     welcomeText: {
-      color: '#2482ED',
+      color: '#991B1B',
       fontSize: 15,
       fontWeight: 600,
       margin: '0 0 6px 0',
@@ -549,7 +549,7 @@ function getStyles(theme) {
       lineHeight: 1.2,
     },
     cardTitleBlue: {
-      color: '#2482ED',
+      color: '#991B1B',
     },
     cardSubtitle: {
       color: subtitleCol,
@@ -650,7 +650,7 @@ function getStyles(theme) {
       fontWeight: 500,
     },
     checkbox: {
-      accentColor: '#2482ED',
+      accentColor: '#991B1B',
       width: 16,
       height: 16,
       cursor: 'pointer',
@@ -658,7 +658,7 @@ function getStyles(theme) {
     forgotLink: {
       fontSize: 13,
       fontWeight: 600,
-      color: '#2482ED',
+      color: '#991B1B',
       textDecoration: 'none',
     },
 
@@ -668,19 +668,19 @@ function getStyles(theme) {
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      background: '#2482ED',
+      background: '#991B1B',
       color: '#FFFFFF',
       border: 'none',
       borderRadius: 12,
       fontSize: 15,
       fontWeight: 700,
       cursor: 'pointer',
-      boxShadow: '0 4px 18px rgba(36,130,237,0.35)',
+      boxShadow: '0 4px 18px rgba(153,27,27,0.32)',
       transition: 'background 0.18s, box-shadow 0.18s',
       fontFamily: 'inherit',
     },
     loginBtnDisabled: {
-      background: '#6BAAF6',
+      background: '#FCA5A5',
       boxShadow: 'none',
       cursor: 'not-allowed',
     },
@@ -698,7 +698,7 @@ function getStyles(theme) {
       padding: '22px 28px 20px',
       boxShadow: dark
         ? '0 4px 20px rgba(0,0,0,0.25)'
-        : '0 2px 12px rgba(36,130,237,0.06)',
+        : '0 2px 12px rgba(153,27,27,0.06)',
     },
     demoDividerRow: {
       display: 'flex',
@@ -729,7 +729,7 @@ function getStyles(theme) {
       alignItems: 'center',
       gap: 10,
       padding: '9px 12px',
-      background: dark ? '#132B42' : '#F8FAFC',
+      background: dark ? '#252A30' : '#F8FAFC',
       border: `1px solid ${border}`,
       borderRadius: 10,
       cursor: 'pointer',
@@ -779,8 +779,8 @@ function getStyles(theme) {
     },
     demoCode: {
       fontFamily: 'monospace',
-      background: dark ? '#1A3A55' : '#F1F5F9',
-      color: dark ? '#7DD3FC' : '#2482ED',
+      background: dark ? '#252A30' : '#F1F5F9',
+      color: dark ? '#FCA5A5' : '#991B1B',
       padding: '1px 5px',
       borderRadius: 4,
       fontSize: 11,

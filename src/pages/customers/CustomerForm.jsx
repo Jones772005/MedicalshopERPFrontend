@@ -86,13 +86,13 @@ const CustomerForm = () => {
   };
 
   if (loading) {
-    return <div className="p-12 flex justify-center"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#2482ED]"></div></div>;
+    return <div className="p-12 flex justify-center"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#991B1B]"></div></div>;
   }
 
   return (
     <div className="w-full">
       <div className="flex items-center justify-between mb-4">
-        <Button variant="ghost" onClick={() => navigate('/customers')} className="inline-flex items-center text-xs text-[#64748B] hover:text-[#162033] dark:hover:text-white p-0 h-auto">
+        <Button variant="ghost" onClick={() => navigate('/customers')} className="inline-flex items-center text-xs text-[#64748B] hover:text-[#1C2024] dark:hover:text-white p-0 h-auto">
           <ArrowLeft className="w-4 h-4 mr-1.5" /> Back to Customers
         </Button>
       </div>
@@ -106,12 +106,12 @@ const CustomerForm = () => {
               <Input label="Phone Number" required error={errors.phoneNumber?.message} {...register('phoneNumber')} />
               <Input label="Email Address" type="email" error={errors.email?.message} {...register('email')} />
               <div className="lg:col-span-1">
-                <label className="block text-[13px] font-bold text-[#162033] dark:text-white mb-1">
+                <label className="block text-[13px] font-bold text-[#1C2024] dark:text-white mb-1">
                   Customer Type <span className="text-red-500">*</span>
                 </label>
                 <select
                   {...register('type')}
-                  className="block w-full h-10 rounded-lg border border-[#DDE6F0] dark:border-[#263B50] bg-white dark:bg-[#132B42] px-3 py-2 text-sm text-[#162033] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#2482ED]"
+                  className="block w-full h-10 rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2 text-sm text-[#1C2024] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#991B1B]"
                 >
                   <option value="New">New</option>
                   <option value="Regular">Regular</option>
@@ -120,9 +120,9 @@ const CustomerForm = () => {
               </div>
             </div>
             <div className="w-full">
-              <label className="block text-[13px] font-bold text-[#162033] dark:text-white mb-1">Address</label>
+              <label className="block text-[13px] font-bold text-[#1C2024] dark:text-white mb-1">Address</label>
               <textarea
-                className="flex w-full rounded-lg border border-[#DDE6F0] dark:border-[#263B50] bg-white dark:bg-[#132B42] px-3 py-2 text-sm placeholder:text-[#94A3B8] dark:placeholder:text-[#8FA9BF] text-[#162033] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#2482ED]"
+                className="flex w-full rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2 text-sm placeholder:text-[#94A3B8] dark:placeholder:text-[#A1AAB5] text-[#1C2024] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#991B1B]"
                 rows="3"
                 {...register('address')}
               />

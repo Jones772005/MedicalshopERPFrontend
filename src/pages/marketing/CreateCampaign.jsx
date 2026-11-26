@@ -47,14 +47,14 @@ const CreateCampaign = () => {
       <div className="flex items-center justify-between">
         <button 
           onClick={() => navigate('/marketing/campaigns')} 
-          className="inline-flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-[#102A43] rounded-lg shadow-xs border border-[#DDE6F0] dark:border-slate-700/60 hover:bg-[#F5F8FC] dark:hover:bg-slate-800 text-xs font-medium text-[#64748B] dark:text-slate-300 hover:text-[#162033] dark:hover:text-white transition-colors"
+          className="inline-flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-[#1E2226] rounded-lg shadow-xs border border-[#E2E8F0] dark:border-slate-700/60 hover:bg-[#F5F7FA] dark:hover:bg-slate-800 text-xs font-medium text-[#64748B] dark:text-slate-300 hover:text-[#1C2024] dark:hover:text-white transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Campaigns</span>
         </button>
       </div>
 
-      <div className="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-gray-200 dark:border-slate-700 p-6">
+      <div className="bg-white dark:bg-[#1E2226] rounded-lg shadow-xs border border-[#E2E8F0] dark:border-[#343A40] p-6">
         <form className="space-y-6" onSubmit={(e) => handleSubmit(e, false)}>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -76,7 +76,7 @@ const CreateCampaign = () => {
                 name="type"
                 value={formData.type}
                 onChange={handleChange}
-                className="block w-full rounded-md border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 text-slate-900 dark:text-slate-100"
+                className="block w-full rounded-md border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2 text-sm focus:border-[#991B1B] focus:outline-none focus:ring-2 focus:ring-[#991B1B]/25 text-slate-900 dark:text-slate-100"
               >
                 <option value="SMS">SMS</option>
                 <option value="Email">Email</option>
@@ -93,7 +93,7 @@ const CreateCampaign = () => {
               name="targetAudience"
               value={formData.targetAudience}
               onChange={handleChange}
-              className="block w-full rounded-md border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 text-slate-900 dark:text-slate-100"
+              className="block w-full rounded-md border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2 text-sm focus:border-[#991B1B] focus:outline-none focus:ring-2 focus:ring-[#991B1B]/25 text-slate-900 dark:text-slate-100"
             >
               <option value="All Customers">All Customers</option>
               <option value="Active (Purchased in last 30 days)">Active (Purchased in last 30 days)</option>
@@ -112,7 +112,7 @@ const CreateCampaign = () => {
               placeholder="Type your message here... Use {name} for customer name."
               value={formData.message}
               onChange={handleChange}
-              className={`block w-full rounded-md border ${errors.message ? 'border-red-500' : 'border-gray-300 dark:border-slate-600'} bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 text-slate-900 dark:text-slate-100`}
+              className={`block w-full rounded-md border ${errors.message ? 'border-red-500' : 'border-gray-300 dark:border-slate-600'} bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:border-[#991B1B] focus:outline-none focus:ring-2 focus:ring-[#991B1B]/25 text-slate-900 dark:text-slate-100`}
             />
             {errors.message && <p className="mt-1 text-xs text-red-500">{errors.message}</p>}
             <p className="mt-1 text-xs text-gray-500 dark:text-slate-400">Character count: {formData.message.length}</p>

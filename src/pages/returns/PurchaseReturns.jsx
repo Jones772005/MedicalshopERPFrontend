@@ -191,13 +191,13 @@ const PurchaseReturns = () => {
 
   const columns = [
     // localDb generates id as "PR-000001" (prefix already included); do not add another "PR-" prefix
-    { header: 'Return ID', accessor: 'id', cell: (row) => <span className="font-bold text-[#2482ED]">{row.id}</span> },
-    { header: 'Date', accessor: 'date', cell: (row) => <span className="text-[#162033] dark:text-white">{new Date(row.date).toLocaleDateString()}</span> },
+    { header: 'Return ID', accessor: 'id', cell: (row) => <span className="font-bold text-[#991B1B]">{row.id}</span> },
+    { header: 'Date', accessor: 'date', cell: (row) => <span className="text-[#1C2024] dark:text-white">{new Date(row.date).toLocaleDateString()}</span> },
     // purchaseOrderNumber is undefined for purchases created without that field;
     // fall back to purchaseId which IS the canonical "PUR-000001" ID.
     { header: 'PO No', accessor: 'purchaseOrderNumber', cell: (row) => row.purchaseOrderNumber || row.purchaseId || '-' },
     { header: 'Supplier', accessor: 'supplierName', cell: (row) => row.supplierName || '-' },
-    { header: 'Amount', accessor: 'amount', cell: (row) => <span className="font-bold text-[#162033] dark:text-white">₹{(row.amount || row.refundAmount || 0).toFixed(2)}</span> },
+    { header: 'Amount', accessor: 'amount', cell: (row) => <span className="font-bold text-[#1C2024] dark:text-white">₹{(row.amount || row.refundAmount || 0).toFixed(2)}</span> },
     { header: 'Status', accessor: 'status', cell: (row) => <StatusBadge status={row.status} /> },
     {
       header: 'Actions',
@@ -208,7 +208,7 @@ const PurchaseReturns = () => {
           size="sm"
           onClick={() => navigate(`/purchases/returns/${row.id}`)}
           title="View Return"
-          className="p-1.5 text-amber-500 hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-900/20"
+          className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#1E2226] text-amber-600 dark:text-amber-400 hover:bg-amber-50 hover:border-amber-300 dark:hover:bg-amber-950/30 dark:hover:border-amber-700/60 transition-colors cursor-pointer"
         >
           <Eye className="w-4 h-4" />
         </Button>
@@ -284,7 +284,7 @@ const PurchaseReturns = () => {
                 <select 
                   value={searchPurchaseId} 
                   onChange={e => setSearchPurchaseId(e.target.value)}
-                  className="block w-full rounded-md border border-[#DDE6F0] dark:border-[#263B50] bg-white dark:bg-[#0B1A2A] px-3 py-2 text-sm text-[#162033] dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#2482ED]"
+                  className="block w-full rounded-md border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2 text-sm text-[#1C2024] dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#991B1B]"
                 >
                   <option value="">Select Original Purchase ▼</option>
                   {availablePurchasesForDropdown.map(p => (
@@ -326,14 +326,14 @@ const PurchaseReturns = () => {
                   Return Reason <span className="text-red-500">*</span>
                 </label>
                 <select value={globalReason} onChange={e => setGlobalReason(e.target.value)}
-                  className="block w-full md:w-80 rounded-md border border-[#DDE6F0] dark:border-[#263B50] bg-white dark:bg-[#0B1A2A] px-3 py-2 text-sm text-[#162033] dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#2482ED]">
+                  className="block w-full md:w-80 rounded-md border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2 text-sm text-[#1C2024] dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#991B1B]">
                   {RETURN_REASONS.map(r => <option key={r} value={r}>{r}</option>)}
                 </select>
               </div>
 
-              <div className="overflow-x-auto border border-[#DDE6F0] dark:border-[#263B50] rounded-lg">
-                <table className="min-w-full divide-y divide-[#DDE6F0] dark:divide-[#263B50]">
-                  <thead className="bg-[#24C9A0] dark:bg-[#1A9F7E] text-white">
+              <div className="overflow-x-auto border border-[#E2E8F0] dark:border-[#343A40] rounded-lg">
+                <table className="min-w-full divide-y divide-[#E2E8F0] dark:divide-[#343A40]">
+                  <thead className="bg-[#1C2024] text-white border-b-2 border-[#991B1B]">
                     <tr>
                       <th className="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider">Medicine</th>
                       <th className="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider">Batch</th>
@@ -343,13 +343,13 @@ const PurchaseReturns = () => {
                       <th className="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider">Buy Price</th>
                     </tr>
                   </thead>
-                  <tbody className="bg-white dark:bg-[#132B42] divide-y divide-[#DDE6F0] dark:divide-[#263B50]">
+                  <tbody className="bg-white dark:bg-[#141619] divide-y divide-[#E2E8F0] dark:divide-[#343A40]">
                     {returnItems.map((item, idx) => (
-                      <tr key={idx} className="hover:bg-[#F5F8FC] dark:hover:bg-[#0B1A2A]">
-                        <td className="px-4 py-3 text-[13px] font-semibold text-[#162033] dark:text-white">{item.medicineName || item.name}</td>
+                      <tr key={idx} className="hover:bg-[#F5F7FA] dark:hover:bg-[#141619]">
+                        <td className="px-4 py-3 text-[13px] font-semibold text-[#1C2024] dark:text-white">{item.medicineName || item.name}</td>
                         <td className="px-4 py-3 text-[13px] text-[#64748B] dark:text-slate-400">{item.batchNumber || item.batch || '-'}</td>
-                        <td className="px-4 py-3 text-[13px] text-[#162033] dark:text-white">{item.quantity}</td>
-                        <td className="px-4 py-3 text-[13px] font-semibold text-[#2482ED]">{item.maxReturnable}</td>
+                        <td className="px-4 py-3 text-[13px] text-[#1C2024] dark:text-white">{item.quantity}</td>
+                        <td className="px-4 py-3 text-[13px] font-semibold text-[#991B1B]">{item.maxReturnable}</td>
                         <td className="px-4 py-3">
                           <input type="number" min="0" max={item.maxReturnable} value={item.returnQty}
                             onChange={e => {
@@ -362,17 +362,17 @@ const PurchaseReturns = () => {
                               const safeVal = Math.min(Math.max(0, val), item.maxReturnable);
                               setReturnItems(prev => prev.map((it, i) => i === idx ? { ...it, returnQty: safeVal } : it));
                             }}
-                            className="block w-full rounded-md border border-[#DDE6F0] dark:border-[#263B50] bg-white dark:bg-[#0B1A2A] px-2 py-1 text-sm text-[#162033] dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#2482ED]" />
+                            className="block w-full rounded-md border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-2 py-1 text-sm text-[#1C2024] dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#991B1B]" />
                         </td>
-                        <td className="px-4 py-3 text-[13px] text-[#162033] dark:text-white">₹{(Number(item.purchasePrice) || 0).toFixed(2)}</td>
+                        <td className="px-4 py-3 text-[13px] text-[#1C2024] dark:text-white">₹{(Number(item.purchasePrice) || 0).toFixed(2)}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
 
-              <div className="flex justify-between items-center bg-[#F5F8FC] dark:bg-[#0B1A2A] rounded-md p-4 border border-[#DDE6F0] dark:border-[#263B50]">
-                <span className="text-lg font-bold text-[#162033] dark:text-white">
+              <div className="flex justify-between items-center bg-[#F5F7FA] dark:bg-[#141619] rounded-md p-4 border border-[#E2E8F0] dark:border-[#343A40]">
+                <span className="text-lg font-bold text-[#1C2024] dark:text-white">
                   Return Value: ₹{returnItems.reduce((s, i) => s + i.returnQty * (Number(i.purchasePrice) || 0), 0).toFixed(2)}
                 </span>
                 <Button onClick={handleSubmitReturn} disabled={submitting}>
@@ -384,7 +384,7 @@ const PurchaseReturns = () => {
         </Card>
       )}
 
-      <div className="bg-white dark:bg-[#132B42] rounded-xl shadow-sm border border-[#DDE6F0] dark:border-[#263B50] overflow-hidden">
+      <div className="bg-white dark:bg-[#141619] rounded-xl shadow-sm border border-[#E2E8F0] dark:border-[#343A40] overflow-hidden">
         <DataTable columns={columns} data={returns} searchPlaceholder="Search returns..." />
       </div>
     </div>

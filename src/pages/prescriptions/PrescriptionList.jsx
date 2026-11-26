@@ -89,7 +89,7 @@ const PrescriptionList = () => {
             size="sm" 
             onClick={() => navigate(`/prescriptions/${row.id}`)}
             title="View Details"
-            className="p-1.5 text-amber-500 hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-900/20"
+            className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#1E2226] text-amber-600 dark:text-amber-400 hover:bg-amber-50 hover:border-amber-300 dark:hover:bg-amber-950/30 dark:hover:border-amber-700/60 transition-colors cursor-pointer"
           >
             <Eye className="w-4 h-4" />
           </Button>

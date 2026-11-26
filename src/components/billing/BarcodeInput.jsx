@@ -24,7 +24,7 @@ const BarcodeInput = ({ onBarcodeDetected }) => {
           placeholder="Scan or Enter Barcode..."
           value={barcode}
           onChange={(e) => setBarcode(e.target.value)}
-          icon={<ScanBarcode className="w-4 h-4 text-blue-500" />}
+          icon={<ScanBarcode className="w-4 h-4 text-[#991B1B] dark:text-[#F87171]" />}
         />
       </div>
       <Button type="submit" variant="secondary">

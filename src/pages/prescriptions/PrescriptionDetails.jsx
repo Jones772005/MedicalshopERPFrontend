@@ -56,11 +56,11 @@ const PrescriptionDetails = () => {
     <div className="space-y-6 w-full pb-12">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-5">
         <div className="flex items-center gap-3">
-          <Button variant="ghost" onClick={() => navigate('/prescriptions')} className="p-1.5 h-auto text-[#64748B] hover:text-[#162033] dark:hover:text-white">
+          <Button variant="ghost" onClick={() => navigate('/prescriptions')} className="p-1.5 h-auto text-[#64748B] hover:text-[#1C2024] dark:hover:text-white">
             <ArrowLeft className="w-4 h-4 mr-1" />
             <span className="text-xs font-semibold">Back to Prescriptions</span>
           </Button>
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#2482ED]/10 text-[#2482ED] dark:bg-[#2482ED]/20 dark:text-blue-400 border border-[#2482ED]/20">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#991B1B]/10 text-[#991B1B] dark:bg-[#991B1B]/20 dark:text-[#FCA5A5] border border-[#991B1B]/20">
             {prescription.prescriptionId}
           </span>
           <PrescriptionStatusBadge status={prescription.verificationStatus} />
@@ -98,16 +98,16 @@ const PrescriptionDetails = () => {
               <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Prescribed Medicines</h2>
             </div>
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-gray-200 dark:divide-slate-700 text-sm">
-                <thead className="bg-white dark:bg-slate-800">
+              <table className="min-w-full divide-y divide-[#E2E8F0] dark:divide-[#343A40] text-sm">
+                <thead className="bg-[#1C2024] text-white border-b-2 border-[#991B1B]">
                   <tr>
-                    <th className="px-6 py-3 text-left font-medium text-gray-500 dark:text-slate-400">Medicine</th>
-                    <th className="px-6 py-3 text-left font-medium text-gray-500 dark:text-slate-400">Dosage</th>
-                    <th className="px-6 py-3 text-left font-medium text-gray-500 dark:text-slate-400">Frequency & Duration</th>
-                    <th className="px-6 py-3 text-left font-medium text-gray-500 dark:text-slate-400">Qty</th>
+                    <th className="px-6 py-3 text-left text-[11px] font-bold text-white uppercase tracking-wider">Medicine</th>
+                    <th className="px-6 py-3 text-left text-[11px] font-bold text-white uppercase tracking-wider">Dosage</th>
+                    <th className="px-6 py-3 text-left text-[11px] font-bold text-white uppercase tracking-wider">Frequency & Duration</th>
+                    <th className="px-6 py-3 text-left text-[11px] font-bold text-white uppercase tracking-wider">Qty</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-200 dark:divide-slate-700 bg-white dark:bg-slate-800">
+                <tbody className="divide-y divide-[#E2E8F0] dark:divide-[#343A40] bg-white dark:bg-[#1E2226]">
                   {prescription.medicines.map((item, idx) => (
                     <tr key={idx}>
                       <td className="px-6 py-4 font-medium text-gray-900 dark:text-slate-100">{item.medicineName}</td>
@@ -143,7 +143,7 @@ const PrescriptionDetails = () => {
             <div className="mb-4">
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Pharmacist Notes</label>
               <textarea 
-                className="w-full rounded-md border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm text-gray-900 dark:text-slate-100 focus:ring-primary-500"
+                className="w-full rounded-md border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2 text-sm text-gray-900 dark:text-slate-100 focus:ring-primary-500"
                 rows="3"
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}

@@ -58,7 +58,7 @@ const ReportFilterBar = ({ onFilter, onExport, onPrint, showDateRange = true, sh
         </div>
       </div>
 
-      <div className="bg-white dark:bg-[#132B42] p-4 rounded-xl shadow-sm border border-[#DDE6F0] dark:border-[#263B50] mb-6 print:hidden">
+      <div className="bg-white dark:bg-[#141619] p-4 rounded-xl shadow-sm border border-[#E2E8F0] dark:border-[#343A40] mb-6 print:hidden">
       <div className="flex flex-col md:flex-row md:items-end gap-4">
         
         {showDateRange && (
@@ -104,7 +104,7 @@ const ReportFilterBar = ({ onFilter, onExport, onPrint, showDateRange = true, sh
               name="category"
               value={filters.category}
               onChange={handleChange}
-              className="block w-full rounded-md border border-[#DDE6F0] dark:border-[#263B50] bg-white dark:bg-[#0B1A2A] px-3 py-2 text-sm text-[#162033] dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#2482ED]"
+              className="block w-full rounded-md border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2 text-sm text-[#1C2024] dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#991B1B]"
             >
               <option value="">All Categories</option>
               <option value="Antibiotics">Antibiotics</option>
@@ -125,7 +125,7 @@ const ReportFilterBar = ({ onFilter, onExport, onPrint, showDateRange = true, sh
 
       </div>
 
-      <div className="flex justify-end space-x-2 mt-4 pt-4 border-t border-[#DDE6F0] dark:border-[#263B50]">
+      <div className="flex justify-end space-x-2 mt-4 pt-4 border-t border-[#E2E8F0] dark:border-[#343A40]">
         <Button variant="secondary" size="sm" onClick={onExport}>
           <Download className="w-4 h-4 mr-2" /> Export CSV
         </Button>

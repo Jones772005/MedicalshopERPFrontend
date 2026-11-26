@@ -4,70 +4,80 @@
 
 @theme {
   /* ============================================
-     PRIMARY BLUE — #2482ED scale (Code Blaza Reference)
+     EVERYKADAI BRAND RED — #991B1B scale
   ============================================ */
-  --color-primary-50:  #EAF3FE;
-  --color-primary-100: #D0E4FC;
-  --color-primary-200: #A1CAFA;
-  --color-primary-300: #6BAAF6;
-  --color-primary-400: #4292F1;
-  --color-primary-500: #2482ED;
-  --color-primary-600: #1A6BC7;
-  --color-primary-700: #13539E;
-  --color-primary-800: #0F407A;
-  --color-primary-900: #0B2C57;
-  --color-primary-950: #061933;
+  --color-primary-50:  #FEF2F2;
+  --color-primary-100: #FEE2E2;
+  --color-primary-200: #FECACA;
+  --color-primary-300: #FCA5A5;
+  --color-primary-400: #F87171;
+  --color-primary-500: #B91C1C;
+  --color-primary-600: #991B1B;
+  --color-primary-700: #7A1216;
+  --color-primary-800: #680E12;
+  --color-primary-900: #4C090C;
+  --color-primary-950: #2E0507;
 }
 
 :root {
   font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   color-scheme: light;
 
-  /* Structural Navy colors (sidebar) — Code Blaza reference palette */
-  --sidebar-bg:        linear-gradient(180deg, #1D55D4 0%, #194CC1 45%, #153FA8 75%, #10358F 100%);
-  --sidebar-dark:      #10358F;
-  --sidebar-hover:     rgba(255, 255, 255, 0.09);
-  --sidebar-active:    rgba(72, 142, 245, 0.75);
-  --sidebar-border:    transparent;
-  --sidebar-section-label: #8AB4F8;
-  --sidebar-item-text: #C8DEFF;
-  --sidebar-active-radius: 12px;
+  /* Brand & Structural Red Palette (EVERYKADAI Design System) */
+  --brand-primary:       #991B1B;
+  --brand-deep:          #7A1216;
+  --brand-dark:          #680E12;
+  --brand-accent:        #A11D20;
+  --brand-charcoal:      #1C2024;
+
+  --sidebar-bg:            linear-gradient(180deg, #991B1B 0%, #7A1216 55%, #680E12 100%);
+  --sidebar-dark:          #680E12;
+  --sidebar-hover:         rgba(255, 255, 255, 0.12);
+  --sidebar-active:        #FFFFFF;
+  --sidebar-active-text:   #991B1B;
+  --sidebar-border:        rgba(255, 255, 255, 0.12);
+  --sidebar-section-label: rgba(255, 255, 255, 0.68);
+  --sidebar-item-text:     rgba(255, 255, 255, 0.92);
+  --sidebar-active-radius: 10px;
 
   /* Page & card layout */
-  --page-bg:           #F5F8FC;
+  --page-bg:           #F5F7FA;
   --card-bg:           #FFFFFF;
-  --border-color:      #DDE6F0;
+  --border-color:      #E2E8F0;
 
   /* Text */
-  --text-primary:      #162033;
+  --text-primary:      #1C2024;
   --text-secondary:    #64748B;
   --text-muted:        #94A3B8;
 
   /* Tables & Inputs */
-  --table-header-bg:   #24C9A0;
-  --table-hover-bg:    #F8FAFC;
-  --input-bg:          #FFFFFF;
+  --table-header-bg:     #1C2024;
+  --table-header-border: #991B1B;
+  --table-hover-bg:      #F8FAFC;
+  --input-bg:            #FFFFFF;
 }
 
 html.dark {
   color-scheme: dark;
-  --sidebar-bg:        #071827;
-  --sidebar-dark:      #050F1A;
-  --sidebar-hover:     #102F49;
-  --sidebar-active:    #2482ED;
-  --sidebar-border:    rgba(255, 255, 255, 0.06);
+  --sidebar-bg:            linear-gradient(180deg, #7A1216 0%, #680E12 65%, #4C090C 100%);
+  --sidebar-dark:          #4C090C;
+  --sidebar-hover:         rgba(255, 255, 255, 0.10);
+  --sidebar-active:        #FFFFFF;
+  --sidebar-active-text:   #991B1B;
+  --sidebar-border:        rgba(255, 255, 255, 0.10);
 
-  --page-bg:           #081A2B;
-  --card-bg:           #102A43;
-  --border-color:      #263B50;
+  --page-bg:           #141619;
+  --card-bg:           #1E2226;
+  --border-color:      #343A40;
 
-  --text-primary:      #F8FAFC;
-  --text-secondary:    #B8CCE0;
-  --text-muted:        #8FA9BF;
+  --text-primary:      #F5F5F5;
+  --text-secondary:    #A1AAB5;
+  --text-muted:        #7C8591;
 
-  --table-header-bg:   #162A40;
-  --table-hover-bg:    #173652;
-  --input-bg:          #132B42;
+  --table-header-bg:     #1C2024;
+  --table-header-border: #991B1B;
+  --table-hover-bg:      #252A30;
+  --input-bg:            #141619;
 }
 
 /* ============================================
@@ -165,11 +175,11 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #B8CCE0;
+  background: #CBD5E1;
   border-radius: 3px;
 }
 html.dark ::-webkit-scrollbar-thumb {
-  background: #23415C;
+  background: #343A40;
 }
 /* Sidebar internal scrollbar — more subtle */
 .sidebar-scroll::-webkit-scrollbar {

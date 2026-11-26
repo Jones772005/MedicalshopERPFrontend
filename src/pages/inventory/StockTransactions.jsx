@@ -34,15 +34,15 @@ const StockTransactions = () => {
 
   const columns = [
     { header: 'Date', accessor: 'date', cell: (row) => formatDate(row.date) },
-    { header: 'Medicine', accessor: 'medicine', cell: (row) => <span className="font-medium text-[#162033] dark:text-white">{row.medicine}</span> },
+    { header: 'Medicine', accessor: 'medicine', cell: (row) => <span className="font-medium text-[#1C2024] dark:text-white">{row.medicine}</span> },
     { header: 'Batch', accessor: 'batch' },
     { 
       header: 'Type', 
       accessor: 'type',
       cell: (row) => (
         <span className={`px-2.5 py-0.5 inline-flex text-[11px] font-bold uppercase tracking-wider rounded-full ${
-          row.type === 'Purchase' ? 'bg-[#F5F8FC] text-[#2482ED] dark:bg-[#2482ED]/10 dark:text-[#2482ED] border border-[#2482ED]/20' :
-          row.type === 'Sale' ? 'bg-[#E5F9F4] text-[#24C9A0] dark:bg-[#24C9A0]/10 dark:text-[#24C9A0] border border-[#24C9A0]/20' :
+          row.type === 'Purchase' ? 'bg-[#F5F7FA] text-[#991B1B] dark:bg-[#991B1B]/10 dark:text-[#991B1B] border border-[#991B1B]/20' :
+          row.type === 'Sale' ? 'bg-[#ECFDF5] text-[#10B981] dark:bg-[#10B981]/10 dark:text-[#10B981] border border-[#10B981]/20' :
           row.type === 'Damage' ? 'bg-red-50 text-red-600 dark:bg-red-900/20 dark:text-red-400 border border-red-200 dark:border-red-800/30' :
           'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
         }`}>

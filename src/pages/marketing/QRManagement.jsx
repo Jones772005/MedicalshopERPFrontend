@@ -17,7 +17,7 @@ const QRManagement = () => {
   return (
     <div className="space-y-6 pb-12">
 
-      <div className="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-gray-200 dark:border-slate-700 overflow-hidden print:border-none print:shadow-none print:p-0">
+      <div className="bg-white dark:bg-[#1E2226] rounded-lg shadow-xs border border-[#E2E8F0] dark:border-[#343A40] overflow-hidden print:border-none print:shadow-none print:p-0">
         <div className="border-b border-gray-200 dark:border-slate-700 print:hidden">
           <nav className="flex -mb-px px-6">
             {tabs.map(tab => (
@@ -76,7 +76,7 @@ const QRManagement = () => {
                       activeTab === 'payment' ? (settings?.qr?.upiId ? `upi://pay?pa=${settings.qr.upiId}&pn=${encodeURIComponent(pharmacyName)}` : 'UPI ID not configured') : 
                       (settings?.qr?.websiteUrl ? `${settings.qr.websiteUrl}/download` : 'App URL not configured')
                     }
-                    className="flex-1 min-w-0 block w-full px-3 py-2 rounded-none rounded-r-md border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 sm:text-sm"
+                    className="flex-1 min-w-0 block w-full px-3 py-2 rounded-none rounded-r-md border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] text-slate-900 dark:text-slate-100 sm:text-sm"
                   />
                 </div>
               </div>

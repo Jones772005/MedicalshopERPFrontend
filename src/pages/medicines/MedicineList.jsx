@@ -77,7 +77,7 @@ const MedicineList = () => {
   const clearFilters = () => setFilters({ category: '', status: '', prescription: '' });
 
   const columns = [
-    { header: 'Medicine', accessor: 'name', cell: (row) => <span className="font-semibold text-[#162033] dark:text-white">{row.name}</span> },
+    { header: 'Medicine', accessor: 'name', cell: (row) => <span className="font-semibold text-[#1C2024] dark:text-white">{row.name}</span> },
     { header: 'Generic Name', accessor: 'genericName' },
     { header: 'Category', accessor: 'category' },
     { header: 'Batch', accessor: 'batchNumber' },
@@ -91,7 +91,7 @@ const MedicineList = () => {
         <div className="flex space-x-1">
           <button 
             title="View Medicine"
-            className="p-1.5 rounded text-amber-500 hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-900/20 transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#1E2226] text-amber-600 dark:text-amber-400 hover:bg-amber-50 hover:border-amber-300 dark:hover:bg-amber-950/30 dark:hover:border-amber-700/60 transition-colors cursor-pointer"
             onClick={() => navigate(`/medicines/${row.id}`)}
           >
             <Eye className="w-[18px] h-[18px]" />
@@ -99,7 +99,7 @@ const MedicineList = () => {
           <PermissionGuard permission="medicines.edit">
             <button 
               title="Edit Medicine"
-              className="p-1.5 rounded text-[#2482ED] hover:text-blue-700 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#1E2226] text-[#991B1B] dark:text-[#FCA5A5] hover:bg-[#FEF2F2] hover:border-[#991B1B] dark:hover:bg-[#991B1B]/20 dark:hover:border-[#F87171] transition-colors cursor-pointer"
               onClick={() => navigate(`/medicines/${row.id}/edit`)}
             >
               <Edit className="w-[18px] h-[18px]" />
@@ -108,7 +108,7 @@ const MedicineList = () => {
           <PermissionGuard permission="medicines.delete">
             <button 
               title="Delete Medicine"
-              className="p-1.5 rounded text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#1E2226] text-red-600 dark:text-red-400 hover:bg-red-50 hover:border-red-300 dark:hover:bg-red-950/30 dark:hover:border-red-700/60 transition-colors cursor-pointer"
               onClick={() => setDeleteDialog({ isOpen: true, id: row.id })}
             >
               <Trash2 className="w-[18px] h-[18px]" />
@@ -151,11 +151,11 @@ const MedicineList = () => {
       />
 
       {showFilters && (
-        <div className="bg-white dark:bg-[#102A43] p-4 rounded-xl border border-[#DDE6F0] dark:border-slate-700/50 shadow-sm flex flex-wrap gap-4 items-end">
+        <div className="bg-white dark:bg-[#1E2226] p-4 rounded-xl border border-[#E2E8F0] dark:border-slate-700/50 shadow-sm flex flex-wrap gap-4 items-end">
           <div>
-            <label className="block text-[13px] font-semibold text-[#162033] dark:text-[#EAF3FE] mb-1.5">Category</label>
+            <label className="block text-[13px] font-semibold text-[#1C2024] dark:text-[#FEF2F2] mb-1.5">Category</label>
             <select 
-              className="block w-48 pl-3 pr-8 py-2 text-[13px] border border-[#DDE6F0] dark:border-slate-600 bg-white dark:bg-slate-800 text-[#162033] dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2482ED] focus:border-transparent cursor-pointer"
+              className="block w-48 pl-3 pr-8 py-2 text-[13px] border border-[#E2E8F0] dark:border-slate-600 bg-white dark:bg-slate-800 text-[#1C2024] dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-[#991B1B] focus:border-transparent cursor-pointer"
               value={filters.category}
               onChange={(e) => setFilters({...filters, category: e.target.value})}
             >
@@ -164,9 +164,9 @@ const MedicineList = () => {
             </select>
           </div>
           <div>
-            <label className="block text-[13px] font-semibold text-[#162033] dark:text-[#EAF3FE] mb-1.5">Stock Status</label>
+            <label className="block text-[13px] font-semibold text-[#1C2024] dark:text-[#FEF2F2] mb-1.5">Stock Status</label>
             <select 
-              className="block w-48 pl-3 pr-8 py-2 text-[13px] border border-[#DDE6F0] dark:border-slate-600 bg-white dark:bg-slate-800 text-[#162033] dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2482ED] focus:border-transparent cursor-pointer"
+              className="block w-48 pl-3 pr-8 py-2 text-[13px] border border-[#E2E8F0] dark:border-slate-600 bg-white dark:bg-slate-800 text-[#1C2024] dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-[#991B1B] focus:border-transparent cursor-pointer"
               value={filters.status}
               onChange={(e) => setFilters({...filters, status: e.target.value})}
             >
@@ -175,9 +175,9 @@ const MedicineList = () => {
             </select>
           </div>
           <div>
-            <label className="block text-[13px] font-semibold text-[#162033] dark:text-[#EAF3FE] mb-1.5">Prescription</label>
+            <label className="block text-[13px] font-semibold text-[#1C2024] dark:text-[#FEF2F2] mb-1.5">Prescription</label>
             <select 
-              className="block w-48 pl-3 pr-8 py-2 text-[13px] border border-[#DDE6F0] dark:border-slate-600 bg-white dark:bg-slate-800 text-[#162033] dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2482ED] focus:border-transparent cursor-pointer"
+              className="block w-48 pl-3 pr-8 py-2 text-[13px] border border-[#E2E8F0] dark:border-slate-600 bg-white dark:bg-slate-800 text-[#1C2024] dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-[#991B1B] focus:border-transparent cursor-pointer"
               value={filters.prescription}
               onChange={(e) => setFilters({...filters, prescription: e.target.value})}
             >
@@ -188,7 +188,7 @@ const MedicineList = () => {
           </div>
           <button 
             onClick={clearFilters}
-            className="px-4 py-2 text-[13px] font-semibold text-[#64748B] hover:text-[#162033] dark:hover:text-white cursor-pointer flex items-center bg-transparent border border-transparent hover:bg-[#F5F8FC] dark:hover:bg-slate-700 rounded-lg transition-colors"
+            className="px-4 py-2 text-[13px] font-semibold text-[#64748B] hover:text-[#1C2024] dark:hover:text-white cursor-pointer flex items-center bg-transparent border border-transparent hover:bg-[#F5F7FA] dark:hover:bg-slate-700 rounded-lg transition-colors"
           >
             <X className="w-4 h-4 mr-1" /> Clear
           </button>

@@ -53,7 +53,7 @@ const Dashboard = () => {
   const [dynamicLowStock, setDynamicLowStock] = useState([]);
   const [paymentMixData, setPaymentMixData] = useState([]);
   const [salesTrend, setSalesTrend] = useState([]);
-  const PIE_COLORS = ['#2482ED', '#24C9A0', '#F59E0B', '#6366F1', '#EC4899'];
+  const PIE_COLORS = ['#991B1B', '#1C2024', '#10B981', '#D97706', '#64748B'];
 
   useEffect(() => {
     const fetchDashboardData = async () => {
@@ -197,18 +197,18 @@ const Dashboard = () => {
     <div className="space-y-5">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-[#162033] dark:text-white">
+          <h1 className="text-xl sm:text-2xl font-bold text-[#1C2024] dark:text-[#F5F5F5]">
             {greetingTime}, {currentUser?.name?.split(' ')[0] || 'User'} 👋
           </h1>
-          <p className="text-sm text-[#64748B] dark:text-slate-400 mt-1">
+          <p className="text-sm text-[#64748B] dark:text-[#A1AAB5] mt-1">
             {pharmacyName} · {new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
           </p>
         </div>
         <div className="mt-4 sm:mt-0 flex gap-3">
-          <Link to="/purchases/new" className="inline-flex items-center justify-center bg-white dark:bg-slate-800 border border-[#DDE6F0] dark:border-slate-600 text-[#162033] dark:text-slate-200 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#F5F8FC] dark:hover:bg-slate-700 shadow-sm transition-colors cursor-pointer">
+          <Link to="/purchases/new" className="inline-flex items-center justify-center bg-white dark:bg-[#1E2226] border border-[#E2E8F0] dark:border-[#343A40] text-[#1C2024] dark:text-[#F5F5F5] px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#F5F7FA] dark:hover:bg-[#252A30] shadow-xs transition-colors cursor-pointer">
             New Purchase
           </Link>
-          <Link to="/billing" className="inline-flex items-center justify-center bg-[#2482ED] text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#1A6BC7] shadow-sm transition-colors cursor-pointer">
+          <Link to="/billing" className="inline-flex items-center justify-center bg-[#991B1B] text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#7A1216] shadow-xs transition-colors cursor-pointer">
             New POS Bill
           </Link>
         </div>
@@ -245,28 +245,28 @@ const Dashboard = () => {
       {/* Secondary Indicators */}
       <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-3 sm:gap-4">
         {[
-          { label: 'Low Stock', value: dynamicKpis.lowStock, icon: Package, color: 'text-amber-600 dark:text-amber-400', bg: 'bg-amber-50 dark:bg-amber-900/30' },
-          { label: 'Out of Stock', value: dynamicKpis.outOfStock, icon: AlertCircle, color: 'text-red-600 dark:text-red-400', bg: 'bg-red-50 dark:bg-red-900/30' },
-          { label: 'Expired', value: dynamicKpis.expiredMedicines, icon: AlertCircle, color: 'text-red-700 dark:text-red-400', bg: 'bg-red-100 dark:bg-red-900/40' },
-          { label: 'Near Expiry', value: dynamicKpis.nearExpiryMedicines, icon: Clock, color: 'text-yellow-600 dark:text-yellow-400', bg: 'bg-yellow-50 dark:bg-yellow-900/30' },
-          { label: 'Pending Pay', value: `₹${(dynamicKpis.pendingPayments / 1000).toFixed(1)}k`, icon: CreditCard, color: 'text-[#2482ED] dark:text-[#38BDF8]', bg: 'bg-[#EAF3FE] dark:bg-blue-900/30' },
-          { label: 'Customers', value: dynamicKpis.customers, icon: Users, color: 'text-[#24C9A0] dark:text-[#24C9A0]', bg: 'bg-[#E6F9F5] dark:bg-emerald-900/30' },
-          { label: 'Suppliers', value: dynamicKpis.suppliers, icon: Building, color: 'text-indigo-600 dark:text-indigo-400', bg: 'bg-indigo-50 dark:bg-indigo-900/30' },
-          { label: 'Total Bills', value: dynamicKpis.totalBills, icon: Receipt, color: 'text-teal-600 dark:text-teal-400', bg: 'bg-teal-50 dark:bg-teal-900/30' },
+          { label: 'Low Stock', value: dynamicKpis.lowStock, icon: Package, color: 'text-amber-600 dark:text-amber-400', bg: 'bg-amber-50 dark:bg-amber-950/40' },
+          { label: 'Out of Stock', value: dynamicKpis.outOfStock, icon: AlertCircle, color: 'text-red-600 dark:text-red-400', bg: 'bg-red-50 dark:bg-red-950/40' },
+          { label: 'Expired', value: dynamicKpis.expiredMedicines, icon: AlertCircle, color: 'text-[#991B1B] dark:text-[#FCA5A5]', bg: 'bg-[#FEF2F2] dark:bg-[#991B1B]/25' },
+          { label: 'Near Expiry', value: dynamicKpis.nearExpiryMedicines, icon: Clock, color: 'text-amber-600 dark:text-amber-400', bg: 'bg-amber-50 dark:bg-amber-950/40' },
+          { label: 'Pending Pay', value: `₹${(dynamicKpis.pendingPayments / 1000).toFixed(1)}k`, icon: CreditCard, color: 'text-[#991B1B] dark:text-[#FCA5A5]', bg: 'bg-[#FEF2F2] dark:bg-[#991B1B]/25' },
+          { label: 'Customers', value: dynamicKpis.customers, icon: Users, color: 'text-emerald-700 dark:text-emerald-400', bg: 'bg-emerald-50 dark:bg-emerald-950/40' },
+          { label: 'Suppliers', value: dynamicKpis.suppliers, icon: Building, color: 'text-[#1C2024] dark:text-[#F5F5F5]', bg: 'bg-slate-100 dark:bg-[#252A30]' },
+          { label: 'Total Bills', value: dynamicKpis.totalBills, icon: Receipt, color: 'text-slate-700 dark:text-slate-300', bg: 'bg-slate-100 dark:bg-[#252A30]' },
         ].map((stat, idx) => (
-          <div key={idx} className={`p-3 rounded-xl border border-[#DDE6F0] dark:border-slate-700/50 bg-white dark:bg-[#102A43] flex flex-col items-center justify-center text-center shadow-sm hover:shadow-md transition-shadow`}>
+          <div key={idx} className="p-3 rounded-xl border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#1E2226] flex flex-col items-center justify-center text-center shadow-xs hover:shadow-sm transition-shadow">
             <div className={`w-8 h-8 rounded-full ${stat.bg} flex items-center justify-center mb-2`}>
               <stat.icon className={`w-4 h-4 ${stat.color}`} />
             </div>
-            <div className="text-lg font-bold text-[#162033] dark:text-white leading-tight">{stat.value}</div>
-            <div className="text-[11px] font-medium text-[#64748B] dark:text-slate-400 mt-0.5">{stat.label}</div>
+            <div className="text-lg font-bold text-[#1C2024] dark:text-[#F5F5F5] leading-tight">{stat.value}</div>
+            <div className="text-[11px] font-medium text-[#64748B] dark:text-[#A1AAB5] mt-0.5">{stat.label}</div>
           </div>
         ))}
       </div>
 
       {/* Charts Row */}
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-5">
-        <Card className="col-span-1 lg:col-span-2 shadow-sm border border-[#DDE6F0] dark:border-slate-700/50">
+        <Card className="col-span-1 lg:col-span-2 shadow-xs border border-[#E2E8F0] dark:border-[#343A40]">
           <CardHeader>
             <CardTitle>Sales & Profit Trend</CardTitle>
           </CardHeader>
@@ -282,8 +282,8 @@ const Dashboard = () => {
                       contentStyle={{ borderRadius: '8px', border: 'none', backgroundColor: theme === 'dark' ? '#1e293b' : '#ffffff', color: theme === 'dark' ? '#f8fafc' : '#0f172a', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)' }}
                       formatter={(value) => `₹${value}`}
                     />
-                    <Line type="monotone" dataKey="sales" stroke="#24C9A0" strokeWidth={3} dot={{ r: 3, strokeWidth: 2, fill: theme === 'dark' ? '#1e293b' : '#ffffff' }} activeDot={{ r: 5 }} />
-                    <Line type="monotone" dataKey="profit" stroke="#2482ED" strokeWidth={3} dot={{ r: 3, strokeWidth: 2 }} activeDot={{ r: 5 }} />
+                    <Line type="monotone" dataKey="sales" stroke="#991B1B" strokeWidth={3} dot={{ r: 3, strokeWidth: 2, fill: theme === 'dark' ? '#1E2226' : '#ffffff' }} activeDot={{ r: 5 }} />
+                    <Line type="monotone" dataKey="profit" stroke="#1C2024" strokeWidth={2.5} dot={{ r: 3, strokeWidth: 2 }} activeDot={{ r: 5 }} />
                   </LineChart>
                 </ResponsiveContainer>
               ) : (
@@ -293,7 +293,7 @@ const Dashboard = () => {
           </CardContent>
         </Card>
 
-        <Card className="col-span-1 shadow-sm border border-[#DDE6F0] dark:border-slate-700/50">
+        <Card className="col-span-1 shadow-xs border border-[#E2E8F0] dark:border-[#343A40]">
           <CardHeader>
             <CardTitle>Payment Mix</CardTitle>
           </CardHeader>
@@ -329,24 +329,24 @@ const Dashboard = () => {
           </CardContent>
         </Card>
 
-        <Card className="col-span-1 shadow-sm border border-[#DDE6F0] dark:border-slate-700/50">
+        <Card className="col-span-1 shadow-xs border border-[#E2E8F0] dark:border-[#343A40]">
           <CardHeader>
             <CardTitle>AI Stock Prediction</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="flex flex-col h-64">
               <div className="flex-1 flex flex-col items-center justify-center text-center p-2">
-                <div className="w-12 h-12 bg-[#EAF3FE] dark:bg-blue-900/30 text-[#2482ED] dark:text-[#38BDF8] rounded-full flex items-center justify-center mb-3">
+                <div className="w-12 h-12 bg-[#FEF2F2] dark:bg-[#991B1B]/25 text-[#991B1B] dark:text-[#FCA5A5] border border-[#FECACA]/70 dark:border-[#991B1B]/40 rounded-full flex items-center justify-center mb-3">
                   <TrendingUp className="w-6 h-6" />
                 </div>
-                <h3 className="font-bold text-[#162033] dark:text-white mb-1 text-sm">Smart Forecasts</h3>
-                <p className="text-[12px] text-[#64748B] dark:text-slate-400 mb-5 leading-snug">
+                <h3 className="font-bold text-[#1C2024] dark:text-[#F5F5F5] mb-1 text-sm">Smart Forecasts</h3>
+                <p className="text-[12px] text-[#64748B] dark:text-[#A1AAB5] mb-5 leading-snug">
                   Predict demand based on historical data to avoid stockouts.
                 </p>
-                <Link to="/analytics/predictions" className="w-full bg-[#EAF3FE] dark:bg-blue-900/20 text-[#2482ED] dark:text-[#38BDF8] font-semibold text-xs py-2 px-4 rounded-lg hover:bg-[#DDE6F0] dark:hover:bg-blue-900/40 transition-colors border border-[#DDE6F0] dark:border-blue-800">
+                <Link to="/analytics/predictions" className="w-full bg-[#991B1B] text-white font-semibold text-xs py-2 px-4 rounded-lg hover:bg-[#7A1216] transition-colors">
                   View Predictions
                 </Link>
-                <Link to="/analytics/bi" className="w-full mt-2 bg-white dark:bg-slate-800 text-[#64748B] dark:text-slate-300 font-semibold text-xs py-2 px-4 rounded-lg hover:bg-[#F5F8FC] dark:hover:bg-slate-750 transition-colors border border-[#DDE6F0] dark:border-slate-700">
+                <Link to="/analytics/bi" className="w-full mt-2 bg-white dark:bg-[#1E2226] text-[#1C2024] dark:text-[#F5F5F5] font-semibold text-xs py-2 px-4 rounded-lg hover:bg-[#F5F7FA] dark:hover:bg-[#252A30] transition-colors border border-[#E2E8F0] dark:border-[#343A40]">
                   Business Intelligence
                 </Link>
               </div>
@@ -357,39 +357,39 @@ const Dashboard = () => {
 
       {/* Tables Row */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <Card className="shadow-sm border border-[#DDE6F0] dark:border-slate-700/50">
+        <Card className="shadow-xs border border-[#E2E8F0] dark:border-[#343A40]">
           <CardHeader>
             <div className="flex items-center justify-between w-full">
               <CardTitle>Low Stock Alerts</CardTitle>
-              <Link to="/inventory" className="text-xs text-[#2482ED] hover:text-[#1A6BC7] font-semibold cursor-pointer">View Inventory</Link>
+              <Link to="/inventory" className="text-xs text-[#991B1B] hover:text-[#7A1216] dark:text-[#F87171] font-semibold cursor-pointer">View Inventory</Link>
             </div>
           </CardHeader>
           <CardContent className="p-0">
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-gray-200 dark:divide-slate-700">
-                <thead className="bg-[#F5F8FC] dark:bg-slate-900/50 border-b border-[#DDE6F0] dark:border-slate-700/50">
+              <table className="min-w-full divide-y divide-[#E2E8F0] dark:divide-[#343A40]">
+                <thead className="bg-[#1C2024] text-white border-b-2 border-[#991B1B]">
                   <tr>
-                    <th scope="col" className="px-6 py-3 text-left text-[11px] font-bold text-[#64748B] dark:text-slate-400 uppercase tracking-wider">Medicine</th>
-                    <th scope="col" className="px-6 py-3 text-left text-[11px] font-bold text-[#64748B] dark:text-slate-400 uppercase tracking-wider">Current Stock</th>
-                    <th scope="col" className="px-6 py-3 text-left text-[11px] font-bold text-[#64748B] dark:text-slate-400 uppercase tracking-wider">Minimum</th>
-                    <th scope="col" className="px-6 py-3 text-left text-[11px] font-bold text-[#64748B] dark:text-slate-400 uppercase tracking-wider">Status</th>
+                    <th scope="col" className="px-6 py-3 text-left text-[11px] font-bold text-white uppercase tracking-wider">Medicine</th>
+                    <th scope="col" className="px-6 py-3 text-left text-[11px] font-bold text-white uppercase tracking-wider">Current Stock</th>
+                    <th scope="col" className="px-6 py-3 text-left text-[11px] font-bold text-white uppercase tracking-wider">Minimum</th>
+                    <th scope="col" className="px-6 py-3 text-left text-[11px] font-bold text-white uppercase tracking-wider">Status</th>
                   </tr>
                 </thead>
-                <tbody className="bg-white dark:bg-[#102A43] divide-y divide-[#DDE6F0] dark:divide-slate-700/50">
+                <tbody className="bg-white dark:bg-[#1E2226] divide-y divide-[#E2E8F0] dark:divide-[#343A40]">
                   {dynamicLowStock.length === 0 ? (
                     <tr>
-                      <td colSpan="4" className="px-6 py-4 text-center text-sm text-gray-500 dark:text-slate-400">
+                      <td colSpan="4" className="px-6 py-4 text-center text-sm text-[#64748B] dark:text-[#A1AAB5]">
                         No low stock items.
                       </td>
                     </tr>
                   ) : dynamicLowStock.map((item) => (
-                    <tr key={item.id} className="hover:bg-[#F5F8FC] dark:hover:bg-slate-750/50 transition-colors">
-                      <td className="px-6 py-3 whitespace-nowrap text-sm font-medium text-[#162033] dark:text-slate-100 flex items-center">
-                        <Pill className="w-4 h-4 text-[#94A3B8] dark:text-slate-500 mr-2" />
+                    <tr key={item.id} className="hover:bg-[#F8FAFC] dark:hover:bg-[#252A30] transition-colors">
+                      <td className="px-6 py-3 whitespace-nowrap text-sm font-medium text-[#1C2024] dark:text-[#F5F5F5] flex items-center">
+                        <Pill className="w-4 h-4 text-[#94A3B8] dark:text-[#7C8591] mr-2" />
                         {item.name}
                       </td>
                       <td className="px-6 py-3 whitespace-nowrap text-sm font-bold text-red-600 dark:text-red-400">{item.current}</td>
-                      <td className="px-6 py-3 whitespace-nowrap text-sm text-[#64748B] dark:text-slate-400">{item.minimum}</td>
+                      <td className="px-6 py-3 whitespace-nowrap text-sm text-[#64748B] dark:text-[#A1AAB5]">{item.minimum}</td>
                       <td className="px-6 py-3 whitespace-nowrap">
                         <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-400">
                           Critical
@@ -403,36 +403,36 @@ const Dashboard = () => {
           </CardContent>
         </Card>
 
-        <Card className="shadow-sm border border-[#DDE6F0] dark:border-slate-700/50">
+        <Card className="shadow-xs border border-[#E2E8F0] dark:border-[#343A40]">
           <CardHeader>
             <div className="flex items-center justify-between w-full">
               <CardTitle>Recent Invoices</CardTitle>
-              <Link to="/billing/history" className="text-xs text-[#2482ED] hover:text-[#1A6BC7] font-semibold cursor-pointer">View All</Link>
+              <Link to="/billing/history" className="text-xs text-[#991B1B] hover:text-[#7A1216] dark:text-[#F87171] font-semibold cursor-pointer">View All</Link>
             </div>
           </CardHeader>
           <CardContent className="p-0">
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-gray-200 dark:divide-slate-700">
-                <thead className="bg-[#F5F8FC] dark:bg-slate-900/50 border-b border-[#DDE6F0] dark:border-slate-700/50">
+              <table className="min-w-full divide-y divide-[#E2E8F0] dark:divide-[#343A40]">
+                <thead className="bg-[#1C2024] text-white border-b-2 border-[#991B1B]">
                   <tr>
-                    <th scope="col" className="px-6 py-3 text-left text-[11px] font-bold text-[#64748B] dark:text-slate-400 uppercase tracking-wider">Invoice #</th>
-                    <th scope="col" className="px-6 py-3 text-left text-[11px] font-bold text-[#64748B] dark:text-slate-400 uppercase tracking-wider">Customer</th>
-                    <th scope="col" className="px-6 py-3 text-left text-[11px] font-bold text-[#64748B] dark:text-slate-400 uppercase tracking-wider">Amount</th>
-                    <th scope="col" className="px-6 py-3 text-left text-[11px] font-bold text-[#64748B] dark:text-slate-400 uppercase tracking-wider">Status</th>
+                    <th scope="col" className="px-6 py-3 text-left text-[11px] font-bold text-white uppercase tracking-wider">Invoice #</th>
+                    <th scope="col" className="px-6 py-3 text-left text-[11px] font-bold text-white uppercase tracking-wider">Customer</th>
+                    <th scope="col" className="px-6 py-3 text-left text-[11px] font-bold text-white uppercase tracking-wider">Amount</th>
+                    <th scope="col" className="px-6 py-3 text-left text-[11px] font-bold text-white uppercase tracking-wider">Status</th>
                   </tr>
                 </thead>
-                <tbody className="bg-white dark:bg-[#102A43] divide-y divide-[#DDE6F0] dark:divide-slate-700/50">
+                <tbody className="bg-white dark:bg-[#1E2226] divide-y divide-[#E2E8F0] dark:divide-[#343A40]">
                   {sales.length === 0 ? (
                     <tr>
-                      <td colSpan="4" className="px-6 py-4 text-center text-sm text-gray-500 dark:text-slate-400">
+                      <td colSpan="4" className="px-6 py-4 text-center text-sm text-[#64748B] dark:text-[#A1AAB5]">
                         No recent invoices found.
                       </td>
                     </tr>
                   ) : sales.slice(-5).reverse().map((inv) => (
-                    <tr key={inv.id} className="hover:bg-[#F5F8FC] dark:hover:bg-slate-750/50 transition-colors">
-                      <td className="px-6 py-3 whitespace-nowrap text-sm font-medium text-[#2482ED] dark:text-primary-400">{inv.invoiceNumber || `INV-${inv.id}`}</td>
-                      <td className="px-6 py-3 whitespace-nowrap text-sm text-[#162033] dark:text-slate-100">{inv.customerName || 'Walk-in'}</td>
-                      <td className="px-6 py-3 whitespace-nowrap text-sm font-medium text-[#162033] dark:text-slate-100">₹{(inv.grandTotal || 0).toFixed(2)}</td>
+                    <tr key={inv.id} className="hover:bg-[#F8FAFC] dark:hover:bg-[#252A30] transition-colors">
+                      <td className="px-6 py-3 whitespace-nowrap text-sm font-semibold text-[#991B1B] dark:text-[#F87171]">{inv.invoiceNumber || `INV-${inv.id}`}</td>
+                      <td className="px-6 py-3 whitespace-nowrap text-sm text-[#1C2024] dark:text-[#F5F5F5]">{inv.customerName || 'Walk-in'}</td>
+                      <td className="px-6 py-3 whitespace-nowrap text-sm font-medium text-[#1C2024] dark:text-[#F5F5F5]">₹{(inv.grandTotal || 0).toFixed(2)}</td>
                       <td className="px-6 py-3 whitespace-nowrap">
                         <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${
                           inv.paymentStatus === 'Paid' ? 'bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-400' : 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-800 dark:text-yellow-400'

@@ -35,11 +35,11 @@ const StaffDetails = () => {
     <div className="space-y-6 w-full pb-12">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-5">
         <div className="flex items-center gap-3">
-          <Button variant="ghost" onClick={() => navigate('/staff')} className="p-1.5 h-auto text-[#64748B] hover:text-[#162033] dark:hover:text-white">
+          <Button variant="ghost" onClick={() => navigate('/staff')} className="p-1.5 h-auto text-[#64748B] hover:text-[#1C2024] dark:hover:text-white">
             <ArrowLeft className="w-4 h-4 mr-1" />
             <span className="text-xs font-semibold">Back to Staff List</span>
           </Button>
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#2482ED]/10 text-[#2482ED] dark:bg-[#2482ED]/20 dark:text-blue-400 border border-[#2482ED]/20">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#991B1B]/10 text-[#991B1B] dark:bg-[#991B1B]/20 dark:text-[#FCA5A5] border border-[#991B1B]/20">
             {staff.name}
           </span>
           <StatusBadge status={staff.status} />
@@ -55,7 +55,7 @@ const StaffDetails = () => {
         
         {/* Left Column: Personal Info & Employment */}
         <div className="lg:col-span-2 space-y-6">
-          <div className="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-gray-200 dark:border-slate-700 p-6">
+          <div className="bg-white dark:bg-[#1E2226] rounded-lg shadow-xs border border-[#E2E8F0] dark:border-[#343A40] p-6">
             <h3 className="text-lg font-medium text-gray-900 dark:text-white border-b border-gray-200 dark:border-slate-700 pb-2 mb-4 flex items-center">
               <User className="w-5 h-5 mr-2 text-primary-500" /> Personal Information
             </h3>
@@ -87,7 +87,7 @@ const StaffDetails = () => {
             </div>
           </div>
 
-          <div className="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-gray-200 dark:border-slate-700 p-6">
+          <div className="bg-white dark:bg-[#1E2226] rounded-lg shadow-xs border border-[#E2E8F0] dark:border-[#343A40] p-6">
             <h3 className="text-lg font-medium text-gray-900 dark:text-white border-b border-gray-200 dark:border-slate-700 pb-2 mb-4 flex items-center">
               <Briefcase className="w-5 h-5 mr-2 text-primary-500" /> Employment Details
             </h3>
@@ -114,7 +114,7 @@ const StaffDetails = () => {
 
         {/* Right Column: Account, Metrics */}
         <div className="space-y-6">
-          <div className="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-gray-200 dark:border-slate-700 p-6">
+          <div className="bg-white dark:bg-[#1E2226] rounded-lg shadow-xs border border-[#E2E8F0] dark:border-[#343A40] p-6">
             <h3 className="text-lg font-medium text-gray-900 dark:text-white border-b border-gray-200 dark:border-slate-700 pb-2 mb-4 flex items-center">
               <Shield className="w-5 h-5 mr-2 text-primary-500" /> Account & Security
             </h3>
@@ -139,8 +139,8 @@ const StaffDetails = () => {
             </div>
           </div>
 
-          <div className="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-slate-800 dark:to-indigo-900/20 rounded-lg shadow-sm border border-blue-100 dark:border-indigo-800/30 p-6">
-            <h3 className="text-lg font-medium text-gray-900 dark:text-white border-b border-blue-200 dark:border-indigo-800/30 pb-2 mb-4">Activity Summary</h3>
+          <div className="bg-gradient-to-br from-[#FEF2F2] to-white dark:from-[#1E2226] dark:to-[#141619] rounded-xl shadow-xs border border-[#FECACA]/70 dark:border-[#343A40] p-6">
+            <h3 className="text-lg font-medium text-gray-900 dark:text-white border-b border-[#E2E8F0] dark:border-[#343A40] pb-2 mb-4">Activity Summary</h3>
             <div className="space-y-3">
               <div className="flex justify-between items-center">
                 <span className="text-sm text-gray-600 dark:text-slate-400">Total Sales</span>

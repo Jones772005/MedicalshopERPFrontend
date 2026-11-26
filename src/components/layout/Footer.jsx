@@ -7,7 +7,7 @@ const Footer = () => {
 
   return (
     <footer
-      className="w-full border-t border-[#DDE6F0] dark:border-[#263B50] py-3.5 sm:py-4 px-4 sm:px-6 transition-colors duration-200 mt-auto print:hidden"
+      className="w-full border-t border-[#E2E8F0] dark:border-[#343A40] py-3 sm:py-3.5 px-4 sm:px-6 transition-colors duration-200 mt-auto print:hidden"
       style={{ backgroundColor: 'var(--page-bg)' }}
     >
       <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">

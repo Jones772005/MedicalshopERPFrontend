@@ -45,13 +45,13 @@ const InventoryReport = () => {
   };
 
   const columns = [
-    { header: 'Medicine', accessor: 'medicineName', cell: (row) => <span className="font-bold text-[#162033] dark:text-white">{row.medicineName || '-'}</span> },
+    { header: 'Medicine', accessor: 'medicineName', cell: (row) => <span className="font-bold text-[#1C2024] dark:text-white">{row.medicineName || '-'}</span> },
     { header: 'Batch', accessor: 'batch' },
-    { header: 'Quantity', accessor: 'quantity', cell: (row) => <span className="font-bold text-[#162033] dark:text-white">{Number(row.quantity) || 0}</span> },
+    { header: 'Quantity', accessor: 'quantity', cell: (row) => <span className="font-bold text-[#1C2024] dark:text-white">{Number(row.quantity) || 0}</span> },
     { header: 'Buy Price', accessor: 'purchasePrice', cell: (row) => `₹${(Number(row.purchasePrice) || 0).toFixed(2)}` },
     { header: 'Sell Price', accessor: 'sellingPrice', cell: (row) => `₹${(Number(row.sellingPrice) || 0).toFixed(2)}` },
     { header: 'MRP', accessor: 'mrp', cell: (row) => `₹${(Number(row.mrp) || 0).toFixed(2)}` },
-    { header: 'Stock Value (Sell)', accessor: 'value', cell: (row) => <span className="font-bold text-[#162033] dark:text-white">₹{((Number(row.sellingPrice) || Number(row.mrp) || 0) * (Number(row.quantity) || 0)).toFixed(2)}</span> },
+    { header: 'Stock Value (Sell)', accessor: 'value', cell: (row) => <span className="font-bold text-[#1C2024] dark:text-white">₹{((Number(row.sellingPrice) || Number(row.mrp) || 0) * (Number(row.quantity) || 0)).toFixed(2)}</span> },
     { header: 'Expiry', accessor: 'expiryDate', cell: (row) => row.expiryDate ? new Date(row.expiryDate).toLocaleDateString() : '-' },
     { header: 'Status', accessor: 'status', cell: (row) => <StatusBadge status={getEffectiveStatus(row)} /> }
   ];
@@ -91,7 +91,7 @@ const InventoryReport = () => {
         />
       </div>
 
-      <div className="bg-white dark:bg-[#132B42] rounded-xl shadow-sm border border-[#DDE6F0] dark:border-[#263B50] overflow-hidden">
+      <div className="bg-white dark:bg-[#141619] rounded-xl shadow-sm border border-[#E2E8F0] dark:border-[#343A40] overflow-hidden">
         {loading ? <LoadingSpinner /> : (
           <DataTable columns={columns} data={inventory} searchPlaceholder="Search inventory..." />
         )}

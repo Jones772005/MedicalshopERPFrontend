@@ -83,7 +83,7 @@ const PrinterSettings = () => {
           <SettingsSection title="Hardware Configuration">
             <div className="space-y-4">
               <div>
-                <label htmlFor="printerName" className="block text-sm font-medium text-[#162033] dark:text-[#D9E6F2] mb-1">
+                <label htmlFor="printerName" className="block text-sm font-medium text-[#1C2024] dark:text-[#E2E8F0] mb-1">
                   Active Thermal / Document Printer
                 </label>
                 <select 
@@ -91,7 +91,7 @@ const PrinterSettings = () => {
                   name="name" 
                   value={formData.name || 'EPSON TM-T82 Thermal Printer'} 
                   onChange={handleChange} 
-                  className="block w-full rounded-lg border border-[#DDE6F0] dark:border-[#263B50] bg-white dark:bg-[#132B42] px-3 py-2 text-sm focus:border-[#2482ED] focus:outline-none focus:ring-2 focus:ring-[#2482ED] text-[#162033] dark:text-slate-100 transition-colors"
+                  className="block w-full rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2 text-sm focus:border-[#991B1B] focus:outline-none focus:ring-2 focus:ring-[#991B1B] text-[#1C2024] dark:text-slate-100 transition-colors"
                 >
                   <option value="EPSON TM-T82 Thermal Printer">EPSON TM-T82 Thermal Printer (USB)</option>
                   <option value="TVS RP3160 Thermal Printer">TVS RP3160 Thermal Printer (LAN / Network)</option>
@@ -102,7 +102,7 @@ const PrinterSettings = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="printerType" className="block text-sm font-medium text-[#162033] dark:text-[#D9E6F2] mb-1">
+                  <label htmlFor="printerType" className="block text-sm font-medium text-[#1C2024] dark:text-[#E2E8F0] mb-1">
                     Printer Type
                   </label>
                   <select 
@@ -110,7 +110,7 @@ const PrinterSettings = () => {
                     name="type" 
                     value={formData.type || 'Thermal'} 
                     onChange={handleChange} 
-                    className="block w-full rounded-lg border border-[#DDE6F0] dark:border-[#263B50] bg-white dark:bg-[#132B42] px-3 py-2 text-sm focus:border-[#2482ED] focus:outline-none focus:ring-2 focus:ring-[#2482ED] text-[#162033] dark:text-slate-100 transition-colors"
+                    className="block w-full rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2 text-sm focus:border-[#991B1B] focus:outline-none focus:ring-2 focus:ring-[#991B1B] text-[#1C2024] dark:text-slate-100 transition-colors"
                   >
                     <option value="Thermal">Thermal POS</option>
                     <option value="Laser">Laser / Inkjet</option>
@@ -118,7 +118,7 @@ const PrinterSettings = () => {
                 </div>
 
                 <div>
-                  <label htmlFor="paperSize" className="block text-sm font-medium text-[#162033] dark:text-[#D9E6F2] mb-1">
+                  <label htmlFor="paperSize" className="block text-sm font-medium text-[#1C2024] dark:text-[#E2E8F0] mb-1">
                     Paper Size
                   </label>
                   <select 
@@ -126,7 +126,7 @@ const PrinterSettings = () => {
                     name="paperSize" 
                     value={formData.paperSize || '80mm'} 
                     onChange={handleChange} 
-                    className="block w-full rounded-lg border border-[#DDE6F0] dark:border-[#263B50] bg-white dark:bg-[#132B42] px-3 py-2 text-sm focus:border-[#2482ED] focus:outline-none focus:ring-2 focus:ring-[#2482ED] text-[#162033] dark:text-slate-100 transition-colors"
+                    className="block w-full rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2 text-sm focus:border-[#991B1B] focus:outline-none focus:ring-2 focus:ring-[#991B1B] text-[#1C2024] dark:text-slate-100 transition-colors"
                   >
                     <option value="80mm">80mm (3.14 inch - Standard)</option>
                     <option value="58mm">58mm (2.28 inch - Compact)</option>
@@ -156,10 +156,10 @@ const PrinterSettings = () => {
         {/* Right Column: Automation Rules & Test Print */}
         <div className="space-y-6">
           <SettingsSection title="Printing Automation Rules">
-            <div className="space-y-2.5 bg-[#F8FAFC] dark:bg-slate-800/40 p-4 rounded-xl border border-[#DDE6F0] dark:border-slate-700/60">
+            <div className="space-y-2.5 bg-[#F8FAFC] dark:bg-slate-800/40 p-4 rounded-xl border border-[#E2E8F0] dark:border-slate-700/60">
               <label className="flex items-center justify-between p-2 rounded-lg hover:bg-white dark:hover:bg-slate-800 transition-colors cursor-pointer">
                 <div>
-                  <span className="text-xs sm:text-sm font-medium text-[#162033] dark:text-slate-200 block">
+                  <span className="text-xs sm:text-sm font-medium text-[#1C2024] dark:text-slate-200 block">
                     Auto-print invoice on checkout
                   </span>
                   <span className="text-[11px] text-[#64748B] dark:text-slate-400">
@@ -171,13 +171,13 @@ const PrinterSettings = () => {
                   name="autoPrintInvoice" 
                   checked={formData.autoPrintInvoice || false} 
                   onChange={handleChange} 
-                  className="h-4 w-4 rounded text-[#2482ED] border-[#DDE6F0] dark:border-slate-600 focus:ring-[#2482ED] cursor-pointer" 
+                  className="h-4 w-4 rounded text-[#991B1B] border-[#E2E8F0] dark:border-slate-600 focus:ring-[#991B1B] cursor-pointer" 
                 />
               </label>
 
               <label className="flex items-center justify-between p-2 rounded-lg hover:bg-white dark:hover:bg-slate-800 transition-colors cursor-pointer">
                 <div>
-                  <span className="text-xs sm:text-sm font-medium text-[#162033] dark:text-slate-200 block">
+                  <span className="text-xs sm:text-sm font-medium text-[#1C2024] dark:text-slate-200 block">
                     Auto-print receipt for partial payments
                   </span>
                   <span className="text-[11px] text-[#64748B] dark:text-slate-400">
@@ -189,13 +189,13 @@ const PrinterSettings = () => {
                   name="autoPrintReceipt" 
                   checked={formData.autoPrintReceipt || false} 
                   onChange={handleChange} 
-                  className="h-4 w-4 rounded text-[#2482ED] border-[#DDE6F0] dark:border-slate-600 focus:ring-[#2482ED] cursor-pointer" 
+                  className="h-4 w-4 rounded text-[#991B1B] border-[#E2E8F0] dark:border-slate-600 focus:ring-[#991B1B] cursor-pointer" 
                 />
               </label>
 
               <label className="flex items-center justify-between p-2 rounded-lg hover:bg-white dark:hover:bg-slate-800 transition-colors cursor-pointer">
                 <div>
-                  <span className="text-xs sm:text-sm font-medium text-[#162033] dark:text-slate-200 block">
+                  <span className="text-xs sm:text-sm font-medium text-[#1C2024] dark:text-slate-200 block">
                     Show browser print preview dialog
                   </span>
                   <span className="text-[11px] text-[#64748B] dark:text-slate-400">
@@ -207,14 +207,14 @@ const PrinterSettings = () => {
                   name="printPreview" 
                   checked={formData.printPreview || false} 
                   onChange={handleChange} 
-                  className="h-4 w-4 rounded text-[#2482ED] border-[#DDE6F0] dark:border-slate-600 focus:ring-[#2482ED] cursor-pointer" 
+                  className="h-4 w-4 rounded text-[#991B1B] border-[#E2E8F0] dark:border-slate-600 focus:ring-[#991B1B] cursor-pointer" 
                 />
               </label>
             </div>
           </SettingsSection>
 
           <SettingsSection title="Hardware Diagnostics">
-            <div className="bg-[#F8FAFC] dark:bg-slate-800/40 p-4 rounded-xl border border-[#DDE6F0] dark:border-slate-700/60">
+            <div className="bg-[#F8FAFC] dark:bg-slate-800/40 p-4 rounded-xl border border-[#E2E8F0] dark:border-slate-700/60">
               <p className="text-xs text-[#64748B] dark:text-slate-400 mb-3">
                 Send a sample test print job with current alignment, character set, and paper cut command to verify connectivity.
               </p>

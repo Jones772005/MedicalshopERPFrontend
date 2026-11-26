@@ -73,7 +73,7 @@ const PurchasesReport = () => {
         />
       </div>
 
-      <div className="bg-white dark:bg-[#132B42] rounded-xl shadow-sm border border-[#DDE6F0] dark:border-[#263B50] overflow-hidden">
+      <div className="bg-white dark:bg-[#141619] rounded-xl shadow-sm border border-[#E2E8F0] dark:border-[#343A40] overflow-hidden">
         {loading ? <LoadingSpinner /> : (
           <DataTable columns={columns} data={purchases} searchPlaceholder="Search purchases..." />
         )}

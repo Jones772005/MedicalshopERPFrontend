@@ -124,18 +124,18 @@ const PurchaseDetails = () => {
 
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-5 print:hidden">
         <div className="flex items-center gap-3">
-          <Button variant="ghost" onClick={() => navigate('/purchases')} className="p-1.5 h-auto text-[#64748B] hover:text-[#162033] dark:hover:text-white">
+          <Button variant="ghost" onClick={() => navigate('/purchases')} className="p-1.5 h-auto text-[#64748B] hover:text-[#1C2024] dark:hover:text-white">
             <ArrowLeft className="w-4 h-4 mr-1" />
             <span className="text-xs font-semibold">Back to Purchases</span>
           </Button>
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#2482ED]/10 text-[#2482ED] dark:bg-[#2482ED]/20 dark:text-blue-400 border border-[#2482ED]/20">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#991B1B]/10 text-[#991B1B] dark:bg-[#991B1B]/20 dark:text-[#FCA5A5] border border-[#991B1B]/20">
             {purchase.purchaseOrderNumber || purchase.id}
           </span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 self-end sm:self-auto">
           {(purchase.status === 'Ordered' || purchase.status === 'Partially Received') && (
-            <Button size="sm" onClick={() => navigate(`/purchases/${id}/receive`)} className="bg-blue-600 hover:bg-blue-700 text-white">
+            <Button size="sm" onClick={() => navigate(`/purchases/${id}/receive`)} className="bg-[#991B1B] hover:bg-[#7A1216] text-white">
               <Truck className="w-3.5 h-3.5 mr-1.5" /> Receive Goods
             </Button>
           )}
@@ -151,16 +151,16 @@ const PurchaseDetails = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="bg-white dark:bg-[#102A43] p-6 rounded-xl border border-[#DDE6F0] dark:border-slate-700/50 shadow-sm">
-          <h2 className="text-[15px] font-bold text-[#162033] dark:text-white mb-4">Order Details</h2>
+        <div className="bg-white dark:bg-[#1E2226] p-6 rounded-xl border border-[#E2E8F0] dark:border-slate-700/50 shadow-sm">
+          <h2 className="text-[15px] font-bold text-[#1C2024] dark:text-white mb-4">Order Details</h2>
           <div className="space-y-3 text-[13px]">
             <div className="flex justify-between">
               <span className="text-[#64748B] dark:text-slate-400">Order Date:</span>
-              <span className="font-semibold text-[#162033] dark:text-white">{new Date(purchase.orderDate).toLocaleDateString()}</span>
+              <span className="font-semibold text-[#1C2024] dark:text-white">{new Date(purchase.orderDate).toLocaleDateString()}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-[#64748B] dark:text-slate-400">Expected Delivery:</span>
-              <span className="font-semibold text-[#162033] dark:text-white">{new Date(purchase.expectedDeliveryDate).toLocaleDateString()}</span>
+              <span className="font-semibold text-[#1C2024] dark:text-white">{new Date(purchase.expectedDeliveryDate).toLocaleDateString()}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-[#64748B] dark:text-slate-400">Status:</span>
@@ -173,25 +173,25 @@ const PurchaseDetails = () => {
           </div>
         </div>
 
-        <div className="bg-white dark:bg-[#102A43] p-6 rounded-xl border border-[#DDE6F0] dark:border-slate-700/50 shadow-sm">
-          <h2 className="text-[15px] font-bold text-[#162033] dark:text-white mb-4">Supplier Information</h2>
+        <div className="bg-white dark:bg-[#1E2226] p-6 rounded-xl border border-[#E2E8F0] dark:border-slate-700/50 shadow-sm">
+          <h2 className="text-[15px] font-bold text-[#1C2024] dark:text-white mb-4">Supplier Information</h2>
           {supplier ? (
             <div className="space-y-3 text-[13px]">
               <div className="flex justify-between">
                 <span className="text-[#64748B] dark:text-slate-400">Name:</span>
-                <span className="font-semibold text-[#162033] dark:text-white">{supplier.supplierName}</span>
+                <span className="font-semibold text-[#1C2024] dark:text-white">{supplier.supplierName}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-[#64748B] dark:text-slate-400">Contact:</span>
-                <span className="font-semibold text-[#162033] dark:text-white">{supplier.contactPerson} ({supplier.phoneNumber})</span>
+                <span className="font-semibold text-[#1C2024] dark:text-white">{supplier.contactPerson} ({supplier.phoneNumber})</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-[#64748B] dark:text-slate-400">Email:</span>
-                <span className="font-semibold text-[#162033] dark:text-white">{supplier.email}</span>
+                <span className="font-semibold text-[#1C2024] dark:text-white">{supplier.email}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-[#64748B] dark:text-slate-400">GST:</span>
-                <span className="font-semibold text-[#162033] dark:text-white">{supplier.gstNumber}</span>
+                <span className="font-semibold text-[#1C2024] dark:text-white">{supplier.gstNumber}</span>
               </div>
             </div>
           ) : (
@@ -200,13 +200,13 @@ const PurchaseDetails = () => {
         </div>
       </div>
 
-      <div className="bg-white dark:bg-[#102A43] rounded-xl border border-[#DDE6F0] dark:border-slate-700/50 shadow-sm overflow-hidden">
-        <div className="px-6 py-4 border-b border-[#DDE6F0] dark:border-slate-700/50 bg-[#F5F8FC] dark:bg-slate-800/50">
-          <h2 className="text-[15px] font-bold text-[#162033] dark:text-white">Medicine Items</h2>
+      <div className="bg-white dark:bg-[#1E2226] rounded-xl border border-[#E2E8F0] dark:border-slate-700/50 shadow-sm overflow-hidden">
+        <div className="px-6 py-4 border-b border-[#E2E8F0] dark:border-slate-700/50 bg-[#F5F7FA] dark:bg-slate-800/50">
+          <h2 className="text-[15px] font-bold text-[#1C2024] dark:text-white">Medicine Items</h2>
         </div>
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-[#DDE6F0] dark:divide-slate-700/50">
-            <thead className="bg-[#24C9A0] text-white">
+          <table className="min-w-full divide-y divide-[#E2E8F0] dark:divide-slate-700/50">
+            <thead className="bg-[#1C2024] text-white border-b-2 border-[#991B1B]">
               <tr>
                 <th scope="col" className="px-6 py-3 text-left text-[11px] font-bold uppercase tracking-wider">Medicine</th>
                 <th scope="col" className="px-6 py-3 text-right text-[11px] font-bold uppercase tracking-wider">Qty</th>
@@ -217,16 +217,16 @@ const PurchaseDetails = () => {
                 <th scope="col" className="px-6 py-3 text-right text-[11px] font-bold uppercase tracking-wider">Total (₹)</th>
               </tr>
             </thead>
-            <tbody className="bg-white dark:bg-[#102A43] divide-y divide-[#DDE6F0] dark:divide-slate-700/50">
+            <tbody className="bg-white dark:bg-[#1E2226] divide-y divide-[#E2E8F0] dark:divide-slate-700/50">
               {purchase.items.map((item, idx) => (
-                <tr key={idx} className="hover:bg-[#F5F8FC] dark:hover:bg-slate-800/50">
-                  <td className="px-6 py-4 whitespace-nowrap text-[13px] font-semibold text-[#162033] dark:text-white">{getMedicineName(item.medicineId)}</td>
+                <tr key={idx} className="hover:bg-[#F5F7FA] dark:hover:bg-slate-800/50">
+                  <td className="px-6 py-4 whitespace-nowrap text-[13px] font-semibold text-[#1C2024] dark:text-white">{getMedicineName(item.medicineId)}</td>
                   <td className="px-6 py-4 whitespace-nowrap text-[13px] text-[#64748B] dark:text-slate-300 text-right">{item.quantity}</td>
                   <td className="px-6 py-4 whitespace-nowrap text-[13px] text-[#64748B] dark:text-slate-300 text-right">{item.purchasePrice.toFixed(2)}</td>
                   <td className="px-6 py-4 whitespace-nowrap text-[13px] text-[#64748B] dark:text-slate-300 text-right">{item.mrp.toFixed(2)}</td>
                   <td className="px-6 py-4 whitespace-nowrap text-[13px] text-[#64748B] dark:text-slate-300 text-right">{item.discount}</td>
                   <td className="px-6 py-4 whitespace-nowrap text-[13px] text-[#64748B] dark:text-slate-300 text-right">{item.gst}</td>
-                  <td className="px-6 py-4 whitespace-nowrap text-[13px] font-bold text-[#162033] dark:text-white text-right">{item.total.toFixed(2)}</td>
+                  <td className="px-6 py-4 whitespace-nowrap text-[13px] font-bold text-[#1C2024] dark:text-white text-right">{item.total.toFixed(2)}</td>
                 </tr>
               ))}
             </tbody>

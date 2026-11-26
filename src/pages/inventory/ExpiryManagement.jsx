@@ -137,31 +137,31 @@ const ExpiryManagement = () => {
   return (
     <div className="space-y-6">
       <PageHeader 
-        count={batches.length}
+        count={filteredData.length}
         countLabel="batches tracked"
       />
 
       {/* Summary Cards */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-        <div className="bg-white dark:bg-[#102A43] p-4 rounded-xl shadow-sm border border-[#DDE6F0] dark:border-slate-700/50 flex flex-col justify-center">
+        <div className="bg-white dark:bg-[#1E2226] p-4 rounded-xl shadow-sm border border-[#E2E8F0] dark:border-slate-700/50 flex flex-col justify-center">
           <div className="text-[13px] font-semibold text-red-600 dark:text-red-400 flex items-center mb-1.5"><ShieldAlert className="w-4 h-4 mr-1.5" /> Expired</div>
-          <div className="text-2xl font-bold text-[#162033] dark:text-white">{counts['Expired']}</div>
+          <div className="text-2xl font-bold text-[#1C2024] dark:text-white">{counts['Expired']}</div>
         </div>
-        <div className="bg-white dark:bg-[#102A43] p-4 rounded-xl shadow-sm border border-[#DDE6F0] dark:border-slate-700/50 flex flex-col justify-center">
+        <div className="bg-white dark:bg-[#1E2226] p-4 rounded-xl shadow-sm border border-[#E2E8F0] dark:border-slate-700/50 flex flex-col justify-center">
           <div className="text-[13px] font-semibold text-orange-600 dark:text-orange-400 flex items-center mb-1.5"><AlertTriangle className="w-4 h-4 mr-1.5" /> &lt; 7 Days</div>
-          <div className="text-2xl font-bold text-[#162033] dark:text-white">{counts['Within 7 Days']}</div>
+          <div className="text-2xl font-bold text-[#1C2024] dark:text-white">{counts['Within 7 Days']}</div>
         </div>
-        <div className="bg-white dark:bg-[#102A43] p-4 rounded-xl shadow-sm border border-[#DDE6F0] dark:border-slate-700/50 flex flex-col justify-center">
+        <div className="bg-white dark:bg-[#1E2226] p-4 rounded-xl shadow-sm border border-[#E2E8F0] dark:border-slate-700/50 flex flex-col justify-center">
           <div className="text-[13px] font-semibold text-amber-600 dark:text-amber-400 flex items-center mb-1.5"><AlertTriangle className="w-4 h-4 mr-1.5" /> &lt; 30 Days</div>
-          <div className="text-2xl font-bold text-[#162033] dark:text-white">{counts['Within 30 Days']}</div>
+          <div className="text-2xl font-bold text-[#1C2024] dark:text-white">{counts['Within 30 Days']}</div>
         </div>
-        <div className="bg-white dark:bg-[#102A43] p-4 rounded-xl shadow-sm border border-[#DDE6F0] dark:border-slate-700/50 flex flex-col justify-center">
-          <div className="text-[13px] font-semibold text-[#2482ED] dark:text-blue-400 flex items-center mb-1.5"><Info className="w-4 h-4 mr-1.5" /> &lt; 60 Days</div>
-          <div className="text-2xl font-bold text-[#162033] dark:text-white">{counts['Within 60 Days']}</div>
+        <div className="bg-white dark:bg-[#1E2226] p-4 rounded-xl shadow-sm border border-[#E2E8F0] dark:border-slate-700/50 flex flex-col justify-center">
+          <div className="text-[13px] font-semibold text-[#991B1B] dark:text-[#FCA5A5] flex items-center mb-1.5"><Info className="w-4 h-4 mr-1.5" /> &lt; 60 Days</div>
+          <div className="text-2xl font-bold text-[#1C2024] dark:text-white">{counts['Within 60 Days']}</div>
         </div>
-        <div className="bg-white dark:bg-[#102A43] p-4 rounded-xl shadow-sm border border-[#DDE6F0] dark:border-slate-700/50 flex flex-col justify-center">
+        <div className="bg-white dark:bg-[#1E2226] p-4 rounded-xl shadow-sm border border-[#E2E8F0] dark:border-slate-700/50 flex flex-col justify-center">
           <div className="text-[13px] font-semibold text-[#64748B] dark:text-slate-400 flex items-center mb-1.5"><CheckCircle2 className="w-4 h-4 mr-1.5" /> &lt; 90 Days</div>
-          <div className="text-2xl font-bold text-[#162033] dark:text-white">{counts['Within 90 Days']}</div>
+          <div className="text-2xl font-bold text-[#1C2024] dark:text-white">{counts['Within 90 Days']}</div>
         </div>
       </div>
       
@@ -174,8 +174,8 @@ const ExpiryManagement = () => {
               className={`
                 whitespace-nowrap py-3 px-4 border-b-2 font-semibold text-[13px] cursor-pointer transition-colors
                 ${activeTab === tab 
-                  ? 'border-[#2482ED] text-[#2482ED]'
-                  : 'border-transparent text-[#64748B] dark:text-slate-400 hover:text-[#162033] dark:hover:text-white hover:border-[#DDE6F0] dark:hover:border-slate-600'
+                  ? 'border-[#991B1B] text-[#991B1B]'
+                  : 'border-transparent text-[#64748B] dark:text-slate-400 hover:text-[#1C2024] dark:hover:text-white hover:border-[#E2E8F0] dark:hover:border-slate-600'
                 }
               `}
             >

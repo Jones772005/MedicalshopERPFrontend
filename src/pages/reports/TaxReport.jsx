@@ -90,7 +90,7 @@ const TaxReport = () => {
     { header: 'Reference', accessor: 'reference', cell: (row) => <span className="font-medium text-primary-600 dark:text-primary-400">{row.reference}</span> },
     { header: 'Taxable Amount', accessor: 'taxableAmount', cell: (row) => `₹${row.taxableAmount.toFixed(2)}` },
     { header: 'GST Amount', accessor: 'gstAmount', cell: (row) => <span className="text-orange-600 dark:text-orange-400 font-medium">₹{row.gstAmount.toFixed(2)}</span> },
-    { header: 'Total', accessor: 'total', cell: (row) => <span className="font-bold text-[#162033] dark:text-white">₹{row.total.toFixed(2)}</span> }
+    { header: 'Total', accessor: 'total', cell: (row) => <span className="font-bold text-[#1C2024] dark:text-white">₹{row.total.toFixed(2)}</span> }
   ];
 
   return (
@@ -121,7 +121,7 @@ const TaxReport = () => {
         </div>
       )}
 
-      <div className="bg-white dark:bg-[#132B42] rounded-xl shadow-sm border border-[#DDE6F0] dark:border-[#263B50] overflow-hidden">
+      <div className="bg-white dark:bg-[#141619] rounded-xl shadow-sm border border-[#E2E8F0] dark:border-[#343A40] overflow-hidden">
         {loading ? <LoadingSpinner /> : (
           <DataTable columns={columns} data={data} searchPlaceholder="Search tax records..." />
         )}

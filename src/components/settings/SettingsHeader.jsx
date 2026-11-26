@@ -12,15 +12,15 @@ const SettingsHeader = ({
   children
 }) => {
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#DDE6F0] dark:border-slate-700/60 pb-4 mb-6">
+    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E2E8F0] dark:border-[#343A40] pb-4 mb-6">
       <div className="flex items-start sm:items-center space-x-3 min-w-0">
         {Icon && (
-          <div className="p-2.5 rounded-lg bg-[#2482ED]/10 text-[#2482ED] dark:bg-[#2482ED]/20 dark:text-blue-400 flex-shrink-0">
+          <div className="p-2.5 rounded-lg bg-[#FEF2F2] text-[#991B1B] dark:bg-[#991B1B]/25 dark:text-[#FCA5A5] border border-[#FECACA]/70 dark:border-[#991B1B]/40 flex-shrink-0">
             <Icon className="w-5 h-5" />
           </div>
         )}
         <div className="min-w-0">
-          <h2 className="text-base sm:text-lg font-bold text-[#162033] dark:text-white leading-tight truncate">
+          <h2 className="text-base sm:text-lg font-bold text-[#1C2024] dark:text-[#F5F5F5] leading-tight truncate">
             {title}
           </h2>
         </div>

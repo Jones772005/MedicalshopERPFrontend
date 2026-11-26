@@ -77,7 +77,7 @@ const ToastItem = ({ notification, onClose, onClick }) => {
       className={`pointer-events-auto w-[calc(100vw-24px)] sm:w-[380px] shadow-lg rounded-[12px] p-3.5 sm:p-4 flex items-start gap-3 border transition-all duration-300 transform ${
         isValidation 
           ? 'bg-amber-50 dark:bg-[#1E2638] border-amber-300 dark:border-amber-600/70 shadow-amber-500/10' 
-          : 'bg-white dark:bg-[#102A43] border-[#D9E6F2] dark:border-[#23415C] cursor-pointer'
+          : 'bg-white dark:bg-[#1E2226] border-[#E2E8F0] dark:border-[#343A40] cursor-pointer'
       } ${isEntering || isExiting ? 'opacity-0 translate-x-8' : 'opacity-100 translate-x-0'}`}
       role="alert"
     >
@@ -90,17 +90,17 @@ const ToastItem = ({ notification, onClose, onClick }) => {
       </div>
       <div className="flex-1 min-w-0">
         <p className={`text-sm font-semibold whitespace-normal break-words ${
-          isValidation ? 'text-amber-900 dark:text-amber-100' : 'text-[#102A43] dark:text-[#F8FAFC]'
+          isValidation ? 'text-amber-900 dark:text-amber-100' : 'text-[#1C2024] dark:text-[#F5F5F5]'
         }`}>
           {notification.title}
         </p>
         <p className={`mt-0.5 text-xs whitespace-normal break-words ${
-          isValidation ? 'text-amber-800 dark:text-amber-200/90' : 'text-[#627D98] dark:text-[#B8CCE0]'
+          isValidation ? 'text-amber-800 dark:text-amber-200/90' : 'text-[#64748B] dark:text-[#A1AAB5]'
         }`}>
           {notification.message}
         </p>
         {!isValidation && (
-          <p className="mt-1.5 text-[11px] text-[#829AB1] dark:text-[#768C9E] whitespace-nowrap">
+          <p className="mt-1.5 text-[11px] text-[#94A3B8] dark:text-[#7C8591] whitespace-nowrap">
             {getRelativeTime(notification.createdAt)}
           </p>
         )}
@@ -113,7 +113,7 @@ const ToastItem = ({ notification, onClose, onClick }) => {
           className={`transition-colors focus:outline-none focus:ring-2 focus:ring-amber-500 rounded-full p-1 flex items-center justify-center ${
             isValidation 
               ? 'text-amber-700 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/40' 
-              : 'text-[#829AB1] dark:text-[#768C9E] hover:bg-gray-100 dark:hover:bg-[#1A334B] hover:text-[#102A43] dark:hover:text-[#F8FAFC]'
+              : 'text-[#64748B] dark:text-[#A1AAB5] hover:bg-gray-100 dark:hover:bg-[#252A30] hover:text-[#1C2024] dark:hover:text-[#F5F5F5]'
           }`}
         >
           <X className="w-4 h-4" />

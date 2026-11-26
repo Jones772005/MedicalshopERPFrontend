@@ -73,7 +73,7 @@ const StockPrediction = () => {
                 className={`w-full text-left p-3 rounded-md transition-colors ${
                   selectedMed.medicineId === pred.medicineId 
                     ? 'bg-primary-50 dark:bg-primary-900/30 border border-primary-200 dark:border-primary-800'
-                    : 'hover:bg-gray-50 dark:hover:bg-slate-750 border border-transparent'
+                    : 'hover:bg-[#F8FAFC] dark:hover:bg-[#252A30] border border-transparent'
                 }`}
               >
                 <p className="font-medium text-gray-900 dark:text-white text-sm">{pred.name}</p>
@@ -115,7 +115,7 @@ const StockPrediction = () => {
               </div>
               <div className="bg-gray-50 dark:bg-slate-900/50 p-4 rounded-md border border-gray-200 dark:border-slate-700">
                 <p className="text-xs text-gray-500 dark:text-slate-400 mb-1">30-Day Forecast</p>
-                <p className="text-lg font-bold text-blue-600 dark:text-blue-400">{selectedMed.forecastDemand} units</p>
+                <p className="text-lg font-bold text-[#991B1B] dark:text-[#FCA5A5]">{selectedMed.forecastDemand} units</p>
               </div>
               <div className="bg-primary-50 dark:bg-primary-900/20 p-4 rounded-md border border-primary-200 dark:border-primary-800">
                 <p className="text-xs text-primary-600 dark:text-primary-400 mb-1 font-semibold">Recommended Stock</p>

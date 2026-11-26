@@ -74,18 +74,18 @@ const Profile = () => {
         
         {/* Left Column: Summary */}
         <div className="md:col-span-1 space-y-6">
-          <div className="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-gray-200 dark:border-slate-700 p-6 text-center">
+          <div className="bg-white dark:bg-[#1E2226] rounded-lg shadow-xs border border-[#E2E8F0] dark:border-[#343A40] p-6 text-center">
             <div className="w-24 h-24 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 mx-auto flex items-center justify-center text-3xl font-bold mb-4">
               {currentUser.firstName ? currentUser.firstName[0] : currentUser.name[0]}
             </div>
             <h2 className="text-xl font-bold text-gray-900 dark:text-white">{currentUser.name}</h2>
             <p className="text-sm text-gray-500 dark:text-slate-400 mb-2">{currentUser.email}</p>
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-400">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#FEF2F2] text-[#991B1B] dark:bg-[#991B1B]/25 dark:text-[#FCA5A5]">
               {currentUser.role}
             </span>
           </div>
 
-          <div className="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-gray-200 dark:border-slate-700 p-6">
+          <div className="bg-white dark:bg-[#1E2226] rounded-lg shadow-xs border border-[#E2E8F0] dark:border-[#343A40] p-6">
             <h3 className="text-sm font-medium text-gray-900 dark:text-white border-b border-gray-200 dark:border-slate-700 pb-2 mb-4 flex items-center">
               <Shield className="w-4 h-4 mr-2 text-primary-500" /> Account Security
             </h3>
@@ -104,7 +104,7 @@ const Profile = () => {
 
         {/* Right Column: Details & Password */}
         <div className="md:col-span-2 space-y-6">
-          <div className="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-gray-200 dark:border-slate-700 p-6">
+          <div className="bg-white dark:bg-[#1E2226] rounded-lg shadow-xs border border-[#E2E8F0] dark:border-[#343A40] p-6">
             <h3 className="text-lg font-medium text-gray-900 dark:text-white border-b border-gray-200 dark:border-slate-700 pb-2 mb-4 flex items-center">
               <User className="w-5 h-5 mr-2 text-primary-500" /> Personal Information
             </h3>
@@ -131,7 +131,7 @@ const Profile = () => {
             </div>
           </div>
 
-          <div className="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-gray-200 dark:border-slate-700 p-6">
+          <div className="bg-white dark:bg-[#1E2226] rounded-lg shadow-xs border border-[#E2E8F0] dark:border-[#343A40] p-6">
             <h3 className="text-lg font-medium text-gray-900 dark:text-white border-b border-gray-200 dark:border-slate-700 pb-2 mb-4 flex items-center">
               <Lock className="w-5 h-5 mr-2 text-primary-500" /> Change Password
             </h3>

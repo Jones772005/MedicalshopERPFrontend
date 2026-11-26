@@ -169,7 +169,7 @@ const DiscountForm = () => {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between mb-4">
-        <Button variant="ghost" onClick={() => navigate('/discounts')} className="inline-flex items-center text-xs text-[#64748B] hover:text-[#162033] dark:hover:text-white p-0 h-auto">
+        <Button variant="ghost" onClick={() => navigate('/discounts')} className="inline-flex items-center text-xs text-[#64748B] hover:text-[#1C2024] dark:hover:text-white p-0 h-auto">
           <ArrowLeft className="w-4 h-4 mr-1.5" /> Back to Discounts
         </Button>
       </div>
@@ -196,14 +196,14 @@ const DiscountForm = () => {
                 error={fieldErrors.name}
               />
               <div>
-                <label className="block text-[13px] font-bold text-[#162033] dark:text-white mb-1">
+                <label className="block text-[13px] font-bold text-[#1C2024] dark:text-white mb-1">
                   Status <span className="text-red-500">*</span>
                 </label>
                 <select 
                   name="status"
                   value={formData.status}
                   onChange={handleChange}
-                  className="block w-full h-10 rounded-lg border border-[#DDE6F0] dark:border-[#263B50] bg-white dark:bg-[#132B42] px-3 py-2 text-sm text-[#162033] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#2482ED]"
+                  className="block w-full h-10 rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2 text-sm text-[#1C2024] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#991B1B]"
                 >
                   <option value="active">Active</option>
                   <option value="inactive">Inactive</option>
@@ -213,7 +213,7 @@ const DiscountForm = () => {
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <label className="block text-[13px] font-bold text-[#162033] dark:text-white mb-1">
+                <label className="block text-[13px] font-bold text-[#1C2024] dark:text-white mb-1">
                   Medicine <span className="text-red-500">*</span>
                 </label>
                 <select 
@@ -221,7 +221,7 @@ const DiscountForm = () => {
                   value={formData.medicineId}
                   onChange={handleChange}
                   required
-                  className={`block w-full h-10 rounded-lg border ${fieldErrors.medicineId ? 'border-red-500' : 'border-[#DDE6F0] dark:border-[#263B50]'} bg-white dark:bg-[#132B42] px-3 py-2 text-sm text-[#162033] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#2482ED]`}
+                  className={`block w-full h-10 rounded-lg border ${fieldErrors.medicineId ? 'border-red-500' : 'border-[#E2E8F0] dark:border-[#343A40]'} bg-white dark:bg-[#141619] px-3 py-2 text-sm text-[#1C2024] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#991B1B]`}
                 >
                   <option value="">Select Medicine</option>
                   {medicines.map(m => (
@@ -234,7 +234,7 @@ const DiscountForm = () => {
               </div>
               
               <div>
-                <label className="block text-[13px] font-bold text-[#162033] dark:text-white mb-1">
+                <label className="block text-[13px] font-bold text-[#1C2024] dark:text-white mb-1">
                   Batch
                 </label>
                 <select 
@@ -242,7 +242,7 @@ const DiscountForm = () => {
                   value={formData.batchNumber}
                   onChange={handleChange}
                   disabled={!formData.medicineId}
-                  className="block w-full h-10 rounded-lg border border-[#DDE6F0] dark:border-[#263B50] bg-white dark:bg-[#132B42] px-3 py-2 text-sm text-[#162033] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#2482ED] disabled:opacity-50"
+                  className="block w-full h-10 rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2 text-sm text-[#1C2024] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#991B1B] disabled:opacity-50"
                 >
                   <option value="All Batches">All Batches</option>
                   {uniqueBatchNumbers.map(b => (
@@ -254,14 +254,14 @@ const DiscountForm = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div>
-                <label className="block text-[13px] font-bold text-[#162033] dark:text-white mb-1">
+                <label className="block text-[13px] font-bold text-[#1C2024] dark:text-white mb-1">
                   Discount Type <span className="text-red-500">*</span>
                 </label>
                 <select 
                   name="discountType"
                   value={formData.discountType}
                   onChange={handleChange}
-                  className="block w-full h-10 rounded-lg border border-[#DDE6F0] dark:border-[#263B50] bg-white dark:bg-[#132B42] px-3 py-2 text-sm text-[#162033] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#2482ED]"
+                  className="block w-full h-10 rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2 text-sm text-[#1C2024] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#991B1B]"
                 >
                   <option value="percentage">Percentage</option>
                   <option value="fixed">Fixed Amount</option>
@@ -316,7 +316,7 @@ const DiscountForm = () => {
             </div>
 
             <div className="w-full">
-              <label className="block text-[13px] font-bold text-[#162033] dark:text-white mb-1">
+              <label className="block text-[13px] font-bold text-[#1C2024] dark:text-white mb-1">
                 Description (Optional)
               </label>
               <textarea
@@ -324,7 +324,7 @@ const DiscountForm = () => {
                 value={formData.description}
                 onChange={handleChange}
                 rows={3}
-                className="flex w-full rounded-lg border border-[#DDE6F0] dark:border-[#263B50] bg-white dark:bg-[#132B42] px-3 py-2 text-sm placeholder:text-[#94A3B8] dark:placeholder:text-[#8FA9BF] text-[#162033] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#2482ED]"
+                className="flex w-full rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2 text-sm placeholder:text-[#94A3B8] dark:placeholder:text-[#A1AAB5] text-[#1C2024] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#991B1B]"
               />
             </div>
 

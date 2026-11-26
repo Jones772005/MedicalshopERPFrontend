@@ -87,7 +87,7 @@ const NotificationSettings = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {alertGroups.map((group, idx) => (
           <SettingsSection key={idx} title={group.title} description={group.description}>
-            <div className="bg-[#F8FAFC] dark:bg-slate-800/40 border border-[#DDE6F0] dark:border-slate-700/60 rounded-xl p-4 space-y-3">
+            <div className="bg-[#F8FAFC] dark:bg-slate-800/40 border border-[#E2E8F0] dark:border-slate-700/60 rounded-xl p-4 space-y-3">
               {group.items.map(item => {
                 const isChecked = formData[item.id] || false;
 
@@ -96,7 +96,7 @@ const NotificationSettings = () => {
                     key={item.id} 
                     className="flex items-center justify-between p-2 rounded-lg hover:bg-white dark:hover:bg-slate-800 transition-colors cursor-pointer"
                   >
-                    <span className="text-xs sm:text-[13px] font-medium text-[#162033] dark:text-slate-200 pr-2">
+                    <span className="text-xs sm:text-[13px] font-medium text-[#1C2024] dark:text-slate-200 pr-2">
                       {item.label}
                     </span>
                     
@@ -109,7 +109,7 @@ const NotificationSettings = () => {
                         onChange={handleChange}
                         className="sr-only peer"
                       />
-                      <div className="w-9 h-5 bg-[#DDE6F0] dark:bg-slate-700 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-[#2482ED] rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#2482ED]"></div>
+                      <div className="w-9 h-5 bg-[#E2E8F0] dark:bg-slate-700 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-[#991B1B] rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#991B1B]"></div>
                     </div>
                   </label>
                 );

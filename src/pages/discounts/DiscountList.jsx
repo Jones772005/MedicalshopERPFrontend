@@ -120,13 +120,13 @@ const DiscountList = () => {
       cell: (row) => (
         <div className="flex space-x-1">
           <Button variant="ghost" size="sm" onClick={() => navigate(`/discounts/${row.id}`)} title="View Details"
-            className="p-1.5 text-amber-500 hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-900/20"
+            className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#1E2226] text-amber-600 dark:text-amber-400 hover:bg-amber-50 hover:border-amber-300 dark:hover:bg-amber-950/30 dark:hover:border-amber-700/60 transition-colors cursor-pointer"
           >
             <Eye className="w-4 h-4" />
           </Button>
           {hasPermission(user, 'discounts.manage') && (
             <Button variant="ghost" size="sm" onClick={() => navigate(`/discounts/${row.id}/edit`)} title="Edit Discount"
-              className="p-1.5 text-[#2482ED] hover:text-blue-700 hover:bg-blue-50 dark:hover:bg-blue-900/20"
+              className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#1E2226] text-[#991B1B] dark:text-[#FCA5A5] hover:bg-[#FEF2F2] hover:border-[#991B1B] dark:hover:bg-[#991B1B]/20 dark:hover:border-[#F87171] transition-colors cursor-pointer"
             >
               <Edit className="w-4 h-4" />
             </Button>
@@ -148,7 +148,7 @@ const DiscountList = () => {
           )}
           {hasPermission(user, 'discounts.manage') && (
             <Button variant="ghost" size="sm" onClick={() => handleDelete(row.id)} title="Archive Discount"
-              className="p-1.5 text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20"
+              className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#1E2226] text-red-600 dark:text-red-400 hover:bg-red-50 hover:border-red-300 dark:hover:bg-red-950/30 dark:hover:border-red-700/60 transition-colors cursor-pointer"
             >
               <Trash2 className="w-4 h-4" />
             </Button>
@@ -204,7 +204,7 @@ const DiscountList = () => {
           <input 
             type="text" 
             placeholder="Search discounts..." 
-            className="block w-full rounded-md border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+            className="block w-full rounded-md border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
             value={filterText}
             onChange={(e) => setFilterText(e.target.value)}
           />
@@ -212,7 +212,7 @@ const DiscountList = () => {
         <div className="w-full md:w-48">
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Status</label>
           <select 
-            className="block w-full rounded-md border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+            className="block w-full rounded-md border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
           >
@@ -226,7 +226,7 @@ const DiscountList = () => {
         <div className="w-full md:w-48">
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Discount Type</label>
           <select 
-            className="block w-full rounded-md border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+            className="block w-full rounded-md border border-[#E2E8F0] dark:border-[#343A40] bg-white dark:bg-[#141619] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value)}
           >
@@ -242,7 +242,7 @@ const DiscountList = () => {
         </div>
       </div>
 
-      <div className="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-gray-200 dark:border-slate-700 overflow-hidden">
+      <div className="bg-white dark:bg-[#1E2226] rounded-lg shadow-xs border border-[#E2E8F0] dark:border-[#343A40] overflow-hidden">
         {loading ? (
           <LoadingSpinner />
         ) : discounts.length === 0 ? (
